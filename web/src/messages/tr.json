@@ -1,0 +1,103 @@
+{
+  "common": {
+    "home": "{brand}, ana sayfa",
+    "back": "Geri",
+    "settings": "{code}, dili ve vatandaşlığı değiştir",
+    "change": "{label}: {value}, değiştir",
+    "daysNights": "{days} gün, {nights} gece"
+  },
+  "meta": {
+    "description": "Bütçenize, tarihlerinize ve vize koşullarınıza uygun seyahati bulun."
+  },
+  "search": {
+    "formLabel": "Seyahat araması",
+    "from": "Nereden",
+    "to": "Nereye",
+    "depart": "Gidiş",
+    "return": "Dönüş",
+    "citizenship": "Vatandaşlık",
+    "choose": "Seçin",
+    "citizenshipHint": "Vize bilgisi buna göre gösterilir.",
+    "budget": "Bütçe, AZN (isteğe bağlı)",
+    "budgetHint": "Yazarsanız yetip yetmediğini hesaplarız.",
+    "scope": "Bu tutar ne için?",
+    "wholeTrip": "Tüm seyahat için",
+    "ticketOnly": "Yalnızca bilet için",
+    "submit": "Seyahati göster",
+    "privacy": "Kayıt gerekmez. Bütçeniz ve vatandaşlığınız kimseyle paylaşılmaz."
+  },
+  "errors": {
+    "summary": "{count} alanı düzeltin",
+    "summaryHint": "Hatalar alanların altında yazıyor.",
+    "citizenshipRequired": "Vatandaşlığı seçin.",
+    "destinationRequired": "Varış yerini seçin.",
+    "sameCity": "Kalkış şehrinden farklı bir şehir seçin.",
+    "dateRequired": "Tarihi seçin.",
+    "dateInPast": "Bu tarih geçti. Bugünü veya sonraki bir günü seçin.",
+    "returnBeforeDeparture": "Dönüş gidişten önce olamaz.",
+    "tripTooLong": "Seyahat 30 günden uzun olamaz.",
+    "budgetInvalid": "0'dan büyük bir tutar yazın veya boş bırakın."
+  },
+  "ideas": {
+    "title": "Seyahat fikirleri",
+    "subtitle": "Kalkış: {city}. 1 kişi için.",
+    "dates": "{range}, {days} gün",
+    "total": "yaklaşık {min}–{max} AZN",
+    "visaNotIncluded": "Vize masrafı dahil değil",
+    "sample": "Örnek veridir, gerçek fiyat değildir.",
+    "insuranceNotIncluded": "Zorunlu sigorta dahil değil"
+  },
+  "visa": {
+    "none": "Vizesiz",
+    "eVisa": "E-vize gerekli",
+    "visa": "Vize gerekli",
+    "tight": "Vize için az zaman var"
+  },
+  "picker": {
+    "fromTitle": "Nereden gidiyorsunuz?",
+    "toTitle": "Nereye gidiyorsunuz?",
+    "search": "Şehir veya ülke",
+    "count": "{count} şehir",
+    "originEmpty": "Böyle bir şehir bulamadık",
+    "originEmptyHint": "Yazımı kontrol edin veya ülke adını yazın.",
+    "destinationEmpty": "Bu şehir henüz yok",
+    "destinationEmptyHint": "Aramayı silin ve listedeki şehirlerden birini seçin."
+  },
+  "dates": {
+    "title": "Ne zaman?",
+    "previousMonth": "Önceki ay",
+    "nextMonth": "Sonraki ay",
+    "submit": "Tarihleri seç",
+    "hint": "Seyahat en fazla 30 gün olabilir. Geçmiş günler seçilemez.",
+    "bothRequired": "Gidiş ve dönüş günlerini seçin.",
+    "departDay": "{date}, gidiş",
+    "returnDay": "{date}, dönüş"
+  },
+  "settings": {
+    "title": "Dil ve vatandaşlık",
+    "language": "Dil",
+    "soon": "yakında",
+    "save": "Kaydet",
+    "hint": "Dili değiştirdiğinizde aramanız silinmez."
+  },
+  "citizenship": {
+    "AZ": "Azerbaycan",
+    "TR": "Türkiye",
+    "GE": "Gürcistan",
+    "RU": "Rusya"
+  },
+  "trip": {
+    "from": "Kalkış: {city}",
+    "pending": "Bu sayfa hazırlanıyor",
+    "pendingHint": "Bilet fiyatı, vize, masraflar ve etkinlikler burada görünecek."
+  },
+  "failure": {
+    "title": "Bilgileri yükleyemedik",
+    "hint": "Biraz sonra tekrar deneyin.",
+    "retry": "Tekrar dene"
+  },
+  "notFound": {
+    "title": "Böyle bir sayfa yok",
+    "action": "Seyahat ara"
+  }
+}

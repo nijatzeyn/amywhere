@@ -1,0 +1,103 @@
+{
+  "common": {
+    "home": "{brand}, home",
+    "back": "Back",
+    "settings": "{code}, change language and citizenship",
+    "change": "{label}: {value}, change",
+    "daysNights": "{days, plural, one {# day} other {# days}}, {nights, plural, one {# night} other {# nights}}"
+  },
+  "meta": {
+    "description": "Find a trip that fits your budget, dates and visa rules."
+  },
+  "search": {
+    "formLabel": "Trip search",
+    "from": "From",
+    "to": "To",
+    "depart": "Departure",
+    "return": "Return",
+    "citizenship": "Citizenship",
+    "choose": "Choose",
+    "citizenshipHint": "Visa information depends on this.",
+    "budget": "Budget, AZN (optional)",
+    "budgetHint": "Add it and we will work out if it is enough.",
+    "scope": "What is this amount for?",
+    "wholeTrip": "The whole trip",
+    "ticketOnly": "The ticket only",
+    "submit": "Show the trip",
+    "privacy": "No sign-up needed. Your budget and citizenship are not shared with anyone."
+  },
+  "errors": {
+    "summary": "{count, plural, one {Fix # field} other {Fix # fields}}",
+    "summaryHint": "The errors are shown under the fields.",
+    "citizenshipRequired": "Choose your citizenship.",
+    "destinationRequired": "Choose a destination.",
+    "sameCity": "Choose a city other than your departure city.",
+    "dateRequired": "Choose a date.",
+    "dateInPast": "This date has passed. Choose today or a later day.",
+    "returnBeforeDeparture": "The return cannot be before the departure.",
+    "tripTooLong": "A trip cannot be longer than 30 days.",
+    "budgetInvalid": "Enter an amount above 0 or leave it empty."
+  },
+  "ideas": {
+    "title": "Trip ideas",
+    "subtitle": "From: {city}. For 1 person.",
+    "dates": "{range}, {days, plural, one {# day} other {# days}}",
+    "total": "about {min}–{max} AZN",
+    "visaNotIncluded": "Visa cost not included",
+    "sample": "Sample data, not real prices.",
+    "insuranceNotIncluded": "Mandatory insurance not included"
+  },
+  "visa": {
+    "none": "No visa needed",
+    "eVisa": "E-visa required",
+    "visa": "Visa required",
+    "tight": "Little time left for the visa"
+  },
+  "picker": {
+    "fromTitle": "Where are you leaving from?",
+    "toTitle": "Where are you going?",
+    "search": "City or country",
+    "count": "{count, plural, one {# city} other {# cities}}",
+    "originEmpty": "We could not find that city",
+    "originEmptyHint": "Check the spelling or type the country name.",
+    "destinationEmpty": "This city is not available yet",
+    "destinationEmptyHint": "Clear the search and choose a city from the list."
+  },
+  "dates": {
+    "title": "When?",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "submit": "Choose dates",
+    "hint": "A trip can last up to 30 days. Past days cannot be chosen.",
+    "bothRequired": "Choose the departure and return days.",
+    "departDay": "{date}, departure",
+    "returnDay": "{date}, return"
+  },
+  "settings": {
+    "title": "Language and citizenship",
+    "language": "Language",
+    "soon": "soon",
+    "save": "Save",
+    "hint": "Changing the language keeps your search."
+  },
+  "citizenship": {
+    "AZ": "Azerbaijan",
+    "TR": "Türkiye",
+    "GE": "Georgia",
+    "RU": "Russia"
+  },
+  "trip": {
+    "from": "From: {city}",
+    "pending": "This page is being built",
+    "pendingHint": "The fare, visa, costs and events will appear here."
+  },
+  "failure": {
+    "title": "We could not load this",
+    "hint": "Please try again in a moment.",
+    "retry": "Try again"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "action": "Find a trip"
+  }
+}

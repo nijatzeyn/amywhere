@@ -1,0 +1,30 @@
+.list {
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  border-bottom: 1px solid var(--divider);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.row:hover .city {
+  text-decoration: underline;
+}
+
+.row[aria-current] .city {
+  font-weight: 700;
+}
+
+.row svg {
+  color: var(--primary);
+}
+
+.city {
+  flex: 1;
+}
