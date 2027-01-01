@@ -1,17 +1,16 @@
 package com.amywhere.place;
 
-import com.amywhere.common.MoneyRange;
 import com.amywhere.common.TripDates;
-import com.amywhere.exchangerate.AznConverter;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
 /** What a place costs during one trip, and the source that backs it. {@code cost} is null if unknown. */
-record TripCost(MoneyRange cost, Source source) {
+record TripCost(LocalCost cost, Source source) {
 
-    static TripCost of(Place place, TripDates trip, AznConverter converter) {
+    static TripCost of(Place place, TripDates trip) {
         List<PlacePrice> prices = place.getPrices().stream()
                 .filter(price -> price.overlaps(trip.departOn(), trip.returnOn()))
                 .sorted(Comparator.comparing(PlacePrice::firstDay))
@@ -21,32 +20,31 @@ record TripCost(MoneyRange cost, Source source) {
                 .map(PlacePrice::source)
                 .max(Comparator.comparing(Source::status))
                 .orElse(place.getSource());
-        return new TripCost(range(prices, trip, converter).orElse(null), source);
+        return new TripCost(range(prices, trip).orElse(null), source);
     }
 
-    /** Empty if the price is unknown, or cannot be converted, for even one day of the trip. */
-    private static Optional<MoneyRange> range(List<PlacePrice> prices, TripDates trip, AznConverter converter) {
+    /** Empty if the price is unknown for even one day of the trip. */
+    private static Optional<LocalCost> range(List<PlacePrice> prices, TripDates trip) {
+        if (!coverWholeTrip(prices, trip) || !prices.stream().allMatch(PlacePrice::isKnown)) {
+            return Optional.empty();
+        }
+        BigDecimal min = prices.stream().map(PlacePrice::minAmount).min(Comparator.naturalOrder()).orElseThrow();
+        BigDecimal max = prices.stream().map(PlacePrice::maxAmount).max(Comparator.naturalOrder()).orElseThrow();
+        // The file reader guarantees one currency per place.
+        return Optional.of(new LocalCost(min, max, prices.getFirst().currency()));
+    }
+
+    private static boolean coverWholeTrip(List<PlacePrice> sortedPrices, TripDates trip) {
         LocalDate firstUncoveredDay = trip.departOn();
-        MoneyRange total = null;
-        for (PlacePrice price : prices) {
-            if (!price.isKnown() || price.firstDay().isAfter(firstUncoveredDay)) {
-                return Optional.empty();
+        for (PlacePrice price : sortedPrices) {
+            if (price.firstDay().isAfter(firstUncoveredDay)) {
+                return false;
             }
-            Optional<MoneyRange> converted =
-                    converter.convert(price.minAmount(), price.maxAmount(), price.currency());
-            if (converted.isEmpty()) {
-                return Optional.empty();
-            }
-            total = total == null ? converted.get() : union(total, converted.get());
             if (!price.lastDay().isBefore(trip.returnOn())) {
-                return Optional.of(total);
+                return true;
             }
             firstUncoveredDay = price.lastDay().plusDays(1);
         }
-        return Optional.empty();
-    }
-
-    private static MoneyRange union(MoneyRange a, MoneyRange b) {
-        return MoneyRange.azn(Math.min(a.min(), b.min()), Math.max(a.max(), b.max()));
+        return false;
     }
 }

@@ -49,10 +49,10 @@ Put only approved texts there. This repository may be public, so no drafts and n
 - Every place needs all four languages. `note` may be empty.
 - Dates are `YYYY-MM-DD`; an empty `valid_from` or `valid_to` means no limit, and both days count.
 - `0,0` means free. Empty `min`, `max` and `currency` mean the price is unknown.
-- Price periods of one place must not overlap.
+- Price periods of one place must not overlap and must use one currency.
 
 See `src/test/resources/content-fixture` for an example.
 
 Prices are converted to AZN with the official rates of the Central Bank (`CbarClient`), fetched at
 startup and every 6 hours. If the bank cannot be reached, the last rates are used for up to 7 days.
-The bank does not publish EGP, so paid places in Cairo show an unknown price for now.
+The bank does not publish EGP, so paid places in Cairo show only the local price for now.

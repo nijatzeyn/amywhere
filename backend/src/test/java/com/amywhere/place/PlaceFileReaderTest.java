@@ -80,6 +80,17 @@ class PlaceFileReaderTest {
                 .withMessageContaining("price periods overlap");
     }
 
+    @Test
+    void rejectsTwoCurrenciesForOnePlace() throws IOException {
+        writePrices("""
+                par-tower,,2027-01-10,1,2,EUR,https://example.com,2026-12-30,confirmed
+                par-tower,2027-01-11,,3,3,USD,https://example.com,2026-12-30,confirmed""");
+
+        assertThatExceptionOfType(InvalidContentException.class)
+                .isThrownBy(this::read)
+                .withMessageContaining("one currency");
+    }
+
     /** Guards the real content once it is in the repository. */
     @Test
     void acceptsTheShippedContent() throws IOException {

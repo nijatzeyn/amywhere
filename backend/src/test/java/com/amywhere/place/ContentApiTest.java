@@ -71,6 +71,8 @@ class ContentApiTest {
                 .andExpect(jsonPath("$.places[0].cost.min").value(73))
                 .andExpect(jsonPath("$.places[0].cost.max").value(73))
                 .andExpect(jsonPath("$.places[0].cost.currency").value("AZN"))
+                .andExpect(jsonPath("$.places[0].localCost.min").value(36.7))
+                .andExpect(jsonPath("$.places[0].localCost.currency").value("EUR"))
                 .andExpect(jsonPath("$.places[0].mapUrl")
                         .value("https://www.google.com/maps/search/?api=1&query=Test+Tower+%26+Caf%C3%A9"))
                 .andExpect(jsonPath("$.places[0].sourceUrl").value("https://example.com/tower-old"))
@@ -90,14 +92,15 @@ class ContentApiTest {
                 .andExpect(jsonPath("$.places[2].cost.max").value(0))
                 .andExpect(jsonPath("$.places[2].isStale").value(true))
                 .andExpect(jsonPath("$.places[3].cost").value(nullValue()))
+                .andExpect(jsonPath("$.places[3].localCost").value(nullValue()))
                 .andExpect(jsonPath("$.places[3].sourceUrl").value("https://example.com/alley"));
     }
 
     @Test
     void hidesThePriceWhenItIsUnknownForPartOfTheTrip() throws Exception {
-        content("2027-01-09", "2027-01-11", "en").andExpect(jsonPath("$.places[0].cost").value(nullValue()));
+        content("2027-01-09", "2027-01-11", "en").andExpect(jsonPath("$.places[0].localCost").value(nullValue()));
         // The museum has no price after 30 September.
-        content("2027-09-29", "2027-10-02", "en").andExpect(jsonPath("$.places[1].cost").value(nullValue()));
+        content("2027-09-29", "2027-10-02", "en").andExpect(jsonPath("$.places[1].localCost").value(nullValue()));
     }
 
     @Test
@@ -119,6 +122,7 @@ class ContentApiTest {
                 .andExpect(shown
                         ? jsonPath("$.places[0].cost.min").value(73)
                         : jsonPath("$.places[0].cost").value(nullValue()))
+                .andExpect(jsonPath("$.places[0].localCost.max").value(36.7))
                 .andExpect(jsonPath("$.places[2].cost.min").value(0));
     }
 

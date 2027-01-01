@@ -122,6 +122,9 @@ class PlaceFileReader {
                 }
             }
             checkPeriods(place);
+            if (place.getPrices().stream().filter(PlacePrice::isKnown).map(PlacePrice::currency).distinct().count() > 1) {
+                problems.add(place.getId() + ": all prices must use one currency");
+            }
         }
         texts.keySet().stream().filter(id -> !places.containsKey(id))
                 .forEach(id -> problems.add(TRANSLATIONS + ": unknown place_id " + id));

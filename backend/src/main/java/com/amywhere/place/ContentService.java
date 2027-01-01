@@ -49,7 +49,7 @@ public class ContentService {
         LocalDate staleBefore = today.minusDays(properties.contentStaleAfterDays());
         List<PlaceResponse> responses = places.findByDestinationIdOrderByPosition(destinationId).stream()
                 .map(place -> PlaceResponse.from(
-                        place, locale, TripCost.of(place, trip, converter), staleBefore))
+                        place, locale, TripCost.of(place, trip), converter, staleBefore))
                 .toList();
         return new ContentResponse(responses);
     }
