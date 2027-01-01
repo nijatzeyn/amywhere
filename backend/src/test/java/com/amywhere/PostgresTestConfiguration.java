@@ -5,13 +5,15 @@ import org.springframework.boot.testcontainers.service.connection.ServiceConnect
 import org.springframework.context.annotation.Bean;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
-/** Integration tests run on a real, throwaway PostgreSQL. Docker must be running. */
+/** Integration tests share one real, throwaway PostgreSQL. Docker must be running. */
 @TestConfiguration(proxyBeanMethods = false)
 public class PostgresTestConfiguration {
 
-    @Bean
+    private static final PostgreSQLContainer POSTGRES = new PostgreSQLContainer("postgres:16-alpine");
+
+    @Bean(destroyMethod = "")   // other test contexts still use it; Testcontainers removes it at the end
     @ServiceConnection
     PostgreSQLContainer postgres() {
-        return new PostgreSQLContainer("postgres:16-alpine");
+        return POSTGRES;
     }
 }

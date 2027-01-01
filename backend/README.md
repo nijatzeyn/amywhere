@@ -56,3 +56,14 @@ See `src/test/resources/content-fixture` for an example.
 Prices are converted to AZN with the official rates of the Central Bank (`CbarClient`), fetched at
 startup and every 6 hours. If the bank cannot be reached, the last rates are used for up to 7 days.
 The bank does not publish EGP, so paid places in Cairo show only the local price for now.
+
+## Fares
+
+`GET /v1/destinations/{id}/flight-price` asks Travelpayouts for the exact dates, and suggests up to
+three other dates with the same trip length. Every shown fare was confirmed for its exact dates.
+
+| Variable | Meaning |
+| --- | --- |
+| `TRAVELPAYOUTS_TOKEN` | API token. Secret: never commit it. Without it fares are `SOURCE_UNAVAILABLE` |
+| `TRAVELPAYOUTS_MARKER` | Partner id added to ticket links. Not secret |
+| `FARE_REFRESH_ENABLED` | `true` loads 12 months for the main origins every 3 hours. Off by default, because one cycle is about 1350 requests |
