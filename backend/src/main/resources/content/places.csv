@@ -1,0 +1,102 @@
+place_id,destination_id,kind,map_query,check_before_visit,source_url,checked_at,status
+tbs-narikala-fortress,tbilisi,famous,Narikala Fortress,true,https://visit-tbilisi.com/narikala-fortress/,2027-01-01,unconfirmed
+tbs-mtatsminda-park,tbilisi,famous,Mtatsminda Park,false,https://visit-tbilisi.com/things-to-do-in-tbilisi/,2027-01-01,unconfirmed
+tbs-abanotubani-baths,tbilisi,famous,Abanotubani,false,https://visit-tbilisi.com/tbilisi-on-a-budget/,2027-01-01,unconfirmed
+tbs-holy-trinity-cathedral,tbilisi,famous,Holy Trinity Cathedral Tbilisi,false,https://visit-tbilisi.com/holy-trinity-cathedral/,2027-01-01,unconfirmed
+tbs-botanical-garden,tbilisi,famous,National Botanical Garden Tbilisi,false,https://visit-tbilisi.com/things-to-do-in-tbilisi/,2027-01-01,unconfirmed
+tbs-chronicle-of-georgia,tbilisi,hiddenGem,Chronicle of Georgia,false,https://visit-tbilisi.com/things-to-do-in-tbilisi/,2027-01-01,unconfirmed
+tbs-turtle-lake,tbilisi,hiddenGem,Turtle Lake Tbilisi,false,https://visit-tbilisi.com/vake/,2027-01-01,unconfirmed
+tbs-ethnography-museum,tbilisi,hiddenGem,Open Air Museum of Ethnography Tbilisi,false,https://visit-tbilisi.com/best-museums-tbilisi/,2027-01-01,unconfirmed
+ist-hagia-sophia,istanbul,famous,Hagia Sophia Istanbul,false,https://www.hemenhesap.com/en/istanbul-museum-ticket-prices,2027-01-01,unconfirmed
+ist-topkapi-palace,istanbul,famous,Topkapi Palace,false,https://www.hemenhesap.com/en/istanbul-museum-ticket-prices,2027-01-01,conflicting
+ist-basilica-cistern,istanbul,famous,Basilica Cistern Istanbul,false,https://istanbulclues.com/istanbul-basilica-cistern-entrance-fee/,2027-01-01,conflicting
+ist-galata-tower,istanbul,famous,Galata Tower,false,https://www.hemenhesap.com/en/istanbul-museum-ticket-prices,2027-01-01,unconfirmed
+ist-blue-mosque,istanbul,famous,Blue Mosque Istanbul,false,https://www.nomadotravel.app/en/attractions/blue-mosque,2027-01-01,unconfirmed
+ist-balat,istanbul,hiddenGem,Balat Istanbul,false,https://www.nomadotravel.app/en/places/fener-balat,2027-01-01,unconfirmed
+ist-yedikule-fortress,istanbul,hiddenGem,Yedikule Fortress,true,https://www.nomadotravel.app/en/attractions/yedikule-fortress,2027-01-01,unconfirmed
+ist-kuzguncuk,istanbul,hiddenGem,Kuzguncuk Istanbul,false,https://istanbeautiful.com/kuzguncuk-istanbul/,2026-12-30,unconfirmed
+dxb-burj-khalifa,dubai,famous,Burj Khalifa,false,https://experiences.visitdubai.com/at-the-top-burj-khalifa-get-your-tickets,2026-12-30,unconfirmed
+dxb-gold-souk,dubai,famous,Dubai Gold Souk Deira,false,https://www.nomadotravel.app/en/attractions/gold-souk,2027-01-01,unconfirmed
+dxb-dubai-frame,dubai,famous,Dubai Frame,false,https://experiences.visitdubai.com/productDetail/54795,2026-12-30,unconfirmed
+dxb-al-fahidi,dubai,famous,Al Fahidi Historical Neighbourhood,false,https://www.visitdubai.com/en/places-to-visit/al-fahidi-historical-neighbourhood,2026-12-30,unconfirmed
+dxb-ras-al-khor,dubai,hiddenGem,Ras Al Khor Wildlife Sanctuary,false,https://www.nomadotravel.app/en/attractions/ras-al-khor-wildlife-sanctuary,2027-01-01,unconfirmed
+dxb-al-qudra-lakes,dubai,hiddenGem,Al Qudra Lakes,false,https://www.visitdubai.com/en/articles/top-free-things-to-do-in-dubai,2026-12-30,unconfirmed
+dxb-alserkal-avenue,dubai,hiddenGem,Alserkal Avenue,false,https://www.visitdubai.com/en/places-to-visit/alserkal-avenue,2026-12-30,unconfirmed
+tas-chorsu-bazaar,tashkent,famous,Chorsu Bazaar,false,https://uzbekistanwanderer.com/tashkent-old-city/,2026-12-30,unconfirmed
+tas-hazrati-imam,tashkent,famous,Hazrati Imam Complex Tashkent,true,https://airial.travel/attractions/uzbekistan/%D1%82%D0%BEshkent/khast-imam-complex-RLkaZP9b,2027-01-01,unconfirmed
+tas-kukeldash-madrasah,tashkent,famous,Kukeldash Madrasah Tashkent,false,https://airial.travel/attractions/uzbekistan/tashkent/kukeldash-madrasah-k3eOBSn2,2026-12-30,unconfirmed
+tas-metro-stations,tashkent,famous,Kosmonavtlar Metro Station Tashkent,false,https://www.uzdaily.uz/en/tashkent-approves-new-public-transport-fares-from-1-october/,2026-12-30,unconfirmed
+tas-tv-tower,tashkent,famous,Tashkent TV Tower,false,https://www.spottedbylocals.com/tashkent/tv-tower/,2026-12-30,conflicting
+tas-applied-arts-museum,tashkent,hiddenGem,Museum of Applied Arts Tashkent,false,https://www.advantour.com/uzbekistan/tashkent/applied-art-museum.htm,2026-12-30,unconfirmed
+tas-minor-mosque,tashkent,hiddenGem,Minor Mosque Tashkent,false,https://www.milehacker.com/travel/uzbekistan/tashkent/famous-landmarks-in-tashkent-attractions-monuments/,2026-12-30,unconfirmed
+cai-giza-pyramids,cairo,famous,Giza Pyramids,false,https://egymonuments.gov.eg/en/archaeological-sites/giza-plateau,2027-01-01,confirmed
+bjs-forbidden-city,beijing,famous,Forbidden City Beijing,false,https://sg.trip.com/blog/forbidden-city-tickets,2026-12-30,unconfirmed
+bjs-great-wall-mutianyu,beijing,famous,Mutianyu Great Wall,false,https://www.trip.com/blog/mutianyu-great-wall,2026-12-30,unconfirmed
+bjs-temple-of-heaven,beijing,famous,Temple of Heaven Beijing,false,https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562532.html,2027-01-01,conflicting
+bjs-summer-palace,beijing,famous,Summer Palace Beijing,false,https://english.beijing.gov.cn/specials/parktours/guidevisitors/summerpalace/overview/202301/t20230111_2896518.html,2027-01-01,unconfirmed
+bjs-tiananmen-square,beijing,famous,Tiananmen Square,false,https://www.nomadotravel.app/en/attractions/tiananmen-square,2027-01-01,unconfirmed
+bjs-zhihua-temple,beijing,hiddenGem,Zhihua Temple Beijing,false,https://au.trip.com/travel-guide/beijing/zhihua-temple-90849/,2026-12-30,unconfirmed
+bjs-fayuan-temple,beijing,hiddenGem,Fayuan Temple Beijing,false,https://www.nomadotravel.app/en/attractions/fayuan-temple,2027-01-01,conflicting
+bjs-ming-city-wall-park,beijing,hiddenGem,Ming City Wall Ruins Park,false,https://www.travelchinaguide.com/attraction/beijing/ming-city-wall.htm,2027-01-01,unconfirmed
+tyo-tokyo-skytree,tokyo,famous,Tokyo Skytree,false,https://www.japan-travel-kit.com/guides/attractions/tokyo-skytree-tickets,2027-01-01,unconfirmed
+tyo-shibuya-sky,tokyo,famous,Shibuya Sky,false,https://www.gotokyo.org/en/spot/1749/index.html,2027-01-01,confirmed
+tyo-meiji-jingu,tokyo,famous,Meiji Jingu,false,https://www.gotokyo.org/en/spot/76/index.html,2027-01-01,confirmed
+tyo-sensoji,tokyo,famous,Senso-ji,false,https://www.gltjp.com/en/directory/item/sensoji-temple/,2026-12-30,unconfirmed
+tyo-tokyo-national-museum,tokyo,famous,Tokyo National Museum,false,https://www.tnm.jp/modules/r_free_page/index.php?id=156&lang=en,2027-01-01,confirmed
+tyo-yanaka-ginza,tokyo,hiddenGem,Yanaka Ginza,false,https://www.nomadotravel.app/en/places/yanaka,2026-12-30,unconfirmed
+tyo-gotokuji,tokyo,hiddenGem,Gotokuji Temple,false,https://www.nomadotravel.app/en/attractions/gotokuji-temple,2027-01-01,unconfirmed
+tyo-nezu-shrine,tokyo,hiddenGem,Nezu Shrine,false,https://www.gotokyo.org/en/spot/70/index.html,2027-01-01,confirmed
+ber-brandenburg-gate,berlin,famous,Brandenburg Gate,false,https://www.nomadotravel.app/en/attractions/brandenburg-gate,2027-01-01,unconfirmed
+ber-reichstag-dome,berlin,famous,Reichstag Dome,false,https://www.nomadotravel.app/en/attractions/reichstag-building,2027-01-01,unconfirmed
+ber-tv-tower,berlin,famous,Berlin TV Tower,false,https://www.nomadotravel.app/en/attractions/berlin-tv-tower,2027-01-01,unconfirmed
+ber-museum-island,berlin,famous,Museum Island Berlin,false,https://www.nomadotravel.app/en/attractions/museum-island,2027-01-01,unconfirmed
+ber-berliner-dom,berlin,famous,Berliner Dom,false,https://www.nomadotravel.app/en/attractions/berlin-cathedral,2027-01-01,unconfirmed
+ber-teufelsberg,berlin,hiddenGem,Teufelsberg Berlin,false,https://www.teufelsberg-berlin.de/en,2026-12-30,unconfirmed
+ber-tempelhofer-feld,berlin,hiddenGem,Tempelhofer Feld,false,https://www.tempelhoferfeld.de/en/service-infos/plan-your-visit/,2026-12-30,unconfirmed
+ber-natur-park-suedgelaende,berlin,hiddenGem,Natur-Park Südgelände,false,https://www.berlin.de/en/parks-and-gardens/5062586-4407152-nature-park-suedgelaende.en.html,2027-01-01,confirmed
+par-eiffel-tower,paris,famous,Eiffel Tower,false,https://www.toureiffel.paris/en/rates-opening-times,2026-12-30,unconfirmed
+par-louvre,paris,famous,Louvre Museum,false,https://www.louvre.fr/en/visit/hours-admission,2027-01-01,confirmed
+par-arc-de-triomphe,paris,famous,Arc de Triomphe,false,https://easyfrancenow.com/blog/things-to-do-in-paris,2026-12-30,unconfirmed
+par-notre-dame,paris,famous,Notre-Dame de Paris,false,https://www.paris.fr/lieux/notre-dame-de-paris-1202,2027-01-01,confirmed
+par-sacre-coeur,paris,famous,Sacré-Cœur Paris,false,https://www.nomadotravel.app/en/attractions/sacre-coeur-basilica,2027-01-01,unconfirmed
+par-musee-vie-romantique,paris,hiddenGem,Musée de la Vie romantique,false,https://www.paris.fr/pages/succombez-au-charme-du-musee-de-la-vie-romantique-renove-33941,2027-01-01,confirmed
+par-petite-ceinture,paris,hiddenGem,Petite Ceinture 15e Paris,false,https://www.paris.fr/lieux/petite-ceinture-du-15e-pc-15-16841,2026-12-30,unconfirmed
+par-coulee-verte,paris,hiddenGem,Coulée verte René-Dumont,false,https://www.sortiraparis.com/en/what-to-visit-in-paris/walks/articles/248008-la-coulee-verte-de-paris-the-unusual-and-hidden-walk-from-bastille-to-vincennes,2026-12-30,unconfirmed
+vce-doges-palace,venice,famous,Doge's Palace Venice,false,https://www.visitmuve.it/en/tickets,2027-01-01,confirmed
+vce-st-marks-basilica,venice,famous,St Mark's Basilica,false,https://tickets.basilicasanmarco.it/en/products/welcome/5937,2026-12-30,unconfirmed
+vce-st-marks-campanile,venice,famous,St Mark's Campanile,false,https://tickets.basilicasanmarco.it/en/products/welcome/5937,2026-12-30,unconfirmed
+vce-rialto-bridge,venice,famous,Rialto Bridge,false,https://www.nomadotravel.app/en/attractions/rialto-bridge,2027-01-01,unconfirmed
+vce-burano,venice,famous,Burano,false,https://italyreview.com/burano,2026-12-30,unconfirmed
+vce-torcello,venice,hiddenGem,Torcello,false,https://www.nomadotravel.app/en/attractions/torcello-island,2027-01-01,unconfirmed
+vce-sant-erasmo,venice,hiddenGem,Sant'Erasmo Venice,false,https://www.veneziaunica.it/en/node/2479,2026-12-30,unconfirmed
+vce-san-francesco-della-vigna,venice,hiddenGem,San Francesco della Vigna,false,https://audiala.com/en/italy/venice/san-francesco-della-vigna,2026-12-30,unconfirmed
+rom-colosseum,rome,famous,Colosseum,false,https://www.artvisitguide.com/rome-museum-tickets-2026/,2027-01-01,unconfirmed
+rom-vatican-museums,rome,famous,Vatican Museums,false,https://www.artvisitguide.com/rome-museum-tickets-2026/,2027-01-01,unconfirmed
+rom-pantheon,rome,famous,Pantheon Rome,false,https://www.wantedinrome.com/news/rome-raises-entry-fee-for-pantheon-from-5-to-7.html,2026-12-30,unconfirmed
+rom-trevi-fountain,rome,famous,Trevi Fountain,false,https://www.turismoroma.it/en/news/trevi-fountain-new-entry-fee-one-romes-symbols,2027-01-01,confirmed
+rom-galleria-borghese,rome,famous,Galleria Borghese,false,https://www.artvisitguide.com/rome-museum-tickets-2026/,2027-01-01,conflicting
+rom-quartiere-coppede,rome,hiddenGem,Quartiere Coppedè,false,https://www.turismoroma.it/en/places/quartiere-copped%C3%A8,2026-12-30,unconfirmed
+rom-giardino-degli-aranci,rome,hiddenGem,Giardino degli Aranci,false,https://roma-pass.com/orange-garden-rome,2026-12-30,unconfirmed
+bru-atomium,brussels,famous,Atomium,false,https://atomium.be/tickets,2027-01-01,confirmed
+bru-magritte-museum,brussels,famous,Magritte Museum Brussels,false,https://fine-arts-museum.be/uploads/pages/files/2027_new_rates_en.pdf,2027-01-01,confirmed
+bru-grand-place,brussels,famous,Grand-Place Brussels,false,https://www.nomadotravel.app/en/attractions/grand-place,2027-01-01,unconfirmed
+bru-manneken-pis,brussels,famous,Manneken Pis,false,https://www.nomadotravel.app/en/attractions/manneken-pis,2027-01-01,unconfirmed
+bru-old-masters-museum,brussels,famous,Royal Museums of Fine Arts Brussels,false,https://fine-arts-museum.be/uploads/pages/files/2027_new_rates_en.pdf,2027-01-01,confirmed
+bru-halles-saint-gery,brussels,hiddenGem,Halles Saint-Géry,false,https://www.nomadotravel.app/fr/attractions/halles-saint-gery,2027-01-01,unconfirmed
+bru-cauchie-house,brussels,hiddenGem,Cauchie House Brussels,false,https://www.visit.brussels/en/visitors/agenda/event-detail.Guided-tour-of-the-Cauchie-house.5700007613,2026-12-30,unconfirmed
+bru-marolles,brussels,hiddenGem,Marolles Brussels,false,https://www.nomadotravel.app/en/places/marolles,2027-01-01,unconfirmed
+bud-parliament,budapest,famous,Hungarian Parliament Building,false,https://www.parlament.hu/web/visitors/ticket-prices,2026-12-30,unconfirmed
+bud-fishermans-bastion,budapest,famous,Fisherman's Bastion,false,https://www.nomadotravel.app/en/attractions/fishermans-bastion,2027-01-01,unconfirmed
+bud-st-stephens-basilica,budapest,famous,St Stephen's Basilica Budapest,false,https://www.trvlogue.com/en/st-stephens-basilica-budapest-tickets,2026-12-30,conflicting
+bud-szechenyi-bath,budapest,famous,Széchenyi Thermal Bath,false,https://www.inyourpocket.com/budapest/budapest-thermal-baths-which-one-to-choose_81885f,2027-01-01,unconfirmed
+bud-buda-castle,budapest,famous,Buda Castle,false,https://www.nomadotravel.app/en/attractions/buda-castle,2027-01-01,unconfirmed
+bud-gul-baba-tomb,budapest,hiddenGem,Gül Baba Tomb Budapest,false,https://justbudapest.com/tomb-of-gul-baba-budapest/,2027-01-01,unconfirmed
+bud-varkert-bazar,budapest,hiddenGem,Várkert Bazár,false,https://www.inyourpocket.com/hungary/budapest/venues/varkert-bazar,2027-01-01,unconfirmed
+bud-margaret-island-japanese-garden,budapest,hiddenGem,Japanese Garden Margaret Island,false,https://justbudapest.com/margaret-island-japanese-garden-water-tower/,2027-01-01,unconfirmed
+bts-bratislava-castle,bratislava,famous,Bratislava Castle,false,https://www.bratislava-escape.com/guides/bratislava-castle/,2027-01-01,conflicting
+bts-ufo-tower,bratislava,famous,UFO Tower Bratislava,false,https://www.u-f-o.sk/entry-fee,2026-12-30,conflicting
+bts-blue-church,bratislava,famous,Blue Church Bratislava,false,https://www.bratislava-escape.com/guides/blue-church/,2027-01-01,unconfirmed
+bts-st-martins-cathedral,bratislava,famous,St Martin's Cathedral Bratislava,false,https://www.bratislava-escape.com/guides/st-martins-cathedral/,2027-01-01,unconfirmed
+bts-michaels-gate,bratislava,famous,Michael's Gate Bratislava,false,https://www.bratislava-escape.com/guides/michaels-gate/,2027-01-01,unconfirmed
+bts-devin-castle,bratislava,hiddenGem,Devín Castle,true,https://www.bratislava-escape.com/guides/devin-castle-guide/,2027-01-01,unconfirmed
+bts-heydukova-synagogue,bratislava,hiddenGem,Heydukova Synagogue Bratislava,true,https://www.synagogue.sk/en/visit/,2026-12-30,unconfirmed
