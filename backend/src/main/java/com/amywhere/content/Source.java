@@ -1,4 +1,4 @@
-package com.amywhere.place;
+package com.amywhere.content;
 
 import com.amywhere.common.SourceStatus;
 import jakarta.persistence.Embeddable;

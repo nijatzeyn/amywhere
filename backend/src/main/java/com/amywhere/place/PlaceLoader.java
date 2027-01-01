@@ -1,6 +1,7 @@
 package com.amywhere.place;
 
 import com.amywhere.common.AmywhereProperties;
+import com.amywhere.content.ContentFiles;
 import java.io.IOException;
 import java.util.List;
 import org.slf4j.Logger;
@@ -35,7 +36,7 @@ class PlaceLoader implements ApplicationRunner {
     @Transactional
     public void run(ApplicationArguments args) throws IOException {
         Resource directory = resources.getResource(properties.contentLocation());
-        if (!directory.createRelative(PlaceFileReader.PLACES).exists()) {
+        if (!ContentFiles.exists(directory, PlaceFileReader.PLACES)) {
             log.warn("No place files in {}, places stay as they are", properties.contentLocation());
             return;
         }

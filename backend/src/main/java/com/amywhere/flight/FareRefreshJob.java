@@ -1,5 +1,6 @@
 package com.amywhere.flight;
 
+import com.amywhere.destination.Destination;
 import com.amywhere.destination.DestinationService;
 import java.time.Clock;
 import java.time.LocalDate;
@@ -46,7 +47,8 @@ class FareRefreshJob {
         int loaded = 0;
         int failuresInARow = 0;
         for (String origin : properties.refreshOrigins()) {
-            for (String destination : destinations.allIata()) {
+            for (Destination city : destinations.findAll()) {
+                String destination = city.getIata();
                 if (origin.equals(destination)) {
                     continue;
                 }

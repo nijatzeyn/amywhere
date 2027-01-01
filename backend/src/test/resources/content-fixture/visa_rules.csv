@@ -1,0 +1,5 @@
+citizenship,country_code,requirement,apply_country_code,processing_min_days,processing_max_days,fee_amount,fee_currency,service_fee_amount,service_fee_currency,allowed_stay_days,official_url,cutoff_days,buffer_days,opens_months_before,open_fields,source_url,checked_at,status
+AZ,GE,none,,,,,,,,365,https://example.com/ge,0,0,,insurance:unconfirmed,https://example.com/ge-rule,2026-12-30,confirmed
+AZ,FR,visa,FR,15,45,35,EUR,30.50,EUR,90,https://example.com/fr,15,60,6,,https://example.com/fr-rule,2026-12-30,confirmed
+AZ,BE,visa,FR,15,45,35,EUR,,,90,https://example.com/be,15,60,6,serviceFee:missing,https://example.com/be-rule,2026-12-01,confirmed
+AZ,JP,visa,JP,,,,,,,,https://example.com/jp,14,30,,fee:missing;processingDays:missing,https://example.com/jp-rule,2026-12-30,unconfirmed

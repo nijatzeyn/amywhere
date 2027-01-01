@@ -1,5 +1,6 @@
 package com.amywhere.place;
 
+import com.amywhere.content.Source;
 import jakarta.persistence.Embeddable;
 import jakarta.persistence.Embedded;
 import java.math.BigDecimal;

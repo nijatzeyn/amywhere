@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
+import com.amywhere.content.InvalidContentException;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -62,7 +63,7 @@ class PlaceFileReaderTest {
                 .isThrownBy(this::read)
                 .withMessageContaining("place_translations.csv, row 2: description is empty")
                 .withMessageContaining("par-tower: no 'ru' translation")
-                .withMessageContaining("row 1: expected 0 <= min <= max")
+                .withMessageContaining("row 1: min is greater than max")
                 .withMessageContaining("row 2: min, max and currency")
                 .withMessageContaining("row 3: source_url must be a full link")
                 .withMessageContaining("row 4: ")

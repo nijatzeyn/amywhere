@@ -26,20 +26,13 @@ public class DestinationService {
     }
 
     @Transactional(readOnly = true)
-    public boolean exists(String id) {
-        return destinations.existsById(id);
-    }
-
-    /** IATA city code used by the fare source. */
-    @Transactional(readOnly = true)
-    public String iataOf(String id) {
+    public Destination get(String id) {
         return destinations.findById(id)
-                .map(Destination::getIata)
                 .orElseThrow(() -> ApiException.notFound(ErrorCode.DESTINATION_NOT_FOUND, "Unknown destination"));
     }
 
     @Transactional(readOnly = true)
-    public List<String> allIata() {
-        return destinations.findAll().stream().map(Destination::getIata).toList();
+    public List<Destination> findAll() {
+        return destinations.findAll();
     }
 }

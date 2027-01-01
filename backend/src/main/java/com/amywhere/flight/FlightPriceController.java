@@ -22,7 +22,8 @@ class FlightPriceController {
             @PathVariable String id,
             @RequestParam(defaultValue = "BAK") String origin,
             @RequestParam @DateTimeFormat(iso = ISO.DATE) LocalDate departOn,
-            @RequestParam @DateTimeFormat(iso = ISO.DATE) LocalDate returnOn) {
-        return service.getPrice(id, origin, departOn, returnOn);
+            @RequestParam @DateTimeFormat(iso = ISO.DATE) LocalDate returnOn,
+            @RequestParam(required = false) String citizenship) {
+        return service.getPrice(id, origin, departOn, returnOn, citizenship);
     }
 }

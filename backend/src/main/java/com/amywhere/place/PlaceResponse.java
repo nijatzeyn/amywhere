@@ -3,6 +3,7 @@ package com.amywhere.place;
 import com.amywhere.common.AppLocale;
 import com.amywhere.common.MoneyRange;
 import com.amywhere.common.SourceStatus;
+import com.amywhere.content.Source;
 import com.amywhere.destination.ImageResponse;
 import com.amywhere.exchangerate.AznConverter;
 import com.fasterxml.jackson.annotation.JsonProperty;

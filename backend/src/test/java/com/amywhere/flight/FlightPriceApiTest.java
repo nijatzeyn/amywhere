@@ -40,7 +40,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
 /** A zero cache time makes every test ask the (fake) source again. */
-@SpringBootTest(properties = {"amywhere.fare.confirmed-for=0s", "amywhere.fare.marker=12345"})
+@SpringBootTest(properties = {"amywhere.fare.confirmed-for=0s", "amywhere.fare.marker=12345",
+    "amywhere.content-location=classpath:/content-fixture/"})
 @AutoConfigureMockMvc
 @Import(PostgresTestConfiguration.class)
 class FlightPriceApiTest {
@@ -113,6 +114,24 @@ class FlightPriceApiTest {
                 .andExpect(jsonPath("$.alternativeDates[*].departOn")
                         .value(contains("2027-02-12", "2027-02-05", "2027-02-24")))
                 .andExpect(jsonPath("$.alternativeDates[*].price.amount").value(contains(290, 310, 500)));
+    }
+
+    /** Today is 31 January and the visa cutoff is 15 days, so 15 February is the first day in time. */
+    @Test
+    void putsDatesTooLateForAVisaLast() throws Exception {
+        Fare[] fares = {fare("2027-02-05", 100, "2027-01-30"), fare("2027-02-14", 150, "2027-01-30"),
+            fare("2027-02-15", 400, "2027-01-30"), fare("2027-02-20", 300, "2027-01-30")};
+        months(fares);
+        exact(fares);
+
+        mvc.perform(get("/v1/destinations/paris/flight-price")
+                        .param("departOn", "2027-02-10").param("returnOn", "2027-02-14").param("citizenship", "AZ"))
+                .andExpect(jsonPath("$.alternativeDates[*].price.amount").value(contains(300, 400, 100)))
+                .andExpect(jsonPath("$.alternativeDates[*].visaWarningLevel")
+                        .value(contains("yellow", "yellow", "red")));
+        request("2027-02-10", "2027-02-14")
+                .andExpect(jsonPath("$.alternativeDates[*].price.amount").value(contains(100, 150, 300)))
+                .andExpect(jsonPath("$.alternativeDates[0].visaWarningLevel").value(nullValue()));
     }
 
     @Test

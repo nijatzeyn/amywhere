@@ -1,5 +1,6 @@
 package com.amywhere.place;
 
+import com.amywhere.content.Source;
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Embedded;

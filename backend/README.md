@@ -51,6 +51,18 @@ Put only approved texts there. This repository may be public, so no drafts and n
 - `0,0` means free. Empty `min`, `max` and `currency` mean the price is unknown.
 - Price periods of one place must not overlap and must use one currency.
 
+Visa rules come from two more files in the same directory. They are kept in memory, not in the database.
+
+| File | Columns |
+| --- | --- |
+| `visa_rules.csv` | `citizenship, country_code, requirement, apply_country_code, processing_min_days, processing_max_days, fee_amount, fee_currency, service_fee_amount, service_fee_currency, allowed_stay_days, official_url, cutoff_days, buffer_days, opens_months_before, open_fields, source_url, checked_at, status` |
+| `visa_texts.csv` | `citizenship, country_code, locale, type, apply_at, passport_validity, notes` |
+
+- `requirement`: `none`, `eVisa` or `visa`.
+- `apply_country_code`: the country whose mission decides, e.g. `FR` for Belgium.
+- `open_fields`: fields less certain than the rule, e.g. `serviceFee:unconfirmed;processingDays:missing`.
+- The `az` text is required. Other languages fall back to it. Separate notes with `|`.
+
 See `src/test/resources/content-fixture` for an example.
 
 Prices are converted to AZN with the official rates of the Central Bank (`CbarClient`), fetched at

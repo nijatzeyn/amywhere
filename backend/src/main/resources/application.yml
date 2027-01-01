@@ -24,6 +24,8 @@ amywhere:
   content-location: classpath:/content/
   max-trip-days: 30                 # departure and return days included
   content-stale-after-days: 100
+  visa-stale-after-days: 10
+  supported-citizenships: [AZ]
   exchange-rate-max-age-days: 7
   exchange-rate-refresh-enabled: true   # asks the Central Bank at startup and every 6 hours
   fare:

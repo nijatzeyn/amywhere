@@ -8,6 +8,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.amywhere.destination.Destination;
 import com.amywhere.destination.DestinationService;
 import java.time.Clock;
 import java.time.Duration;
@@ -32,7 +33,8 @@ class FareRefreshJobTest {
 
     @BeforeEach
     void setDestinations() {
-        when(destinations.allIata()).thenReturn(List.of("IST", "PAR"));
+        when(destinations.findAll()).thenReturn(
+                List.of(new Destination("istanbul", "TR", "IST"), new Destination("paris", "FR", "PAR")));
     }
 
     @Test

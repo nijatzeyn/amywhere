@@ -1,9 +1,7 @@
 package com.amywhere.place;
 
 import com.amywhere.common.AmywhereProperties;
-import com.amywhere.common.ApiException;
 import com.amywhere.common.AppLocale;
-import com.amywhere.common.ErrorCode;
 import com.amywhere.common.TripDates;
 import com.amywhere.destination.DestinationService;
 import com.amywhere.exchangerate.AznConverter;
@@ -41,9 +39,7 @@ public class ContentService {
             String destinationId, LocalDate departOn, LocalDate returnOn, AppLocale locale) {
         LocalDate today = LocalDate.now(clock);
         TripDates trip = TripDates.of(departOn, returnOn, today, properties.maxTripDays());
-        if (!destinations.exists(destinationId)) {
-            throw ApiException.notFound(ErrorCode.DESTINATION_NOT_FOUND, "Unknown destination");
-        }
+        destinations.get(destinationId);   // 404 if unknown
 
         AznConverter converter = exchangeRates.currentConverter();
         LocalDate staleBefore = today.minusDays(properties.contentStaleAfterDays());

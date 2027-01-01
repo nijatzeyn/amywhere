@@ -18,6 +18,12 @@ public class Destination {
         // for JPA
     }
 
+    public Destination(String id, String countryCode, String iata) {
+        this.id = id;
+        this.countryCode = countryCode;
+        this.iata = iata;
+    }
+
     public String getId() {
         return id;
     }

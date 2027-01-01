@@ -5,5 +5,5 @@ import java.util.List;
 
 /** {@code deeplink} is always present: without a fare the person can still search on the ticket site. */
 public record FlightPriceResponse(
-        Maybe<FareResponse> fare, String deeplink, List<FareResponse> alternativeDates) {
+        Maybe<FareResponse> fare, String deeplink, List<AlternativeFareResponse> alternativeDates) {
 }

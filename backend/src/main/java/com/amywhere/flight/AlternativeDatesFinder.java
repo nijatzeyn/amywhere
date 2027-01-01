@@ -13,6 +13,7 @@ import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -38,8 +39,14 @@ class AlternativeDatesFinder {
         this.clock = clock;
     }
 
-    /** Cheapest first. Every returned fare was confirmed for its exact dates. */
-    List<Fare> find(Route route, TripDates trip) {
+    /**
+     * Cheapest first, but days that are too late for a visa come last and only fill free places.
+     * Every returned fare was confirmed for its exact dates.
+     */
+    List<Fare> find(Route route, TripDates trip, Predicate<LocalDate> tooLateForVisa) {
+        Comparator<Fare> order = Comparator.<Fare, Boolean>comparing(fare -> tooLateForVisa.test(fare.departOn()))
+                .thenComparingLong(Fare::priceAzn)
+                .thenComparing(Fare::departOn);
         LocalDate today = LocalDate.now(clock);
         LocalDate earliest = trip.departOn().minusDays(properties.alternativeWindowDays());
         LocalDate from = earliest.isBefore(today) ? today : earliest;
@@ -49,6 +56,7 @@ class AlternativeDatesFinder {
         loadMissingMonths(route, from, to, nights);
         List<Fare> candidates = fares.findCandidates(route, from, to, nights).stream()
                 .filter(fare -> !fare.departOn().equals(trip.departOn()))
+                .sorted(order)
                 .toList();
 
         List<Fare> found = new ArrayList<>();
@@ -62,7 +70,7 @@ class AlternativeDatesFinder {
             runAll(checks).forEach(found::add);
             next = end;
         }
-        found.sort(Comparator.comparingLong(Fare::priceAzn).thenComparing(Fare::departOn));
+        found.sort(order);
         return found;
     }
 
