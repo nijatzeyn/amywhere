@@ -1,0 +1,5 @@
+place_id,destination_id,kind,map_query,check_before_visit,source_url,checked_at,status
+par-tower,paris,famous,Test Tower & Café,false,https://example.com/tower,2026-12-30,unconfirmed
+par-museum,paris,famous,Test Museum,true,https://example.com/museum,2026-12-30,unconfirmed
+par-garden,paris,hiddenGem,Test Garden,false,https://example.com/garden,2026-06-01,confirmed
+par-alley,paris,hiddenGem,Test Alley,false,https://example.com/alley,2026-12-30,unconfirmed

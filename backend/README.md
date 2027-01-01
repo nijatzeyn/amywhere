@@ -31,3 +31,27 @@ The database schema changes only through a new file in `src/main/resources/db/mi
 (`V3__...sql`). Never edit a migration that has already been merged.
 
 Secrets are never committed. Database settings come from `DB_URL`, `DB_USERNAME` and `DB_PASSWORD`.
+
+## Content files
+
+Places come from three CSV files in `src/main/resources/content/`. They replace the database content
+at every startup. If a file has a mistake, the application lists all problems and does not start.
+
+Put only approved texts there. This repository may be public, so no drafts and no internal notes.
+
+| File | Columns |
+| --- | --- |
+| `places.csv` | `place_id, destination_id, kind, map_query, check_before_visit, source_url, checked_at, status` |
+| `place_translations.csv` | `place_id, locale, name, description, note` |
+| `place_prices.csv` | `place_id, valid_from, valid_to, min, max, currency, source_url, checked_at, status` |
+
+- `kind`: `famous` or `hiddenGem`. `status`: `confirmed`, `unconfirmed` or `conflicting`.
+- Every place needs all four languages. `note` may be empty.
+- Dates are `YYYY-MM-DD`; an empty `valid_from` or `valid_to` means no limit, and both days count.
+- `0,0` means free. Empty `min`, `max` and `currency` mean the price is unknown.
+- Price periods of one place must not overlap.
+
+See `src/test/resources/content-fixture` for an example.
+
+Prices are converted to AZN with the `exchange_rate` table. Nothing fills that table yet, so paid
+places show an unknown price until the exchange rate job is built.

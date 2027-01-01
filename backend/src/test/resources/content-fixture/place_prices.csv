@@ -1,0 +1,6 @@
+place_id,valid_from,valid_to,min,max,currency,source_url,checked_at,status
+par-tower,,2027-01-10,36.70,36.70,EUR,https://example.com/tower-old,2026-12-30,unconfirmed
+par-tower,2027-01-11,,,,,https://example.com/tower-new,2026-12-30,confirmed
+par-museum,,2027-03-31,10,16,EUR,https://example.com/museum-winter,2026-12-30,unconfirmed
+par-museum,2027-04-01,2027-09-30,22,22,EUR,https://example.com/museum-summer,2026-12-30,conflicting
+par-garden,,,0,0,EUR,https://example.com/garden,2026-06-01,confirmed

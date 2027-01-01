@@ -1,0 +1,17 @@
+place_id,locale,name,description,note
+par-tower,az,Tower az,"Tower, described in az",
+par-tower,ru,Tower ru,"Tower, described in ru",
+par-tower,en,Tower en,"Tower, described in en",
+par-tower,tr,Tower tr,"Tower, described in tr",
+par-museum,az,Museum az,"Museum, described in az",Book ahead (az)
+par-museum,ru,Museum ru,"Museum, described in ru",Book ahead (ru)
+par-museum,en,Museum en,"Museum, described in en",Book ahead (en)
+par-museum,tr,Museum tr,"Museum, described in tr",Book ahead (tr)
+par-garden,az,Garden az,"Garden, described in az",
+par-garden,ru,Garden ru,"Garden, described in ru",
+par-garden,en,Garden en,"Garden, described in en",
+par-garden,tr,Garden tr,"Garden, described in tr",
+par-alley,az,Alley az,"Alley, described in az",
+par-alley,ru,Alley ru,"Alley, described in ru",
+par-alley,en,Alley en,"Alley, described in en",
+par-alley,tr,Alley tr,"Alley, described in tr",

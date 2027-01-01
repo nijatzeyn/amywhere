@@ -17,6 +17,11 @@ public class ApiExceptionHandler {
     private static final Logger log = LoggerFactory.getLogger(ApiExceptionHandler.class);
 
     @ExceptionHandler
+    ResponseEntity<ApiError> handleApiException(ApiException e) {
+        return ResponseEntity.status(e.status()).body(e.body());
+    }
+
+    @ExceptionHandler
     ResponseEntity<ApiError> handleMissingParameter(MissingServletRequestParameterException e) {
         return ResponseEntity.badRequest()
                 .body(ApiError.invalidField(e.getParameterName(), "Required parameter is missing"));

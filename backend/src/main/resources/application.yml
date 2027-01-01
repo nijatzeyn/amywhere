@@ -10,9 +10,18 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: validate   # Flyway owns the schema
+    properties:
+      hibernate.default_batch_fetch_size: 100   # avoids one query per place
 
 management:
   endpoints:
     web:
       exposure:
         include: health
+
+# Business thresholds. They are assumptions that may change, so they live only here.
+amywhere:
+  content-location: classpath:/content/
+  max-trip-days: 30                 # departure and return days included
+  content-stale-after-days: 100
+  exchange-rate-max-age-days: 7

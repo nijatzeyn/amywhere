@@ -12,6 +12,10 @@ public record ApiError(ErrorCode code, String message, Map<String, ErrorCode> fi
     }
 
     public static ApiError invalidField(String field, String message) {
-        return new ApiError(ErrorCode.INVALID_INPUT, message, Map.of(field, ErrorCode.INVALID_INPUT));
+        return invalidField(field, ErrorCode.INVALID_INPUT, message);
+    }
+
+    public static ApiError invalidField(String field, ErrorCode code, String message) {
+        return new ApiError(code, message, Map.of(field, code));
     }
 }
