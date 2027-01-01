@@ -191,6 +191,47 @@ class BudgetApiTest {
                 .andExpect(jsonPath("$.savings[0].saved.amount").value(121));
     }
 
+    /** Two nights: 395|489. With a hostel as well: 395|429, which fits. */
+    @Test
+    void addsATwoStepSavingThatFitsAfterTheSingleOnes() throws Exception {
+        fare("TBS", FOUR_DAYS, 311);
+        fare("TBS", new TripDates(date("2027-03-10"), date("2027-03-12")), 300);
+
+        estimate("tbilisi", 440L, "AZ")
+                .andExpect(jsonPath("$.savings[0].changes[*].kind").value(contains("fewerNights")))
+                .andExpect(jsonPath("$.savings[0].total.max").value(489))
+                .andExpect(jsonPath("$.savings[1].changes[*].kind").value(contains("fewerNights", "cheaperStay")))
+                .andExpect(jsonPath("$.savings[1].total.max").value(429));
+    }
+
+    /** With a hostel, two nights cost up to 429 and one night up to 334. */
+    @Test
+    void cutsMoreNightsIfOnlyThatFitsWithACheaperStay() throws Exception {
+        fare("TBS", FOUR_DAYS, 311);
+        fare("TBS", new TripDates(date("2027-03-10"), date("2027-03-12")), 300);
+        fare("TBS", new TripDates(date("2027-03-10"), date("2027-03-11")), 250);
+
+        estimate("tbilisi", 400L, "AZ")
+                .andExpect(jsonPath("$.savings[0].changes[0].nights").value(2))
+                .andExpect(jsonPath("$.savings[1].changes[0].nights").value(1))
+                .andExpect(jsonPath("$.savings[1].changes[1].kind").value("cheaperStay"))
+                .andExpect(jsonPath("$.savings[1].total.max").value(334));
+    }
+
+    @Test
+    void suggestsOtherDestinationsWhenThereIsNoTicketPrice() throws Exception {
+        fare("IST", FOUR_DAYS, 200);
+
+        estimate("tbilisi", 600L, "AZ")
+                .andExpect(jsonPath("$.verdict").value(nullValue()))
+                .andExpect(jsonPath("$.tripShortfall").value(nullValue()))
+                .andExpect(jsonPath("$.savings").isEmpty())
+                .andExpect(jsonPath("$.suggestionsType").value("withinReach"))
+                .andExpect(jsonPath("$.suggestions[*].destinationId").value(contains("istanbul")));
+        estimate("tbilisi", 600L, null).andExpect(jsonPath("$.suggestions").isEmpty());
+        estimate("tbilisi", null, "AZ").andExpect(jsonPath("$.suggestions").isEmpty());
+    }
+
     /** Budget 400, limit 520. Istanbul: 90|180 + 40|120 + 20 + fare. */
     @Test
     void suggestsOnlySafeDestinationsNearTheBudget() throws Exception {
@@ -247,6 +288,7 @@ class BudgetApiTest {
                 .andExpect(jsonPath("$.components[1].range.value.min").value(70))
                 .andExpect(jsonPath("$.visaCostIncluded").value(true))
                 .andExpect(jsonPath("$.visaServiceFeeIncluded").value(false))
+                .andExpect(jsonPath("$.components[3].range.value.min").value(12))   // 3 nights x (3 + 4 + 4.5) / 3
                 .andExpect(jsonPath("$.verdict").value("enough"));
     }
 
@@ -306,6 +348,9 @@ class BudgetApiTest {
         "{\"amount\":0,\"currency\":\"AZN\"};BUDGET_NOT_POSITIVE",
         "{\"amount\":-5,\"currency\":\"AZN\"};BUDGET_NOT_POSITIVE",
         "{\"amount\":500,\"currency\":\"USD\"};INVALID_INPUT",
+        "{\"amount\":300.50,\"currency\":\"AZN\"};INVALID_INPUT",
+        "{\"amount\":1e999999999,\"currency\":\"AZN\"};INVALID_INPUT",
+        "{\"currency\":\"AZN\"};INVALID_INPUT",
         "{\"amount\":\"abc\",\"currency\":\"AZN\"};INVALID_INPUT",
         "[;INVALID_INPUT"
     })

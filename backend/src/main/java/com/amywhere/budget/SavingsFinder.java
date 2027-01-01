@@ -64,28 +64,35 @@ class SavingsFinder {
         boolean wholeTrip = budget.mode() == BudgetMode.WHOLE_TRIP;
 
         var dates = tasks.start(() -> cheapestOtherDates(request, costs.trip(), List.of()));
-        Optional<Option> nights = wholeTrip ? fewerNights(request) : Optional.empty();
+        List<Option> shorterTrips = wholeTrip ? shorterTrips(request) : List.of();
+        Optional<Option> nights = fewerNights(request, shorterTrips);
         Optional<Option> stay = wholeTrip ? cheaperStay(request, costs.trip(), costs.fare().value(), List.of())
                 : Optional.empty();
         List<Option> options = new ArrayList<>(
                 Stream.of(dates.join(), nights, stay).flatMap(Optional::stream).toList());
 
-        if (wholeTrip && options.stream().noneMatch(option -> isEnoughChange(request, option))) {
-            List<Option> pairs = Stream.of(
+        if (wholeTrip && options.stream().noneMatch(option -> fits(request, option))) {
+            boolean oneChangeHelps = options.stream().anyMatch(option -> isEnoughChange(request, option));
+            Stream.of(
                             nights.flatMap(o -> cheapestOtherDates(request, o.trip(), o.changes())),
-                            nights.flatMap(o -> cheaperStay(request, o.trip(), o.fare(), o.changes())),
-                            dates.join().flatMap(o -> cheaperStay(request, o.trip(), o.fare(), o.changes())))
+                            fewerNightsAndCheaperStay(request, shorterTrips, nights),
+                            dates.join().flatMap(o -> withCheaperStay(request, o)))
                     .flatMap(Optional::stream)
-                    .toList();
-            options.addAll(pairs);
+                    .filter(pair -> !oneChangeHelps || fits(request, pair))
+                    .forEach(options::add);
         }
         return options.stream()
                 .filter(option -> option.price().max() < price.max() && budget.isNear(option.price()))
                 .sorted(Comparator.<Option, Boolean>comparing(option -> !isEnoughChange(request, option))
+                        .thenComparing(option -> option.changes().size())
                         .thenComparing(option -> option.price().max()))
                 .map(option -> new Saving(
                         option.changes(), option.price(), Money.azn(price.max() - option.price().max())))
                 .toList();
+    }
+
+    private static boolean fits(Request request, Option option) {
+        return request.budget().verdictFor(option.price()) == Verdict.ENOUGH;
     }
 
     private static boolean isEnoughChange(Request request, Option option) {
@@ -108,8 +115,8 @@ class SavingsFinder {
         return visas.warningFor(request.citizenship(), countryCode, departOn).orElse(null) == WarningLevel.RED;
     }
 
-    /** The smallest cut that is enough, or else the cheapest one. */
-    private Optional<Option> fewerNights(Request request) {
+    /** The same trip with one night less, two nights less and so on, if there is a ticket. */
+    private List<Option> shorterTrips(Request request) {
         TripDates trip = request.costs().trip();
         int maxCut = Math.min(properties.maxFewerNights(), trip.nights() - 1);
         List<Supplier<Optional<Option>>> checks = IntStream.rangeClosed(1, maxCut)
@@ -118,11 +125,29 @@ class SavingsFinder {
                         .flatMap(fare -> option(request, shorter, fare, false,
                                 List.of(Change.fewerNights(shorter.nights())))))
                 .toList();
-        List<Option> options = tasks.runAll(checks);
-        return options.stream()
+        return tasks.runAll(checks);
+    }
+
+    /** The smallest cut that is enough, or else the cheapest one. */
+    private static Optional<Option> fewerNights(Request request, List<Option> shorterTrips) {
+        return shorterTrips.stream()
                 .filter(option -> isEnoughChange(request, option))
                 .findFirst()
-                .or(() -> options.stream().min(Comparator.comparing(option -> option.price().max())));
+                .or(() -> shorterTrips.stream().min(Comparator.comparing(option -> option.price().max())));
+    }
+
+    /** The smallest cut that fits the budget together with a cheaper stay, or else {@code nights} with it. */
+    private Optional<Option> fewerNightsAndCheaperStay(
+            Request request, List<Option> shorterTrips, Optional<Option> nights) {
+        return shorterTrips.stream()
+                .flatMap(option -> withCheaperStay(request, option).stream())
+                .filter(option -> fits(request, option))
+                .findFirst()
+                .or(() -> nights.flatMap(option -> withCheaperStay(request, option)));
+    }
+
+    private Optional<Option> withCheaperStay(Request request, Option option) {
+        return cheaperStay(request, option.trip(), option.fare(), option.changes());
     }
 
     private Optional<Option> cheaperStay(Request request, TripDates trip, Fare fare, List<Change> before) {

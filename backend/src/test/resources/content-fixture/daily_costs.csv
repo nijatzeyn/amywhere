@@ -30,7 +30,9 @@ cairo,food,low,10,EGP,https://example.com/cost-cairo-food,2026-12-30,unconfirmed
 cairo,food,high,20,EGP,https://example.com/cost-cairo-food,2026-12-30,unconfirmed
 cairo,transport,low,5,EGP,https://example.com/cost-cairo-transport,2026-12-30,unconfirmed
 cairo,transport,high,5,EGP,https://example.com/cost-cairo-transport,2026-12-30,unconfirmed
-brussels,lodging,low,20,AZN,https://example.com/cost-brussels-lodging,2026-12-30,unconfirmed
+brussels,lodging,low,3,AZN,https://example.com/cost-brussels-lodging,2026-12-30,unconfirmed
+brussels,lodging,low,4,AZN,https://example.com/cost-brussels-lodging,2026-12-30,unconfirmed
+brussels,lodging,low,4.5,AZN,https://example.com/cost-brussels-lodging,2026-12-30,unconfirmed
 brussels,lodging,high,50,AZN,https://example.com/cost-brussels-lodging,2026-12-30,unconfirmed
 brussels,food,low,10,AZN,https://example.com/cost-brussels-food,2026-12-30,unconfirmed
 brussels,food,high,20,AZN,https://example.com/cost-brussels-food,2026-12-30,unconfirmed

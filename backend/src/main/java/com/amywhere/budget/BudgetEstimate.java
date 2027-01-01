@@ -7,7 +7,8 @@ import java.util.List;
 
 /**
  * {@code verdict} is null if there is no budget, or if a cost needed to judge it is unknown.
- * Savings and suggestions are only searched when the budget is not clearly enough.
+ * Savings are only searched when the budget is not clearly enough, suggestions also when the chosen
+ * destination has no ticket price.
  */
 public record BudgetEstimate(
         List<CostComponent> components,
@@ -24,7 +25,11 @@ public record BudgetEstimate(
         List<Suggestion> suggestions) {
 
     static BudgetEstimate withoutVerdict(TripCosts costs) {
-        return of(costs, null, null, null, List.of(), SuggestionFinder.Suggestions.none());
+        return withoutVerdict(costs, SuggestionFinder.Suggestions.none());
+    }
+
+    static BudgetEstimate withoutVerdict(TripCosts costs, SuggestionFinder.Suggestions suggestions) {
+        return of(costs, null, null, null, List.of(), suggestions);
     }
 
     static BudgetEstimate of(

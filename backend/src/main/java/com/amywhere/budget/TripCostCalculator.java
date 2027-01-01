@@ -100,9 +100,8 @@ class TripCostCalculator {
         if (low.size() + (lowOnly ? 0 : high.size()) < rows.size()) {
             return CostComponent.missing(kind, Missing.SOURCE_UNAVAILABLE);   // no exchange rate
         }
-        BigDecimal factor = BigDecimal.valueOf(times);
-        BigDecimal one = average(low).multiply(factor);
-        BigDecimal other = average(high).multiply(factor);
+        BigDecimal one = averageTimes(low, times);
+        BigDecimal other = averageTimes(high, times);
         return CostComponent.of(
                 kind,
                 Maybe.of(AznConverter.toWholeManats(one.min(other), one.max(other))),
@@ -118,9 +117,11 @@ class TripCostCalculator {
                 .toList();
     }
 
-    private static BigDecimal average(List<BigDecimal> amounts) {
+    /** Divides last, so that a repeating decimal cannot turn 11.50 into 11.49. */
+    private static BigDecimal averageTimes(List<BigDecimal> amounts, int times) {
         return amounts.stream()
                 .reduce(BigDecimal.ZERO, BigDecimal::add)
+                .multiply(BigDecimal.valueOf(times))
                 .divide(BigDecimal.valueOf(amounts.size()), MathContext.DECIMAL64);
     }
 

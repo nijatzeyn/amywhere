@@ -19,6 +19,9 @@ import com.amywhere.flight.Route;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
+import java.util.function.BiFunction;
+import java.util.function.Supplier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -87,8 +90,16 @@ class BudgetService {
             return BudgetEstimate.withoutVerdict(costs);
         }
         Budget budget =
-                new Budget(request.budget().amount(), request.mode(), budgetProperties.nearLimitPercent());
+                new Budget(request.budget().wholeManats(), request.mode(), budgetProperties.nearLimitPercent());
         MoneyRange price = budget.priceOf(costs).value();
+        // Fares that could not be confirmed now are looked up in the stored ones.
+        BiFunction<Route, TripDates, Optional<Fare>> fareLookup =
+                sourceIsUp ? fares::findConfirmed : fares::findStored;
+        Supplier<Suggestions> otherDestinations = () -> suggestionFinder.find(
+                destination, route.origin(), trip, request.citizenship(), budget, fareLookup, converter);
+        if (!fare.isPresent()) {
+            return BudgetEstimate.withoutVerdict(costs, otherDestinations.get());
+        }
         if (price == null) {
             return BudgetEstimate.withoutVerdict(costs);
         }
@@ -97,11 +108,8 @@ class BudgetService {
         List<Saving> savings = List.of();
         Suggestions suggestions = Suggestions.none();
         if (verdict != Verdict.ENOUGH) {
-            boolean askSource = sourceIsUp;
-            var search = tasks.start(() -> suggestionFinder.find(
-                    destination, route.origin(), trip, request.citizenship(), budget,
-                    askSource ? fares::findConfirmed : fares::findStored, converter));
-            if (askSource) {
+            var search = tasks.start(otherDestinations);
+            if (sourceIsUp) {
                 savings = savingsFinder.find(costs, price, route, request.citizenship(), budget, converter);
             }
             suggestions = search.join();
