@@ -40,7 +40,7 @@ public class VisaService {
 
     Maybe<VisaResponse> getVisa(String destinationId, String citizenship, LocalDate departOn, AppLocale locale) {
         LocalDate today = LocalDate.now(clock);
-        TripDates.of(departOn, departOn, today, properties.maxTripDays());
+        TripDates.of(departOn, departOn, today, properties);
         String countryCode = destinations.get(destinationId).getCountryCode();
         return findRule(citizenship, countryCode)
                 .map(rule -> VisaResponse.from(

@@ -8,6 +8,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public record AmywhereProperties(
         String contentLocation,
         int maxTripDays,
+        int maxMonthsAhead,
         int contentStaleAfterDays,
         int visaStaleAfterDays,
         List<String> supportedCitizenships,

@@ -23,6 +23,7 @@ management:
 amywhere:
   content-location: classpath:/content/
   max-trip-days: 30                 # departure and return days included
+  max-months-ahead: 11   # ticket links carry no year, so a later date would be ambiguous
   content-stale-after-days: 100
   visa-stale-after-days: 10
   supported-citizenships: [AZ]

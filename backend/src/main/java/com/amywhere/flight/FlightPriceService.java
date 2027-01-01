@@ -49,9 +49,9 @@ class FlightPriceService {
 
     FlightPriceResponse getPrice(
             String destinationId, String origin, LocalDate departOn, LocalDate returnOn, String citizenship) {
-        TripDates trip = TripDates.of(departOn, returnOn, LocalDate.now(clock), properties.maxTripDays());
+        TripDates trip = TripDates.of(departOn, returnOn, LocalDate.now(clock), properties);
         Destination destination = destinations.get(destinationId);
-        Route route = Route.of(origin, destination.getIata());
+        Route route = Route.of(origin, destination);
         Function<LocalDate, WarningLevel> visaWarning =
                 day -> visas.warningFor(citizenship, destination.getCountryCode(), day).orElse(null);
         visaWarning.apply(departOn);   // rejects a malformed citizenship before any search

@@ -238,6 +238,18 @@ class BudgetApiTest {
                 .andExpect(jsonPath("$.suggestions[*].destinationId").value(not(hasItem("paris"))));
     }
 
+    /** The fixture knows the Belgian fee of 35 EUR, but not the service fee. */
+    @Test
+    void includesTheVisaFeeWhenOnlyTheServiceFeeIsUnknown() throws Exception {
+        fare("BRU", FOUR_DAYS, 100);
+
+        estimate("brussels", 5000L, "AZ")
+                .andExpect(jsonPath("$.components[1].range.value.min").value(70))
+                .andExpect(jsonPath("$.visaCostIncluded").value(true))
+                .andExpect(jsonPath("$.visaServiceFeeIncluded").value(false))
+                .andExpect(jsonPath("$.verdict").value("enough"));
+    }
+
     @ParameterizedTest
     @CsvSource({
         "tbilisi,,CITIZENSHIP_REQUIRED,false",     // the visa cost is unknown

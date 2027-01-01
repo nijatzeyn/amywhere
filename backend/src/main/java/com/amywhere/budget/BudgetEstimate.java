@@ -14,6 +14,7 @@ public record BudgetEstimate(
         Maybe<MoneyRange> total,
         boolean ticketIncluded,
         boolean visaCostIncluded,
+        Boolean visaServiceFeeIncluded,
         Boolean insuranceCostIncluded,
         Verdict verdict,
         Money ticketShortfall,
@@ -35,7 +36,8 @@ public record BudgetEstimate(
             SuggestionFinder.Suggestions suggestions) {
         return new BudgetEstimate(
                 costs.components(), costs.total(),
-                costs.includes(CostKind.TICKET), costs.includes(CostKind.VISA), costs.insuranceCostIncluded(),
+                costs.includes(CostKind.TICKET), costs.includes(CostKind.VISA),
+                costs.visaServiceFeeIncluded(), costs.insuranceCostIncluded(),
                 verdict, ticketShortfall, tripShortfall,
                 savings, suggestions.type(), suggestions.items());
     }

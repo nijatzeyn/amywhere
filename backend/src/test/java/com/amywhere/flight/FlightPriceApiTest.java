@@ -192,6 +192,8 @@ class FlightPriceApiTest {
     @CsvSource({
         "paris,PAR,400,SAME_ORIGIN_AND_DESTINATION",
         "paris,par,400,SAME_ORIGIN_AND_DESTINATION",
+        "paris,CDG,400,SAME_ORIGIN_AND_DESTINATION",
+        "istanbul,saw,400,SAME_ORIGIN_AND_DESTINATION",
         "paris,B4K,400,INVALID_INPUT",
         "paris,BAKU,400,INVALID_INPUT",
         "nowhere,BAK,404,DESTINATION_NOT_FOUND"
@@ -203,6 +205,21 @@ class FlightPriceApiTest {
                 .andExpect(status().is(status))
                 .andExpect(jsonPath("$.code").value(code));
         verify(source, never()).findByDates(any(), any(), any());
+    }
+
+    /** Today is 31 January, so the last day 11 months ahead is 31 December. */
+    @ParameterizedTest
+    @CsvSource({
+        "2027-12-31,2028-01-03,200",
+        "2028-01-01,2028-01-03,400",
+        "2029-05-10,2029-05-13,400",
+        "+999999999-12-30,+999999999-12-31,400"
+    })
+    void rejectsDatesTooFarAheadForTheTicketLink(String departOn, String returnOn, int status) throws Exception {
+        request(departOn, returnOn).andExpect(status().is(status))
+                .andExpect(status == 200
+                        ? jsonPath("$.deeplink").value("https://www.aviasales.com/search/BAK3112PAR03011?marker=12345")
+                        : jsonPath("$.code").value("DATE_TOO_FAR"));
     }
 
     @Test

@@ -11,26 +11,38 @@ import com.amywhere.exchangerate.AznConverter;
 import java.time.LocalDate;
 import java.util.Optional;
 
-/** {@code status} is about the country rule, {@code costSource} about the fees. */
+/**
+ * {@code status} is about the country rule, {@code costSource} about the fees. {@code
+ * serviceFeeIncluded} is false if a service fee exists but its amount is unknown, and null if there
+ * is no service fee.
+ */
 public record VisaSummary(
         VisaRequirement requirement,
         SourceStatus status,
         WarningLevel warningLevel,
         Maybe<MoneyRange> cost,
+        Boolean serviceFeeIncluded,
         Source costSource) {
 
     static VisaSummary from(VisaRule rule, LocalDate departOn, LocalDate today, AznConverter converter) {
         return new VisaSummary(
                 rule.requirement(), rule.source().status(), rule.warningFor(departOn, today),
-                cost(rule, converter), costSource(rule));
+                cost(rule, converter), serviceFeeIncluded(rule), costSource(rule));
     }
 
-    /** Fee and service fee. A fee known to be missing makes the whole cost unknown, never cheaper. */
+    private static Boolean serviceFeeIncluded(VisaRule rule) {
+        if (statusOf(rule, VisaField.SERVICE_FEE) == FieldStatus.Level.MISSING) {
+            return false;
+        }
+        return rule.serviceFee() == null ? null : true;
+    }
+
+    /** Fee and service fee, as far as they are known. Without the fee itself there is no cost. */
     private static Maybe<MoneyRange> cost(VisaRule rule, AznConverter converter) {
         if (rule.requirement() == VisaRequirement.NONE) {
             return Maybe.of(MoneyRange.azn(0, 0));
         }
-        if (rule.fee() == null || statusOf(rule, VisaField.SERVICE_FEE) == FieldStatus.Level.MISSING) {
+        if (rule.fee() == null) {
             return Maybe.missing(Missing.NO_DATA);
         }
         Optional<MoneyRange> total = inManats(rule.fee(), converter)

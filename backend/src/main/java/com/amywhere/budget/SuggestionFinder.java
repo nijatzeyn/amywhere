@@ -77,7 +77,7 @@ class SuggestionFinder {
             BiFunction<Route, TripDates, Optional<Fare>> fares,
             AznConverter converter) {
         List<Supplier<Optional<Suggestion>>> checks = destinations.findAll().stream()
-                .filter(city -> !city.getId().equals(current.getId()) && !city.getIata().equals(origin))
+                .filter(city -> !city.getId().equals(current.getId()) && !city.hasCode(origin))
                 .filter(city -> isVisaPossible(city, trip, citizenship, converter))
                 .<Supplier<Optional<Suggestion>>>map(city -> () -> {
                     Optional<Fare> fare = fares.apply(new Route(origin, city.getIata()), trip);

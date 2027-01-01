@@ -38,7 +38,7 @@ public class ContentService {
     public ContentResponse getContent(
             String destinationId, LocalDate departOn, LocalDate returnOn, AppLocale locale) {
         LocalDate today = LocalDate.now(clock);
-        TripDates trip = TripDates.of(departOn, returnOn, today, properties.maxTripDays());
+        TripDates trip = TripDates.of(departOn, returnOn, today, properties);
         destinations.get(destinationId);   // 404 if unknown
 
         AznConverter converter = exchangeRates.currentConverter();

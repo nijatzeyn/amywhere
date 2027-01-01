@@ -4,6 +4,7 @@ package com.amywhere.common;
 public enum ErrorCode {
     INVALID_INPUT,
     DATE_IN_PAST,
+    DATE_TOO_FAR,
     RETURN_BEFORE_DEPARTURE,
     TRIP_TOO_LONG,
     BUDGET_NOT_POSITIVE,

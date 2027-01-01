@@ -67,10 +67,10 @@ class BudgetService {
     BudgetEstimate estimate(BudgetRequest request) {
         request.validate();
         TripDates trip = TripDates.of(
-                request.departOn(), request.returnOn(), LocalDate.now(clock), properties.maxTripDays());
+                request.departOn(), request.returnOn(), LocalDate.now(clock), properties);
         Destination destination = destinations.get(request.destinationId());
         Route route = Route.of(
-                request.origin() == null ? DEFAULT_ORIGIN : request.origin(), destination.getIata());
+                request.origin() == null ? DEFAULT_ORIGIN : request.origin(), destination);
         AznConverter converter = exchangeRates.currentConverter();
 
         Maybe<Fare> fare;

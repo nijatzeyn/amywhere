@@ -44,6 +44,11 @@ record TripCosts(
         return insuranceMandatory ? includes(CostKind.INSURANCE) : null;
     }
 
+    /** Null if there is no service fee, or if the visa cost is not included at all. */
+    Boolean visaServiceFeeIncluded() {
+        return includes(CostKind.VISA) ? visa.value().serviceFeeIncluded() : null;
+    }
+
     private Optional<Maybe<MoneyRange>> rangeOf(CostKind kind) {
         return components.stream()
                 .filter(component -> component.kind() == kind)
