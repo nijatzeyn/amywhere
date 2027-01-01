@@ -53,5 +53,6 @@ Put only approved texts there. This repository may be public, so no drafts and n
 
 See `src/test/resources/content-fixture` for an example.
 
-Prices are converted to AZN with the `exchange_rate` table. Nothing fills that table yet, so paid
-places show an unknown price until the exchange rate job is built.
+Prices are converted to AZN with the official rates of the Central Bank (`CbarClient`), fetched at
+startup and every 6 hours. If the bank cannot be reached, the last rates are used for up to 7 days.
+The bank does not publish EGP, so paid places in Cairo show an unknown price for now.

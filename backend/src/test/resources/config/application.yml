@@ -1,0 +1,3 @@
+# Applied on top of src/main/resources/application.yml in every test.
+amywhere:
+  exchange-rate-refresh-enabled: false   # tests never call the Central Bank
