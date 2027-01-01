@@ -1,8 +1,6 @@
 package com.amywhere.flight;
 
 import com.amywhere.common.AmywhereProperties;
-import com.amywhere.common.ApiException;
-import com.amywhere.common.ErrorCode;
 import com.amywhere.common.Maybe;
 import com.amywhere.common.Missing;
 import com.amywhere.common.TripDates;
@@ -13,7 +11,6 @@ import com.amywhere.visa.VisaService;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Locale;
 import java.util.Optional;
 import java.util.function.Function;
 import org.slf4j.Logger;
@@ -54,7 +51,7 @@ class FlightPriceService {
             String destinationId, String origin, LocalDate departOn, LocalDate returnOn, String citizenship) {
         TripDates trip = TripDates.of(departOn, returnOn, LocalDate.now(clock), properties.maxTripDays());
         Destination destination = destinations.get(destinationId);
-        Route route = route(origin, destination.getIata());
+        Route route = Route.of(origin, destination.getIata());
         Function<LocalDate, WarningLevel> visaWarning =
                 day -> visas.warningFor(citizenship, destination.getCountryCode(), day).orElse(null);
         visaWarning.apply(departOn);   // rejects a malformed citizenship before any search
@@ -71,18 +68,6 @@ class FlightPriceService {
             return new FlightPriceResponse(
                     toResponse(fares.findStored(route, trip), Missing.SOURCE_UNAVAILABLE), deeplink, List.of());
         }
-    }
-
-    private static Route route(String origin, String destination) {
-        String code = origin.toUpperCase(Locale.ROOT);
-        if (!code.matches("[A-Z]{3}")) {
-            throw ApiException.badRequest("origin", ErrorCode.INVALID_INPUT, "Origin must be an IATA city code");
-        }
-        if (code.equals(destination)) {
-            throw ApiException.badRequest(
-                    "origin", ErrorCode.SAME_ORIGIN_AND_DESTINATION, "Origin and destination are the same city");
-        }
-        return new Route(code, destination);
     }
 
     private static Maybe<FareResponse> toResponse(Optional<Fare> fare, Missing reasonIfAbsent) {

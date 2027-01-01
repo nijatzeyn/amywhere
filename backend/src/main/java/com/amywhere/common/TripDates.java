@@ -19,4 +19,13 @@ public record TripDates(LocalDate departOn, LocalDate returnOn) {
         }
         return new TripDates(departOn, returnOn);
     }
+
+    public int nights() {
+        return (int) ChronoUnit.DAYS.between(departOn, returnOn);
+    }
+
+    /** Both the departure and the return day count. */
+    public int days() {
+        return nights() + 1;
+    }
 }

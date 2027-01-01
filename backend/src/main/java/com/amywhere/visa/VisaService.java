@@ -9,6 +9,7 @@ import com.amywhere.common.Missing;
 import com.amywhere.common.TripDates;
 import com.amywhere.common.WarningLevel;
 import com.amywhere.destination.DestinationService;
+import com.amywhere.exchangerate.AznConverter;
 import com.amywhere.exchangerate.ExchangeRateService;
 import java.time.Clock;
 import java.time.LocalDate;
@@ -41,6 +42,20 @@ public class VisaService {
         LocalDate today = LocalDate.now(clock);
         TripDates.of(departOn, departOn, today, properties.maxTripDays());
         String countryCode = destinations.get(destinationId).getCountryCode();
+        return findRule(citizenship, countryCode)
+                .map(rule -> VisaResponse.from(
+                        rule, departOn, today, today.minusDays(properties.visaStaleAfterDays()),
+                        locale, exchangeRates.currentConverter()));
+    }
+
+    /** What a trip calculation needs to know. Missing with the same reasons as {@link #getVisa}. */
+    public Maybe<VisaSummary> summarize(
+            String citizenship, String countryCode, LocalDate departOn, AznConverter converter) {
+        return findRule(citizenship, countryCode)
+                .map(rule -> VisaSummary.from(rule, departOn, LocalDate.now(clock), converter));
+    }
+
+    private Maybe<VisaRule> findRule(String citizenship, String countryCode) {
         checkFormat(citizenship);
         if (citizenship == null) {
             return Maybe.missing(Missing.CITIZENSHIP_REQUIRED);
@@ -49,9 +64,7 @@ public class VisaService {
             return Maybe.missing(Missing.CITIZENSHIP_UNSUPPORTED);
         }
         return rules.find(citizenship, countryCode)
-                .map(rule -> Maybe.of(VisaResponse.from(
-                        rule, departOn, today, today.minusDays(properties.visaStaleAfterDays()),
-                        locale, exchangeRates.currentConverter())))
+                .map(Maybe::of)
                 .orElseGet(() -> Maybe.missing(Missing.NO_DATA));
     }
 

@@ -1,0 +1,4 @@
+country_code,max_days,amount,currency,source_url,checked_at,status
+GE,7,10,AZN,https://example.com/a,2026-12-30,unconfirmed
+GE,7,14,AZN,https://example.com/b,2026-12-30,unconfirmed
+GE,14,40,AZN,https://example.com/a,2026-12-30,unconfirmed

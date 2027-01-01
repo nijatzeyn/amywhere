@@ -41,3 +41,9 @@ amywhere:
     refresh-pause: 500ms               # keeps the job at 120 of the 600 requests a minute
     refresh-months: 12
     refresh-origins: [BAK, TBS, IST, MOW]
+  budget:
+    near-limit-percent: 30             # a trip further over the budget is not a near suggestion
+    sources-differ-percent: 30         # cost sources further apart are marked as differing
+    max-suggestions: 3
+    max-fewer-nights: 3
+    mandatory-insurance-countries: [GE, DE, FR, BE, IT, HU, SK]

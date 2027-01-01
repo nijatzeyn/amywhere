@@ -69,6 +69,17 @@ Prices are converted to AZN with the official rates of the Central Bank (`CbarCl
 startup and every 6 hours. If the bank cannot be reached, the last rates are used for up to 7 days.
 The bank does not publish EGP, so paid places in Cairo show only the local price for now.
 
+Trip costs come from two more files, also kept in memory. A city without rows gets no total.
+
+| File | Columns |
+| --- | --- |
+| `daily_costs.csv` | `destination_id, kind, level, amount, currency, source_url, checked_at, status` |
+| `insurance_prices.csv` | `country_code, max_days, amount, currency, source_url, checked_at, status` |
+
+- One row per source. `kind`: `lodging` (per night), `food` or `transport` (per day). `level`: `low` or `high`.
+- If a source gives a range, write its midpoint. The application averages the sources.
+- `max_days`: the longest trip the policy covers. Each seller is its own row.
+
 ## Fares
 
 `GET /v1/destinations/{id}/flight-price` asks Travelpayouts for the exact dates, and suggests up to
@@ -79,3 +90,9 @@ three other dates with the same trip length. Every shown fare was confirmed for 
 | `TRAVELPAYOUTS_TOKEN` | API token. Secret: never commit it. Without it fares are `SOURCE_UNAVAILABLE` |
 | `TRAVELPAYOUTS_MARKER` | Partner id added to ticket links. Not secret |
 | `FARE_REFRESH_ENABLED` | `true` loads 12 months for the main origins every 3 hours. Off by default, because one cycle is about 1350 requests |
+
+## Budget
+
+`POST /v1/budget-estimates` adds up the trip for one adult and compares it with the budget. If the
+budget is not clearly enough, it also looks for savings and other destinations. The budget is sent in
+the body and is never stored or logged. The limits are in `application.yml` under `amywhere.budget`.

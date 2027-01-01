@@ -3,3 +3,6 @@ AZ,GE,none,,,,,,,,365,https://example.com/ge,0,0,,insurance:unconfirmed,https://
 AZ,FR,visa,FR,15,45,35,EUR,30.50,EUR,90,https://example.com/fr,15,60,6,,https://example.com/fr-rule,2026-12-30,confirmed
 AZ,BE,visa,FR,15,45,35,EUR,,,90,https://example.com/be,15,60,6,serviceFee:missing,https://example.com/be-rule,2026-12-01,confirmed
 AZ,JP,visa,JP,,,,,,,,https://example.com/jp,14,30,,fee:missing;processingDays:missing,https://example.com/jp-rule,2026-12-30,unconfirmed
+AZ,TR,none,,,,,,,,90,https://example.com/tr,0,0,,,https://example.com/tr-rule,2026-12-30,confirmed
+AZ,EG,eVisa,EG,,,25,USD,,,30,https://example.com/eg,7,14,,processingDays:missing,https://example.com/eg-rule,2026-12-30,confirmed
+AZ,AE,none,,,,,,,,90,https://example.com/ae,0,0,,,https://example.com/ae-rule,2026-12-30,confirmed

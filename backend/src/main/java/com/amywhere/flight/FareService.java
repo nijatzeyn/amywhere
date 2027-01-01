@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 
 /** Fares from the source, kept in the database and, for exact dates, briefly in memory. */
 @Service
-class FareService {
+public class FareService {
 
     private record ExactKey(Route route, TripDates trip) {
     }
@@ -40,7 +40,7 @@ class FareService {
      *
      * @throws FareSourceException if the source did not answer
      */
-    Optional<Fare> findConfirmed(Route route, TripDates trip) {
+    public Optional<Fare> findConfirmed(Route route, TripDates trip) {
         return confirmed.get(new ExactKey(route, trip), key -> {
             Optional<Fare> cheapest = source.findByDates(route, trip.departOn(), trip.returnOn()).stream()
                     .filter(fare -> !fare.foundAt().isBefore(oldestFoundAt()))
@@ -51,7 +51,7 @@ class FareService {
     }
 
     /** Last known fare for the exact dates, for when the source is down. */
-    Optional<Fare> findStored(Route route, TripDates trip) {
+    public Optional<Fare> findStored(Route route, TripDates trip) {
         return store.find(route, trip, oldestFoundAt());
     }
 

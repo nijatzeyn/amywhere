@@ -11,7 +11,7 @@ public record FareResponse(
         int outboundTransfers,
         int returnTransfers) {
 
-    static FareResponse from(Fare fare) {
+    public static FareResponse from(Fare fare) {
         return new FareResponse(
                 fare.departOn(), fare.returnOn(), Money.azn(fare.priceAzn()),
                 fare.foundAt(), fare.outboundTransfers(), fare.returnTransfers());
