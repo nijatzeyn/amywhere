@@ -99,5 +99,10 @@
   "notFound": {
     "title": "Page not found",
     "action": "Find a trip"
+  },
+  "soon": {
+    "title": "Coming soon",
+    "text": "We are building a site that helps you find a trip to fit your budget, dates and visa rules.",
+    "languages": "Choose a language"
   }
 }

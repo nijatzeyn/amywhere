@@ -7,3 +7,11 @@ export const routing = defineRouting({
   defaultLocale: "az",
   localeCookie: { maxAge: YEAR },
 });
+
+/** Each language is always shown in its own name. */
+export const languageNames: Record<(typeof routing.locales)[number], string> = {
+  az: "Azərbaycanca",
+  ru: "Русский",
+  en: "English",
+  tr: "Türkçe",
+};

@@ -99,5 +99,10 @@
   "notFound": {
     "title": "Belə səhifə yoxdur",
     "action": "Səfər axtar"
+  },
+  "soon": {
+    "title": "Tezliklə",
+    "text": "Büdcənizə, tarixlərinizə və viza şərtlərinizə uyğun səfəri tapmağa kömək edən sayt hazırlayırıq.",
+    "languages": "Dil seçimi"
   }
 }

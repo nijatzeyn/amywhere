@@ -53,8 +53,7 @@ export function SearchForm({ trip, origin, destination, citizenship, today }: Pr
     });
     setErrors(found);
     if (Object.keys(found).length || !destination) return;
-    const { to: _, ...query } = toQuery(trip);
-    router.push({ pathname: `/trip/${destination.id}`, query });
+    router.push({ pathname: `/trip/${destination.id}`, query: toQuery({ ...trip, to: null }) });
   }
 
   function linkField(name: LinkField, pathname: string, value: string | null) {

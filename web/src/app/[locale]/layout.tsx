@@ -6,10 +6,15 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { brand } from "@/lib/brand";
+import { siteUrl } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("meta");
-  return { title: { default: brand.name, template: `%s | ${brand.name}` }, description: t("description") };
+  return {
+    metadataBase: siteUrl(),
+    title: { default: brand.name, template: `%s | ${brand.name}` },
+    description: t("description"),
+  };
 }
 
 export const viewport: Viewport = {

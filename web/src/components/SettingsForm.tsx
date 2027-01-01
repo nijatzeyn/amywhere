@@ -3,13 +3,11 @@
 import { useLocale, useTranslations, type Locale } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { useRouter } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
+import { languageNames, routing } from "@/i18n/routing";
 import { CITIZENSHIP_COOKIE, citizenships, type CitizenshipCode } from "@/lib/citizenship";
 import { toQuery, type TripQuery } from "@/lib/search";
 import styles from "./SettingsForm.module.css";
 import ui from "./ui.module.css";
-
-const languages: Record<Locale, string> = { az: "Azərbaycanca", ru: "Русский", en: "English", tr: "Türkçe" };
 
 export function SettingsForm({ trip, initialCitizenship }: { trip: TripQuery; initialCitizenship: CitizenshipCode | null }) {
   const t = useTranslations("settings");
@@ -35,7 +33,7 @@ export function SettingsForm({ trip, initialCitizenship }: { trip: TripQuery; in
         {routing.locales.map((code) => (
           <label key={code} className={styles.option} lang={code}>
             <input type="radio" name="language" checked={locale === code} onChange={() => setLocale(code)} />
-            <span>{languages[code]}</span>
+            <span>{languageNames[code]}</span>
           </label>
         ))}
       </fieldset>

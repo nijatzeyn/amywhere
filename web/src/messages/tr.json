@@ -99,5 +99,10 @@
   "notFound": {
     "title": "Böyle bir sayfa yok",
     "action": "Seyahat ara"
+  },
+  "soon": {
+    "title": "Yakında",
+    "text": "Bütçenize, tarihlerinize ve vize koşullarınıza uygun seyahati bulmanıza yardımcı olacak bir site hazırlıyoruz.",
+    "languages": "Dil seçimi"
   }
 }
