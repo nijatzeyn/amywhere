@@ -35,7 +35,7 @@ test("finds a trip from an empty search, keeping the budget out of URLs", async 
 
   await expect(page.getByRole("heading", { name: "Venesiya, İtaliya" })).toBeVisible();
   await expect(page.getByText("1234 AZN, bütün səfər üçün")).toBeVisible();
-  await expect(page.getByText("Qənaətlə mümkündür")).toBeVisible();
+  await expect(page.getByText("Qənaətlə çata bilər")).toBeVisible();
   expect(urls.filter((url) => url.includes("1234"))).toEqual([]);
 });
 

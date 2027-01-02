@@ -14,6 +14,8 @@
   --risk-bg: #fde8e7;
   --risk-text: #7d1510;
   --risk-icon: #c9372c;
+  --success-bg: #e5f3ea;
+  --success-text: #12482a;
   --warning-bg: #fff2c2;
   --warning-text: #4d3900;
   --focus: #0b1437;
@@ -41,6 +43,8 @@
     --risk-bg: #4a1512;
     --risk-text: #ffc9c4;
     --risk-icon: #ff8a80;
+    --success-bg: #123a24;
+    --success-text: #b9ebcb;
     --warning-bg: #3f3000;
     --warning-text: #ffe08a;
     --focus: #f4f7ff;

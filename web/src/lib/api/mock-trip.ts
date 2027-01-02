@@ -12,6 +12,8 @@ import type {
   Maybe,
   MoneyRange,
   Place,
+  Saving,
+  Suggestion,
   Visa,
   WarningLevel,
 } from "./types";
@@ -187,6 +189,7 @@ export function budget(input: BudgetRequest): BudgetEstimate {
   const judged =
     amount !== undefined && (visaKnown || input.mode === "ticketOnly") && ticket !== null && price !== null;
   const wholeTrip = input.mode === "wholeTrip";
+  const short = judged && amount < price.max;
   return {
     components: [
       {
@@ -213,5 +216,40 @@ export function budget(input: BudgetRequest): BudgetEstimate {
     ticketShortfall: judged && amount < ticket.max ? { amount: ticket.max - amount, currency: "AZN" } : null,
     tripShortfall:
       judged && wholeTrip && amount < total.max ? azn(Math.max(0, total.min - amount), total.max - amount) : null,
+    savings: short && wholeTrip ? savings(input, total) : [],
+    suggestionsType: short ? "withinReach" : null,
+    suggestions: short ? [suggestion(input, amount)] : [],
+  };
+}
+
+function savings({ departOn, returnOn }: BudgetRequest, { min, max }: MoneyRange): Saving[] {
+  const nights = tripDays(departOn, returnOn) - 1;
+  const save = (saved: number, changes: Saving["changes"]): Saving => ({
+    changes,
+    total: azn(Math.max(min - saved, 0), max - saved),
+    saved: { amount: saved, currency: "AZN" },
+  });
+  return [
+    save(60, [{ kind: "otherDates", departOn: addDays(departOn, 2), returnOn: addDays(returnOn, 2) }]),
+    ...(nights > 1 ? [save(100, [{ kind: "fewerNights", nights: nights - 1 }])] : []),
+    save(200, [{ kind: "cheaperStay", lodging: azn(40 * nights) }]),
+  ];
+}
+
+function suggestion({ departOn, returnOn, mode, destinationId }: BudgetRequest, amount: number): Suggestion {
+  const fare = fareFor(departOn, returnOn, 180);
+  const total = mode === "ticketOnly" ? azn(180) : azn(amount - 50, amount + 20);
+  return {
+    destinationId: destinationId === "istanbul" ? "tbilisi" : "istanbul",
+    departOn,
+    returnOn,
+    days: tripDays(departOn, returnOn),
+    fare,
+    total,
+    visaCostIncluded: mode === "wholeTrip",
+    insuranceCostIncluded: null,
+    visa: { requirement: "none", warningLevel: "none" },
+    verdict: amount >= total.max ? "enough" : "possible_with_savings",
+    shortfall: amount >= total.max ? null : azn(0, total.max - amount),
   };
 }
