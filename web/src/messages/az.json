@@ -78,7 +78,9 @@
     "chooseCitizenship": "Viza məlumatı üçün vətəndaşlığı seçin",
     "choose": "Vətəndaşlığı seç",
     "unknown": "Viza məlumatı hələ yoxlanmayıb",
-    "unknownHint": "Səfərdən əvvəl ölkənin rəsmi saytında yoxlayın."
+    "unknownHint": "Səfərdən əvvəl ölkənin rəsmi saytında yoxlayın.",
+    "checking": "Viza şərtləri yoxlanılır…",
+    "checkFailed": "Viza şərtlərini yoxlaya bilmədik"
   },
   "picker": {
     "fromTitle": "Haradan gedirsiniz?",
@@ -124,8 +126,9 @@
     "source": "Mənbə",
     "checked": "Yoxlanıb: {date}",
     "stale": "Məlumat köhnəlmiş ola bilər.",
-    "sectionFailed": "Bu hissəni indi yükləyə bilmədik. Bir azdan səhifəni yeniləyin.",
-    "share": "Səfəri paylaş"
+    "sectionFailed": "Bu hissəni indi yükləyə bilmədik.",
+    "share": "Səfəri paylaş",
+    "notCollected": "Bu şəhər üçün məlumat hələ yoxdur."
   },
   "failure": {
     "title": "Məlumatı yükləyə bilmədik",
@@ -173,7 +176,6 @@
     "range": "{min}–{max} AZN",
     "amount": "{amount} AZN",
     "noFare": "qiymət yoxdur",
-    "estimate": "təxmini",
     "total": "Cəm",
     "totalWithoutTicket": "Cəm (biletsiz)",
     "noTotal": "Bütün xərclər məlum olmadığı üçün cəm göstərilmir.",
@@ -183,7 +185,8 @@
     "sources": "Xərc mənbələri",
     "visaServiceFeeExcluded": "Viza xidmət haqqı daxil deyil.",
     "visaFee": "Viza rüsumu",
-    "visaServiceFee": "Viza xidmət haqqı"
+    "visaServiceFee": "Viza xidmət haqqı",
+    "estimates": "Məbləğlər təxminidir."
   },
   "budget": {
     "title": "Büdcəniz",
@@ -231,8 +234,7 @@
     "free": "pulsuz",
     "noPrice": "qiymət məlumatı yoxdur",
     "checkBeforeVisit": "Getməzdən əvvəl iş saatlarını və qiyməti yoxlayın.",
-    "map": "Xəritədə aç",
-    "empty": "Bu şəhər üçün məlumat hələ yoxdur."
+    "map": "Xəritədə aç"
   },
   "share": {
     "title": "Səfəri paylaşın",
@@ -253,5 +255,38 @@
     "title": "Bu səfərin tarixi keçib",
     "hint": "Linkdəki tarixlər: {range}. Yeni tarix seçin, qiyməti göstərək.",
     "choose": "Yeni tarix seçin"
+  },
+  "risks": {
+    "title": "Nəyə hazır olun",
+    "line": "Bu tarixlərdə: {list}. Ətraflı",
+    "none": "Bu tarixlər üçün məlum risk yoxdur.",
+    "impact": "Təsiri:",
+    "advice": "Məsləhət:",
+    "flood": "Daşqın",
+    "heavyRain": "Güclü yağış",
+    "crowds": "İzdiham",
+    "closure": "Bağlı yerlər",
+    "other": "Digər"
+  },
+  "events": {
+    "title": "Səfərinizdə",
+    "none": "Bu tarixlərə tədbir tapmadıq.",
+    "duringTrip": "Səfərinizə düşür.",
+    "ifEarlier": "Səfəri {count} gün əvvələ çəksəniz, düşər.",
+    "ifLater": "Səfəri {count} gün sonraya çəksəniz, düşər.",
+    "unconfirmed": "Tarix hələ təsdiqlənməyib."
+  },
+  "fees": {
+    "title": "Yerində nə ödəyəcəksiniz",
+    "none": "Məlum yerli ödəniş yoxdur.",
+    "mandatory": "Məcburi",
+    "optional": "Könüllü",
+    "personNight": "1 nəfər, 1 gecə",
+    "roomNight": "1 otaq, 1 gecə",
+    "lodgingPercent": "gecələmə qiymətindən",
+    "oneOff": "bir dəfə",
+    "maxNights": "Ən çoxu {count} gecə üçün.",
+    "included": "Cəmə daxildir.",
+    "notIncluded": "Cəmə daxil deyil."
   }
 }

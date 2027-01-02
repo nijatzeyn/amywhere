@@ -78,7 +78,9 @@
     "chooseCitizenship": "Choose your citizenship to see visa rules",
     "choose": "Choose citizenship",
     "unknown": "Visa rules are not checked yet",
-    "unknownHint": "Check the country's official site before you travel."
+    "unknownHint": "Check the country's official site before you travel.",
+    "checking": "Checking visa rules…",
+    "checkFailed": "We could not check the visa rules"
   },
   "picker": {
     "fromTitle": "Where are you leaving from?",
@@ -124,8 +126,9 @@
     "source": "Source",
     "checked": "Checked: {date}",
     "stale": "This information may be out of date.",
-    "sectionFailed": "We could not load this section. Refresh the page in a moment.",
-    "share": "Share this trip"
+    "sectionFailed": "We could not load this part.",
+    "share": "Share this trip",
+    "notCollected": "There is no information for this city yet."
   },
   "failure": {
     "title": "We could not load this",
@@ -173,7 +176,6 @@
     "range": "{min}–{max} AZN",
     "amount": "{amount} AZN",
     "noFare": "no fare",
-    "estimate": "estimate",
     "total": "Total",
     "totalWithoutTicket": "Total (without ticket)",
     "noTotal": "There is no total because some costs are unknown.",
@@ -183,7 +185,8 @@
     "sources": "Cost sources",
     "visaServiceFeeExcluded": "The visa service fee is not included.",
     "visaFee": "Visa fee",
-    "visaServiceFee": "Visa service fee"
+    "visaServiceFee": "Visa service fee",
+    "estimates": "Amounts are estimates."
   },
   "budget": {
     "title": "Your budget",
@@ -231,8 +234,7 @@
     "free": "free",
     "noPrice": "no price information",
     "checkBeforeVisit": "Check opening hours and the price before you go.",
-    "map": "Open on the map",
-    "empty": "There is no information for this city yet."
+    "map": "Open on the map"
   },
   "share": {
     "title": "Share this trip",
@@ -253,5 +255,38 @@
     "title": "The dates of this trip have passed",
     "hint": "Dates in the link: {range}. Choose new ones to see the price.",
     "choose": "Choose new dates"
+  },
+  "risks": {
+    "title": "What to be ready for",
+    "line": "On these dates: {list}. Details",
+    "none": "No known risks for these dates.",
+    "impact": "Effect:",
+    "advice": "Advice:",
+    "flood": "Flooding",
+    "heavyRain": "Heavy rain",
+    "crowds": "Crowds",
+    "closure": "Closures",
+    "other": "Other"
+  },
+  "events": {
+    "title": "During your trip",
+    "none": "We found no events for these dates.",
+    "duringTrip": "It is during your trip.",
+    "ifEarlier": "{count, plural, one {You can catch it if you go # day earlier.} other {You can catch it if you go # days earlier.}}",
+    "ifLater": "{count, plural, one {You can catch it if you go # day later.} other {You can catch it if you go # days later.}}",
+    "unconfirmed": "The date is not confirmed yet."
+  },
+  "fees": {
+    "title": "What you pay there",
+    "none": "No known local fees.",
+    "mandatory": "Mandatory",
+    "optional": "Optional",
+    "personNight": "per person per night",
+    "roomNight": "per room per night",
+    "lodgingPercent": "of the lodging price",
+    "oneOff": "one-off",
+    "maxNights": "{count, plural, one {For # night at most.} other {For # nights at most.}}",
+    "included": "Included in the total.",
+    "notIncluded": "Not included in the total."
   }
 }

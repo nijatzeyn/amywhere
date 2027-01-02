@@ -22,9 +22,10 @@ async function load(trip: TripKey): Promise<Maybe<Visa> | null> {
 
 /** Sits next to the price: a cheap ticket is useless without enough time for the visa. */
 export async function VisaWarning({ trip }: { trip: TripKey }) {
-  const visa = (await load(trip))?.value;
+  const [result, t] = await Promise.all([load(trip), getTranslations("visa")]);
+  if (!result) return <Alert title={t("checkFailed")}>{t("unknownHint")}</Alert>;
+  const visa = result.value;
   if (!visa || visa.warningLevel === "none") return null;
-  const t = await getTranslations("visa");
   return visa.warningLevel === "red" ? (
     <Alert tone="risk" title={t("late")}>
       {t("lateHint", { left: visa.daysLeft, cutoff: visa.cutoffDays })}

@@ -4,10 +4,13 @@ import { Suspense } from "react";
 import { Header } from "@/components/Header";
 import { BudgetCheck } from "@/components/trip/BudgetCheck";
 import { CostSection } from "@/components/trip/CostSection";
+import { EventsSection } from "@/components/trip/EventsSection";
 import { FareCard } from "@/components/trip/FareCard";
+import { LocalFeesSection } from "@/components/trip/LocalFeesSection";
 import { PlacesSection } from "@/components/trip/PlacesSection";
+import { RisksSection } from "@/components/trip/RisksSection";
 import { SectionState } from "@/components/trip/SectionState";
-import { VisaSection, VisaWarning } from "@/components/trip/VisaSection";
+import { VisaSection } from "@/components/trip/VisaSection";
 import trip from "@/components/trip/trip.module.css";
 import ui from "@/components/ui.module.css";
 import { Link } from "@/i18n/navigation";
@@ -70,9 +73,6 @@ export default async function TripPage({ params, searchParams }: Props) {
             <Suspense fallback={<SectionState />}>
               <FareCard trip={key} />
             </Suspense>
-            <Suspense>
-              <VisaWarning trip={key} />
-            </Suspense>
             <BudgetCheck trip={place} query={query} />
             <Link
               href={{ pathname: `/trip/${destination.id}/share`, query: toQuery({ ...query, to: null }) }}
@@ -90,6 +90,9 @@ export default async function TripPage({ params, searchParams }: Props) {
                 <VisaSection trip={key} query={query} livesAbroad={origin !== null && origin.countryCode !== "AZ"} />
               </Suspense>
             </section>
+            <Suspense>
+              <RisksSection trip={key} />
+            </Suspense>
             <section className={trip.section} aria-labelledby="costs-title">
               <h2 id="costs-title" className={trip.title}>
                 {tCosts("title")}
@@ -99,6 +102,8 @@ export default async function TripPage({ params, searchParams }: Props) {
               </Suspense>
             </section>
             <Suspense>
+              <EventsSection trip={key} />
+              <LocalFeesSection trip={key} />
               <PlacesSection trip={key} />
             </Suspense>
           </div>

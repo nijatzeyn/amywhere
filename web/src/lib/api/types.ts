@@ -41,12 +41,7 @@ export type Fare = {
 };
 
 export type Missing =
-  | "NO_FARE"
-  | "NO_DATA"
-  | "NOT_VERIFIED"
-  | "CITIZENSHIP_REQUIRED"
-  | "CITIZENSHIP_UNSUPPORTED"
-  | "SOURCE_UNAVAILABLE";
+  "NO_FARE" | "NO_DATA" | "NOT_VERIFIED" | "CITIZENSHIP_REQUIRED" | "CITIZENSHIP_UNSUPPORTED" | "SOURCE_UNAVAILABLE";
 
 /** A value, or the reason why there is none. */
 export type Maybe<T> = { value: T; reason: null } | { value: null; reason: Missing };
@@ -103,6 +98,14 @@ export type Visa = {
   contentLocale: Locale;
 };
 
+export type SourceInfo = {
+  sourceUrl: string;
+  checkedAt: string;
+  status: SourceStatus;
+  isStale: boolean;
+  contentLocale: Locale;
+};
+
 export type Place = {
   id: string;
   kind: "famous" | "hiddenGem";
@@ -115,14 +118,52 @@ export type Place = {
   image: Image | null;
   note: string | null;
   checkBeforeVisit: boolean;
-  sourceUrl: string;
-  checkedAt: string;
-  status: SourceStatus;
-  isStale: boolean;
-  contentLocale: Locale;
-};
+} & SourceInfo;
 
-export type Content = { places: Place[] };
+export type TripEvent = {
+  id: string;
+  name: string;
+  description: string | null;
+  note: string | null;
+  startsOn: string;
+  endsOn: string;
+  placement: "duringTrip" | "ifYouShift";
+  /** Negative if the event is before the trip. */
+  shiftDays: number;
+  dateConfirmed: boolean;
+} & SourceInfo;
+
+export type Risk = {
+  id: string;
+  kind: "flood" | "heavyRain" | "crowds" | "closure" | "other";
+  startsOn: string | null;
+  endsOn: string | null;
+  impact: string;
+  advice: string;
+} & SourceInfo;
+
+/** The price of one unit, not of the whole trip. All amounts are null if the price is unknown. */
+export type LocalFee = {
+  id: string;
+  name: string;
+  reason: string | null;
+  appliesTo: string | null;
+  obligation: "mandatory" | "optional";
+  unit: "personNight" | "roomNight" | "lodgingPercent" | "oneOff";
+  percent: number | null;
+  localAmount: LocalMoney | null;
+  amount: MoneyRange | null;
+  maxNights: number | null;
+  includedInTotal: boolean;
+} & SourceInfo;
+
+/** null: nobody has collected this for the city yet; an empty list: there is none. */
+export type Content = {
+  events: TripEvent[] | null;
+  risks: Risk[] | null;
+  places: Place[];
+  localFees: LocalFee[] | null;
+};
 
 export type BudgetMode = "wholeTrip" | "ticketOnly";
 
