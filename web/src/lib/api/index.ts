@@ -23,7 +23,7 @@ async function request<T>(path: string, params: Record<string, string | null> = 
   const url = new URL(path, base);
   for (const [key, value] of Object.entries(params)) if (value) url.searchParams.set(key, value);
   const response = await fetch(url, {
-    signal: AbortSignal.timeout(8000),
+    signal: AbortSignal.timeout(15_000),
     ...(body && {
       method: "POST",
       headers: { "Content-Type": "application/json" },
