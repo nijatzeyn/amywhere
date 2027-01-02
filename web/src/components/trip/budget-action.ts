@@ -6,7 +6,14 @@ import type { BudgetEstimate, BudgetMode } from "@/lib/api/types";
 import { CITIZENSHIP_COOKIE, parseCitizenship } from "@/lib/citizenship";
 import { parseTripQuery } from "@/lib/search";
 
-type Input = { destinationId: string; origin: string; departOn: string; returnOn: string; amount: number; mode: BudgetMode };
+type Input = {
+  destinationId: string;
+  origin: string;
+  departOn: string;
+  returnOn: string;
+  amount: number;
+  mode: BudgetMode;
+};
 
 /** Posted in the request body, never in a URL. Returns null when the budget cannot be checked. */
 export async function checkBudget(input: Input): Promise<BudgetEstimate | null> {
