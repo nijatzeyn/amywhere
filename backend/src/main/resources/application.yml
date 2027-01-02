@@ -1,6 +1,10 @@
 spring:
   application:
     name: amywhere-api
+  task:
+    scheduling:
+      pool:
+        size: 3   # one per background job: loading fares takes minutes and must not delay the others
   datasource:
     # Defaults match compose.yml and are for local development only.
     url: ${DB_URL:jdbc:postgresql://localhost:5432/amywhere}
@@ -29,6 +33,7 @@ amywhere:
   supported-citizenships: [AZ]
   exchange-rate-max-age-days: 7
   exchange-rate-refresh-enabled: true   # asks the Central Bank at startup and every 6 hours
+  origin-refresh-enabled: true          # loads the city list of the fare source once a week
   fare:
     source-url: https://api.travelpayouts.com
     token: ${TRAVELPAYOUTS_TOKEN:}     # secret, environment only
@@ -42,6 +47,11 @@ amywhere:
     refresh-pause: 500ms               # keeps the job at 120 of the 600 requests a minute
     refresh-months: 12
     refresh-origins: [BAK, TBS, IST, MOW]
+  trip-ideas:
+    days-ahead: 90
+    min-days: 4
+    max-days: 7
+    max-ideas: 4
   budget:
     near-limit-percent: 30             # a trip further over the budget is not a near suggestion
     sources-differ-percent: 30         # cost sources further apart are marked as differing
