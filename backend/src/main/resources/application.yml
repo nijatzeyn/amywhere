@@ -32,6 +32,7 @@ amywhere:
     allowed-origins: ${WEB_ORIGINS:}        # comma-separated, e.g. https://example.com
     requests-per-minute: 120                # of one client
     client-ip-header: ${CLIENT_IP_HEADER:}  # set it only behind a proxy that overwrites this header
+    server-key: ${WEB_SERVER_KEY:}          # secret shared with our web server, environment only
   content-location: classpath:/content/
   max-trip-days: 30                 # departure and return days included
   max-months-ahead: 11   # ticket links carry no year, so a later date would be ambiguous

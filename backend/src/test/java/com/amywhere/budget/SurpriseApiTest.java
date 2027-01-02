@@ -90,6 +90,7 @@ class SurpriseApiTest {
                 .andExpect(jsonPath("$.results[0].visa.requirement").value("none"))
                 .andExpect(jsonPath("$.results[0].reason.kind").value("price"))
                 .andExpect(jsonPath("$.results[0].reason.text").value(nullValue()))
+                .andExpect(jsonPath("$.results[*].localFeesIncluded").value(contains(false, false, true)))
                 .andExpect(jsonPath("$.suggestionsType").value(nullValue()))
                 .andExpect(jsonPath("$.pricesMissing").value(false));
     }

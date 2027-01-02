@@ -100,6 +100,7 @@ class AnywhereService {
                 costs.includes(CostKind.VISA),
                 costs.visaServiceFeeIncluded(),
                 costs.insuranceCostIncluded(),
+                costs.includes(CostKind.LOCAL_FEES),
                 costs.visa().map(visa -> new Visa(visa.requirement(), visa.status(), visa.warningLevel())),
                 popular == null ? null : popular.cities().contains(city.getIata()));
     }

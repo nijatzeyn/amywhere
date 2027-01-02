@@ -25,6 +25,7 @@ record AnywhereResult(List<Item> items, PopularitySource popularitySource) {
             boolean visaCostIncluded,
             Boolean visaServiceFeeIncluded,
             Boolean insuranceCostIncluded,
+            boolean localFeesIncluded,
             Maybe<Visa> visa,
             Boolean isPopular) {
     }

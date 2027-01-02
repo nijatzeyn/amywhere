@@ -18,7 +18,8 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 @SpringBootTest(properties = {
     "amywhere.web.allowed-origins=https://app.example,https://www.app.example",
     "amywhere.web.requests-per-minute=2",
-    "amywhere.web.client-ip-header=X-Real-IP"
+    "amywhere.web.client-ip-header=X-Real-IP",
+    "amywhere.web.server-key=test-key"
 })
 @AutoConfigureMockMvc
 @Import(PostgresTestConfiguration.class)
@@ -40,6 +41,27 @@ class WebConfigurationTest {
                 .andExpect(header().string("Retry-After", "60"))
                 .andExpect(header().string("Access-Control-Allow-Origin", "https://app.example"));
         mvc.perform(from("10.0.0.2")).andExpect(status().isOk());
+    }
+
+    @Test
+    void limitsVisitorsOfOurWebServer() throws Exception {
+        for (int i = 0; i < 2; i++) {
+            mvc.perform(from("10.0.0.5").header("X-Server-Key", "test-key").header("X-Client-IP", "1.1.1.1"))
+                    .andExpect(status().isOk());
+        }
+        mvc.perform(from("10.0.0.5").header("X-Server-Key", "test-key").header("X-Client-IP", "1.1.1.1"))
+                .andExpect(status().isTooManyRequests());
+        for (int i = 0; i < 4; i++) {
+            mvc.perform(from("10.0.0.5").header("X-Server-Key", "test-key")).andExpect(status().isOk());
+        }
+    }
+
+    @Test
+    void ignoresTheVisitorAddressWithoutTheRightKey() throws Exception {
+        for (int i = 0; i < 3; i++) {
+            mvc.perform(from("10.0.0.6").header("X-Server-Key", "wrong").header("X-Client-IP", "2.2.2." + i))
+                    .andExpect(i < 2 ? status().isOk() : status().isTooManyRequests());
+        }
     }
 
     @Test

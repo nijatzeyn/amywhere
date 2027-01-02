@@ -144,6 +144,11 @@ check is `/actuator/health`. Set these variables, and the fare variables above:
 | `PORT` | Port to listen on, 8080 by default. Most hosts set it themselves |
 | `WEB_ORIGINS` | Addresses of the web application, separated by commas. Without it browsers on other addresses are refused |
 | `CLIENT_IP_HEADER` | Header in which the host's proxy sends the client address, for example `X-Real-IP`. Without it all visitors behind the proxy share one request limit. Do not set it if clients can send the header themselves |
+| `WEB_SERVER_KEY` | Secret shared with our web server, at least 32 random characters. Never commit it |
+
+Browsers talk to our web server and not to this API. The web server sends the key in `X-Server-Key` and
+the visitor's address in `X-Client-IP`, so that the limit counts visitors. With the key but without an
+address there is no limit. Without the key `X-Client-IP` is ignored.
 
 One client may send 120 requests a minute (`amywhere.web.requests-per-minute`); then the answer is 429
 with `Retry-After`. The count is kept in memory, so every running copy counts for itself.
