@@ -44,7 +44,6 @@ describe("departure limit", () => {
       validateSearch({
         trip: { from: "BAK", to: "venice", depart, return: back },
         destinationIata: "VCE",
-        citizenship: "AZ",
         budget: "",
         today: "2027-01-01",
       });
@@ -88,7 +87,6 @@ describe("validation", () => {
   const valid = {
     trip: { from: "BAK", to: "venice", depart: "2027-01-05", return: "2027-01-09" },
     destinationIata: "VCE",
-    citizenship: "AZ",
     budget: "",
     today: "2027-01-05",
   };
@@ -111,11 +109,10 @@ describe("validation", () => {
 
   it("reports every missing field", () => {
     const trip = parseTripQuery({});
-    expect(validateSearch({ trip, destinationIata: null, citizenship: null, budget: "0", today: valid.today })).toEqual({
+    expect(validateSearch({ trip, destinationIata: null, budget: "0", today: valid.today })).toEqual({
       to: "destinationRequired",
       depart: "dateRequired",
       return: "dateRequired",
-      citizenship: "citizenshipRequired",
       budget: "budgetInvalid",
     });
   });
@@ -123,12 +120,12 @@ describe("validation", () => {
   it.each([
     ["", null],
     ["1 500", 1500],
-    ["99,50", 99.5],
+    ["300,00", 300],
   ])("reads budget %j", (input, amount) => {
     expect(parseBudget(input)).toEqual({ ok: true, amount });
   });
 
-  it.each(["0", "-5", "abc", "1e3", "1.234"])("rejects budget %j", (input) => {
+  it.each(["300.50", "0", "-5", "abc", "1e3", "1.234"])("rejects budget %j", (input) => {
     expect(parseBudget(input)).toEqual({ ok: false });
   });
 });

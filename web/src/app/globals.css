@@ -17,7 +17,6 @@
   --warning-bg: #fff2c2;
   --warning-text: #4d3900;
   --focus: #0b1437;
-  --logo-accent: #ff8a3d;
   --shadow: 0 12px 32px rgb(11 20 55 / 0.14);
   --radius-s: 12px;
   --radius-m: 16px;
@@ -45,7 +44,6 @@
     --warning-bg: #3f3000;
     --warning-text: #ffe08a;
     --focus: #f4f7ff;
-    --logo-accent: #ffa35c;
     --shadow: 0 12px 32px rgb(0 0 0 / 0.4);
   }
 }

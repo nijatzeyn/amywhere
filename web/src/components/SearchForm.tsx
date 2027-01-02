@@ -47,7 +47,6 @@ export function SearchForm({ trip, origin, destination, citizenship, today }: Pr
     const found = validateSearch({
       trip,
       destinationIata: destination?.iata ?? null,
-      citizenship,
       budget: budget.amount,
       today,
     });
@@ -57,7 +56,7 @@ export function SearchForm({ trip, origin, destination, citizenship, today }: Pr
   }
 
   function linkField(name: LinkField, pathname: string, value: string | null) {
-    const error = name === "from" ? undefined : errors[name];
+    const error = name === "from" || name === "citizenship" ? undefined : errors[name];
     const errorId = `${name}-error`;
     return (
       <div className={ui.stack}>

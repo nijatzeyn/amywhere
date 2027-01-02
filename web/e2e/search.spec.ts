@@ -25,11 +25,11 @@ test("finds a trip from an empty search, keeping the budget out of URLs", async 
   await expect(page.getByText("5 gün, 4 gecə")).toBeVisible();
   await page.getByRole("button", { name: "Tarixləri seç" }).click();
 
-  await page.getByRole("link", { name: /^Vətəndaşlıq:/ }).click();
+  await page.getByRole("link", { name: /^Vətəndaşlıq/ }).click();
   await page.getByLabel("Azərbaycan", { exact: true }).check();
   await page.getByRole("button", { name: "Yadda saxla" }).click();
 
-  await expect(page.getByRole("link", { name: "Vətəndaşlıq: Azərbaycan, dəyiş" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Vətəndaşlıq.*: Azərbaycan, dəyiş/ })).toBeVisible();
   await expect(page.getByLabel("Büdcə, AZN")).toHaveValue("1234");
   await page.getByRole("button", { name: "Səfəri göstər" }).click();
 
@@ -43,10 +43,24 @@ test("shows every error and moves focus to the summary", async ({ page }) => {
   await page.goto("/az");
   await page.getByLabel("Büdcə, AZN").fill("0");
   await page.getByRole("button", { name: "Səfəri göstər" }).click();
-  await expect(page.getByText("5 sahəni düzəldin")).toBeVisible();
-  await expect(page.locator(":focus")).toContainText("5 sahəni düzəldin");
+  await expect(page.getByText("4 sahəni düzəldin")).toBeVisible();
+  await expect(page.locator(":focus")).toContainText("4 sahəni düzəldin");
   await expect(page.getByLabel("Büdcə, AZN")).toHaveAttribute("aria-invalid", "true");
   await expectAccessible(page);
+});
+
+test("finds a city by its name in another language", async ({ page }) => {
+  await page.goto("/az/to?from=BAK&q=Венеция");
+  await expect(page.getByRole("link", { name: /Venesiya/ })).toBeVisible();
+  await page.goto("/az/to?from=BAK&q=VENEDIK");
+  await expect(page.getByRole("link", { name: /Venesiya/ })).toBeVisible();
+});
+
+test("searches without a citizenship", async ({ page }) => {
+  await page.goto(`/az?${filled}`);
+  await page.getByRole("button", { name: "Səfəri göstər" }).click();
+  await expect(page.getByText("Viza məlumatı üçün vətəndaşlığı seçin")).toBeVisible();
+  await expect(page.getByText(/Viza xərci daxil deyil/)).toBeVisible();
 });
 
 test("keeps the search and budget when the language changes", async ({ page }) => {

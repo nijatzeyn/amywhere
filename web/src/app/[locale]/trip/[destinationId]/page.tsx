@@ -39,7 +39,6 @@ export default async function TripPage({ params, searchParams }: Props) {
   const errors = validateSearch({
     trip: query,
     destinationIata: destination.iata,
-    citizenship,
     budget: "",
     today: todayInBaku(),
   });

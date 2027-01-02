@@ -10,8 +10,6 @@
 
 .overlay {
   --logo-text: #fff;
-  --logo-plane: #fff;
-  --logo-accent: #ffa35c;
   --focus: #fff;
 
   position: absolute;

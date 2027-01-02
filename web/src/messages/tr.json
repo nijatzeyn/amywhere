@@ -15,9 +15,9 @@
     "to": "Nereye",
     "depart": "Gidiş",
     "return": "Dönüş",
-    "citizenship": "Vatandaşlık",
+    "citizenship": "Vatandaşlık (isteğe bağlı)",
     "choose": "Seçin",
-    "citizenshipHint": "Vize bilgisi buna göre gösterilir.",
+    "citizenshipHint": "Seçerseniz vize bilgisi de gösterilir.",
     "budget": "Bütçe, AZN (isteğe bağlı)",
     "budgetHint": "Yazarsanız yetip yetmediğini hesaplarız.",
     "scope": "Bu tutar ne için?",
@@ -29,14 +29,13 @@
   "errors": {
     "summary": "{count} alanı düzeltin",
     "summaryHint": "Hatalar alanların altında yazıyor.",
-    "citizenshipRequired": "Vatandaşlığı seçin.",
     "destinationRequired": "Varış yerini seçin.",
     "sameCity": "Kalkış şehrinden farklı bir şehir seçin.",
     "dateRequired": "Tarihi seçin.",
     "dateInPast": "Bu tarih geçti. Bugünü veya sonraki bir günü seçin.",
     "returnBeforeDeparture": "Dönüş gidişten önce olamaz.",
     "tripTooLong": "Seyahat 30 günden uzun olamaz.",
-    "budgetInvalid": "0'dan büyük bir tutar yazın veya boş bırakın.",
+    "budgetInvalid": "0'dan büyük tam bir tutar yazın, örneğin 300, ya da boş bırakın.",
     "dateTooFar": "Gidiş bugünden en fazla 11 ay sonra olabilir."
   },
   "ideas": {
@@ -75,7 +74,7 @@
     "azOnly": "Bazı vize metinleri yalnızca Azerbaycancadır.",
     "tightHint": "Seyahate {left} gün kaldı, önerimiz {buffer} gün.",
     "late": "Vize için genellikle geç",
-    "lateHint": "Seyahate {left} gün kaldı. En geç {cutoff} gün önce başvurmak gerekir.",
+    "lateHint": "Seyahate {left} gün kaldı. En az {cutoff} gün önce başvurmanızı öneririz.",
     "chooseCitizenship": "Vize bilgisi için vatandaşlığı seçin",
     "choose": "Vatandaşlığı seç",
     "unknown": "Vize bilgisi henüz kontrol edilmedi",
@@ -181,7 +180,9 @@
     "insuranceExcluded": "Zorunlu sigorta dahil değil.",
     "localFeesExcluded": "Şehir vergisi dahil değil.",
     "sources": "Masraf kaynakları",
-    "visaServiceFeeExcluded": "Vize hizmet bedeli dahil değil."
+    "visaServiceFeeExcluded": "Vize hizmet bedeli dahil değil.",
+    "visaFee": "Vize harcı",
+    "visaServiceFee": "Vize hizmet bedeli"
   },
   "budget": {
     "title": "Bütçeniz",
@@ -208,6 +209,7 @@
     "free": "ücretsiz",
     "noPrice": "fiyat bilgisi yok",
     "checkBeforeVisit": "Gitmeden önce çalışma saatlerini ve fiyatı kontrol edin.",
-    "map": "Haritada aç"
+    "map": "Haritada aç",
+    "empty": "Bu şehir için henüz bilgi yok."
   }
 }

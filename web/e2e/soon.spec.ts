@@ -42,4 +42,8 @@ test("share and canonical links use the configured address", async ({ page }) =>
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://site.example/en");
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", "https://site.example/en");
   await expect(page.locator('link[rel="alternate"][hreflang="tr"]')).toHaveAttribute("href", "https://site.example/tr");
+  const image = page.locator('meta[property="og:image"]');
+  await expect(image).toHaveAttribute("content", "https://site.example/share.png");
+  expect((await page.request.get("/share.png")).ok()).toBe(true);
+  expect((await page.request.get("/icon.svg")).ok()).toBe(true);
 });

@@ -18,8 +18,8 @@ export async function checkBudget(input: Input): Promise<BudgetAnswer | null> {
     depart: input.departOn,
     return: input.returnOn,
   });
-  const amount = Math.floor(Number(input.amount));
-  if (!trip.to || !trip.depart || !trip.return || !(amount > 0)) return null;
+  const amount = Number(input.amount);
+  if (!trip.to || !trip.depart || !trip.return || !Number.isInteger(amount) || amount <= 0) return null;
   try {
     const { verdict, ticketShortfall, tripShortfall } = await estimateBudget({
       destinationId: trip.to,

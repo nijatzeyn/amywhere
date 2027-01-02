@@ -27,7 +27,7 @@ const SCHENGEN = ["DE", "FR", "IT", "BE", "HU", "SK"];
 type TripInput = { destinationId: string; departOn: string; returnOn: string; citizenship: string | null };
 
 const azn = (min: number, max = min): MoneyRange => ({ min, max, currency: "AZN" });
-const some = <T,>(value: T): Maybe<T> => ({ value, reason: null });
+const some = <T>(value: T): Maybe<T> => ({ value, reason: null });
 const isSchengen = (id: string) =>
   SCHENGEN.includes(destinations("en").find((item) => item.id === id)?.countryCode ?? "");
 const daysUntil = (date: string) => tripDays(todayInBaku(), date) - 1;
@@ -161,8 +161,16 @@ export function budget(input: BudgetRequest): BudgetEstimate {
     sources: [source],
     sourcesDiffer: kind === "food",
   });
+  const visaKnown = input.citizenship !== null;
   const known = [
-    line("visa", schengen ? azn(230) : azn(0)),
+    visaKnown
+      ? line("visa", schengen ? azn(230) : azn(0))
+      : {
+          kind: "visa" as const,
+          range: { value: null, reason: "CITIZENSHIP_REQUIRED" as const },
+          sources: [],
+          sourcesDiffer: false,
+        },
     ...(schengen ? [line("insurance", azn(15, 30))] : []),
     line("lodging", azn(60 * nights, 150 * nights)),
     line("food", azn(30 * days, 80 * days)),
@@ -176,20 +184,32 @@ export function budget(input: BudgetRequest): BudgetEstimate {
   );
   const amount = input.budget?.amount;
   const price = input.mode === "ticketOnly" ? ticket : total;
-  const judged = amount !== undefined && ticket !== null && price !== null;
+  const judged =
+    amount !== undefined && (visaKnown || input.mode === "ticketOnly") && ticket !== null && price !== null;
   const wholeTrip = input.mode === "wholeTrip";
   return {
     components: [
-      { kind: "ticket", range: ticket ? some(ticket) : { value: null, reason: fare.reason ?? "NO_FARE" }, sources: [], sourcesDiffer: false },
+      {
+        kind: "ticket",
+        range: ticket ? some(ticket) : { value: null, reason: fare.reason ?? "NO_FARE" },
+        sources: [],
+        sourcesDiffer: false,
+      },
       ...known,
       { kind: "localFees", range: { value: null, reason: "NO_DATA" }, sources: [], sourcesDiffer: false },
     ],
     total: some(total),
     ticketIncluded: ticket !== null,
-    visaCostIncluded: true,
-    visaServiceFeeIncluded: schengen ? true : null,
+    visaCostIncluded: visaKnown,
+    visaServiceFeeIncluded: visaKnown && schengen ? true : null,
     insuranceCostIncluded: schengen ? true : null,
-    verdict: !judged ? null : amount >= price.max ? "enough" : amount >= price.min ? "possible_with_savings" : "not_enough",
+    verdict: !judged
+      ? null
+      : amount >= price.max
+        ? "enough"
+        : amount >= price.min
+          ? "possible_with_savings"
+          : "not_enough",
     ticketShortfall: judged && amount < ticket.max ? { amount: ticket.max - amount, currency: "AZN" } : null,
     tripShortfall:
       judged && wholeTrip && amount < total.max ? azn(Math.max(0, total.min - amount), total.max - amount) : null,
