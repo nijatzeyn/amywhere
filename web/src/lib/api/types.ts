@@ -145,7 +145,23 @@ export type CostComponent = {
   sourcesDiffer: boolean;
 };
 
-/** `savings` and `suggestions` are also returned; they are typed when the budget screen is built. */
+export type Verdict = "enough" | "possible_with_savings" | "not_enough";
+
+/** With `fewerNights` and `otherDates` together, the dates already include the shorter stay. */
+export type SavingChange =
+  | { kind: "otherDates"; departOn: string; returnOn: string }
+  | { kind: "fewerNights"; nights: number }
+  | { kind: "cheaperStay"; lodging: MoneyRange };
+
+export type Saving = { changes: SavingChange[]; total: MoneyRange; saved: Money };
+
+/** In ticket-only mode `total` is the ticket price. */
+export type Suggestion = Omit<TripSummary, "visa"> & {
+  visa: { requirement: VisaRequirement; warningLevel: WarningLevel };
+  verdict: Verdict;
+  shortfall: MoneyRange | null;
+};
+
 export type BudgetEstimate = {
   components: CostComponent[];
   total: Maybe<MoneyRange>;
@@ -155,9 +171,12 @@ export type BudgetEstimate = {
   visaServiceFeeIncluded: boolean | null;
   /** null when insurance is not mandatory. */
   insuranceCostIncluded: boolean | null;
-  verdict: "enough" | "possible_with_savings" | "not_enough" | null;
+  verdict: Verdict | null;
   ticketShortfall: Money | null;
   tripShortfall: MoneyRange | null;
+  savings: Saving[];
+  suggestionsType: "withinReach" | "cheapestOverBudget" | null;
+  suggestions: Suggestion[];
 };
 
 export type TripSummary = {

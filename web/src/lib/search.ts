@@ -36,11 +36,11 @@ export function toQuery(trip: TripQuery): Record<string, string> {
 
 export type BudgetInput = { ok: true; amount: number | null } | { ok: false };
 
-/** Empty is valid: the budget is optional. */
+/** Empty is valid: the budget is optional. Like the API, only whole manats are accepted. */
 export function parseBudget(input: string): BudgetInput {
   const text = input.replace(/\s/g, "").replace(",", ".");
   if (!text) return { ok: true, amount: null };
-  if (!/^\d{1,7}(\.\d{1,2})?$/.test(text)) return { ok: false };
+  if (!/^\d{1,7}(\.0{1,2})?$/.test(text)) return { ok: false };
   const amount = Number(text);
   return amount > 0 ? { ok: true, amount } : { ok: false };
 }
@@ -50,14 +50,12 @@ export type FieldErrors = {
   to?: "destinationRequired" | "sameCity";
   depart?: DateError;
   return?: DateError;
-  citizenship?: "citizenshipRequired";
   budget?: "budgetInvalid";
 };
 
 export function validateSearch(input: {
   trip: TripQuery;
   destinationIata: string | null;
-  citizenship: string | null;
   budget: string;
   today: IsoDate;
 }): FieldErrors {
@@ -75,7 +73,6 @@ export function validateSearch(input: {
   else if (trip.depart && trip.return < trip.depart) errors.return = "returnBeforeDeparture";
   else if (trip.depart && tripDays(trip.depart, trip.return) > MAX_TRIP_DAYS) errors.return = "tripTooLong";
 
-  if (!input.citizenship) errors.citizenship = "citizenshipRequired";
   if (!parseBudget(input.budget).ok) errors.budget = "budgetInvalid";
   return errors;
 }

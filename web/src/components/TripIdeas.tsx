@@ -13,7 +13,7 @@ export async function TripIdeas({ origin, originCity, citizenship, destinations 
   const locale = await getLocale();
   let result: Ideas;
   try {
-    result = await getTripIdeas(origin, locale, citizenship);
+    result = await getTripIdeas(origin, citizenship);
   } catch (error) {
     console.error("Trip ideas failed to load", error);
     return null;

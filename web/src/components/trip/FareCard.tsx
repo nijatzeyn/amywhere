@@ -60,13 +60,7 @@ async function FareDetails({ fare }: { fare: Fare }) {
 function TicketLink({ href, label, hint }: { href: string; label: string; hint: string }) {
   return (
     <div className={ui.stack}>
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener sponsored"
-        className={ui.button}
-        aria-describedby="ticket-hint"
-      >
+      <a href={href} target="_blank" rel="noopener sponsored" className={ui.button} aria-describedby="ticket-hint">
         {label}
       </a>
       <p id="ticket-hint" className={ui.hint}>

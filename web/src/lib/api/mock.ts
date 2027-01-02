@@ -67,14 +67,16 @@ export const destinations = (locale: Locale): Destination[] =>
 
 export const origins = (query: string, locale: Locale): Origin[] =>
   originRows
+    .filter(([countryCode, iata, city]) =>
+      matchesName(query, [iata, ...Object.values(city), ...Object.values(countries[countryCode] ?? {})]),
+    )
     .map(([countryCode, iata, city]) => ({
       iata,
       city: city[locale],
       countryCode,
       country: countryName(countryCode, locale),
       nameLocale: locale,
-    }))
-    .filter((origin) => matchesName(query, [origin.iata, origin.city, origin.country]));
+    }));
 
 const ideaRows: [id: string, iata: string, min: number, max: number, fare: number, visa: VisaRequirement][] = [
   ["istanbul", "IST", 502, 757, 214, "none"],

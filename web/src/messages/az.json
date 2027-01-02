@@ -15,9 +15,9 @@
     "to": "Hara",
     "depart": "Gediş",
     "return": "Qayıdış",
-    "citizenship": "Vətəndaşlıq",
+    "citizenship": "Vətəndaşlıq (istəyə bağlı)",
     "choose": "Seçin",
-    "citizenshipHint": "Viza məlumatı buna görə göstərilir.",
+    "citizenshipHint": "Seçsəniz, viza məlumatı da göstərilir.",
     "budget": "Büdcə, AZN (istəyə bağlı)",
     "budgetHint": "Yazsanız, çatıb-çatmadığını hesablayırıq.",
     "scope": "Bu məbləğ nə üçündür?",
@@ -29,14 +29,13 @@
   "errors": {
     "summary": "{count} sahəni düzəldin",
     "summaryHint": "Xətalar sahələrin altında yazılıb.",
-    "citizenshipRequired": "Vətəndaşlığı seçin.",
     "destinationRequired": "İstiqaməti seçin.",
     "sameCity": "Çıxış şəhərindən fərqli şəhər seçin.",
     "dateRequired": "Tarixi seçin.",
     "dateInPast": "Bu tarix keçib. Bu gün və ya sonrakı günü seçin.",
     "returnBeforeDeparture": "Qayıdış gedişdən əvvəl ola bilməz.",
     "tripTooLong": "Səfər 30 gündən uzun ola bilməz.",
-    "budgetInvalid": "0-dan böyük məbləğ yazın və ya boş saxlayın.",
+    "budgetInvalid": "0-dan böyük tam məbləğ yazın, məsələn 300, və ya boş saxlayın.",
     "dateTooFar": "Gediş bu gündən ən çoxu 11 ay sonra ola bilər."
   },
   "ideas": {
@@ -75,7 +74,7 @@
     "azOnly": "Bəzi viza mətnləri yalnız azərbaycancadır.",
     "tightHint": "Səfərə {left} gün qalıb, tövsiyəmiz {buffer} gündür.",
     "late": "Viza üçün adətən gecdir",
-    "lateHint": "Səfərə {left} gün qalıb. Ən geci səfərdən {cutoff} gün əvvəl müraciət etmək lazımdır.",
+    "lateHint": "Səfərə {left} gün qalıb. Ən azı {cutoff} gün əvvəl müraciət etməyi tövsiyə edirik.",
     "chooseCitizenship": "Viza məlumatı üçün vətəndaşlığı seçin",
     "choose": "Vətəndaşlığı seç",
     "unknown": "Viza məlumatı hələ yoxlanmayıb",
@@ -181,7 +180,9 @@
     "insuranceExcluded": "Məcburi sığorta daxil deyil.",
     "localFeesExcluded": "Şəhər vergisi daxil deyil.",
     "sources": "Xərc mənbələri",
-    "visaServiceFeeExcluded": "Viza xidmət haqqı daxil deyil."
+    "visaServiceFeeExcluded": "Viza xidmət haqqı daxil deyil.",
+    "visaFee": "Viza rüsumu",
+    "visaServiceFee": "Viza xidmət haqqı"
   },
   "budget": {
     "title": "Büdcəniz",
@@ -190,15 +191,36 @@
     "ask": "Büdcənizi yazın, çatıb-çatmadığını deyək.",
     "enter": "Büdcə yaz",
     "change": "Büdcəni dəyiş",
-    "enough": "Büdcə çatır",
-    "possible_with_savings": "Qənaətlə mümkündür",
-    "not_enough": "Büdcə çatmır",
+    "enough": "Büdcəniz çatır",
+    "possible_with_savings": "Qənaətlə çata bilər",
+    "not_enough": "Büdcəniz çatmır",
     "ticketShort": "Biletə çatmır",
     "tripShort": "Bütün səfərə çatmır",
-    "upTo": "ən çoxu {amount} AZN",
     "unknown": "Bütün xərclər məlum olmadığı üçün büdcənin çatıb-çatmadığını deyə bilmirik.",
     "failed": "Büdcəni indi yoxlaya bilmədik.",
-    "unknownFare": "Bilet qiyməti olmadığı üçün büdcənin çatıb-çatmadığını deyə bilmirik."
+    "unknownFare": "Bilet qiyməti olmadığı üçün büdcənin çatıb-çatmadığını deyə bilmirik.",
+    "total": "Səfər",
+    "ticketOnlyNote": "Qalan xərclər hesaba alınmayıb.",
+    "pageTitle": "{city} üçün büdcə",
+    "offers": "Təkliflərə bax",
+    "cheaper": "Bu səfəri ucuzlaşdırın",
+    "otherDates": "Başqa tarix",
+    "fewerNights": "{count} gecə az",
+    "cheaperStay": "Ucuz gecələmə",
+    "stayHint": "Hostel və ya qonaq evi.",
+    "saved": "Qənaət",
+    "savedUpTo": "{amount} AZN-ə qədər",
+    "stillShort": "Büdcə yenə çatmır.",
+    "apply": "Bununla hesabla",
+    "withinReach": "Bu büdcəyə uyğun başqa istiqamətlər",
+    "cheapestOverBudget": "Büdcəni aşan ən ucuz səfərlər",
+    "overBudgetHint": "Büdcəyə yaxın təklif tapmadıq. Bu tarixlərdə ən ucuzları bunlardır.",
+    "noOffers": "Bu tarixlər üçün daha ucuz variant tapmadıq.",
+    "short": "Çatmır",
+    "view": "Səfərə bax",
+    "offersNote": "1 nəfər üçün. Vizaya artıq gec olan istiqamətlər göstərilmir.",
+    "openDates": "Bu tarixlərə bax",
+    "tripMayBeShort": "Orta xərclə çatmaya bilər"
   },
   "places": {
     "title": "Gəzməli yerlər",
@@ -208,6 +230,7 @@
     "free": "pulsuz",
     "noPrice": "qiymət məlumatı yoxdur",
     "checkBeforeVisit": "Getməzdən əvvəl iş saatlarını və qiyməti yoxlayın.",
-    "map": "Xəritədə aç"
+    "map": "Xəritədə aç",
+    "empty": "Bu şəhər üçün məlumat hələ yoxdur."
   }
 }

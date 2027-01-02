@@ -2,26 +2,28 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { getContent, type TripKey } from "@/lib/api";
 import type { Place } from "@/lib/api/types";
 import { Row } from "./Row";
+import { SectionState } from "./SectionState";
 import { SourceLine } from "./SourceLine";
 import styles from "./trip.module.css";
 
-/** Optional section: hidden while the city has no approved places. */
 export async function PlacesSection({ trip }: { trip: TripKey }) {
   const locale = await getLocale();
-  let places: Place[];
+  let places: Place[] = [];
+  let failed = false;
   try {
     places = (await getContent(trip.destinationId, trip.departOn, trip.returnOn, locale)).places;
   } catch (error) {
     console.error("Places failed to load", error);
-    return null;
+    failed = true;
   }
-  if (!places.length) return null;
   const t = await getTranslations("places");
   return (
     <section className={styles.section} aria-labelledby="places-title">
       <h2 id="places-title" className={styles.title}>
         {t("title")}
       </h2>
+      {failed && <SectionState failed />}
+      {!failed && !places.length && <p>{t("empty")}</p>}
       {(["famous", "hiddenGem"] as const).map((kind) => {
         const group = places.filter((place) => place.kind === kind);
         return (
