@@ -8,7 +8,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** Either {@code months} (every year) or the two dates (one exact period) say when it applies. */
+/**
+ * Either {@code months} (every year) or the dates (one period) say when it applies. {@code endsOn} is
+ * null if the end is not announced.
+ */
 record Risk(
         String id,
         String destinationId,
@@ -24,7 +27,7 @@ record Risk(
 
     /** Months of the trip with this risk, in the order of the trip; empty if it does not apply. */
     List<Integer> monthsDuring(TripDates trip) {
-        return trip.departOn().datesUntil(trip.returnOn().plusDays(1))
+        return trip.dates()
                 .filter(this::appliesOn)
                 .map(LocalDate::getMonthValue)
                 .distinct()
@@ -34,6 +37,6 @@ record Risk(
     private boolean appliesOn(LocalDate day) {
         return startsOn == null
                 ? months.contains(day.getMonthValue())
-                : !day.isBefore(startsOn) && !day.isAfter(endsOn);
+                : !day.isBefore(startsOn) && (endsOn == null || !day.isAfter(endsOn));
     }
 }

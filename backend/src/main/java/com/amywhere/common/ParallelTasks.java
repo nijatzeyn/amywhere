@@ -4,6 +4,7 @@ import jakarta.annotation.PreDestroy;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.Supplier;
@@ -35,6 +36,16 @@ public class ParallelTasks {
                 }))
                 .toList();
         return running.stream().map(CompletableFuture::join).flatMap(Optional::stream).toList();
+    }
+
+    /** Waits for all tasks and returns their results in order. Fails like the first failed task. */
+    public <T> List<T> getAll(List<Supplier<T>> tasks) {
+        List<CompletableFuture<T>> running = tasks.stream().map(this::start).toList();
+        try {
+            return running.stream().map(CompletableFuture::join).toList();
+        } catch (CompletionException e) {
+            throw e.getCause() instanceof RuntimeException cause ? cause : e;
+        }
     }
 
     @PreDestroy

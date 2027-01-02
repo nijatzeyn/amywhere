@@ -18,7 +18,7 @@ public record BudgetRequest(
     /** Takes a decimal, because a whole number type would silently cut 300.50 to 300. */
     public record RequestedBudget(BigDecimal amount, String currency) {
 
-        private void validate() {
+        void validate() {
             require("budget", amount);
             if (amount.signum() <= 0) {
                 throw ApiException.badRequest("budget", ErrorCode.BUDGET_NOT_POSITIVE, "Budget must be positive");
@@ -54,7 +54,7 @@ public record BudgetRequest(
         }
     }
 
-    private static void require(String field, Object value) {
+    static void require(String field, Object value) {
         if (value == null) {
             throw ApiException.badRequest(field, ErrorCode.INVALID_INPUT, "Required field is missing");
         }

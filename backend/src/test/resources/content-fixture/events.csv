@@ -5,3 +5,5 @@ vce-past,venice,2026-12-10,2026-12-31,https://example.com/past,2026-12-30,confir
 vce-concert,venice,2027-01-09,2027-01-09,https://example.com/concert,2026-09-01,unconfirmed
 vce-far,venice,2027-02-09,2027-02-10,https://example.com/far,2026-12-30,confirmed
 vce-unknown,venice,,,https://example.com/unknown,2026-12-30,unconfirmed
+ist-festival,istanbul,2027-01-25,2027-01-26,https://example.com/fest,2026-12-30,confirmed
+ist-fair,istanbul,2027-02-11,2027-02-14,https://example.com/fair,2026-12-30,unconfirmed

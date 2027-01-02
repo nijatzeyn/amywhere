@@ -9,6 +9,7 @@ record BudgetProperties(
         int nearLimitPercent,
         int sourcesDifferPercent,
         int maxSuggestions,
+        int maxSurpriseResults,
         int maxFewerNights,
         Set<String> mandatoryInsuranceCountries) {
 }

@@ -2,6 +2,7 @@ package com.amywhere.common;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
+import java.util.stream.Stream;
 
 /** Departure and return day, both included in the trip. */
 public record TripDates(LocalDate departOn, LocalDate returnOn) {
@@ -21,6 +22,11 @@ public record TripDates(LocalDate departOn, LocalDate returnOn) {
             throw ApiException.badRequest("returnOn", ErrorCode.TRIP_TOO_LONG, "Trip is too long");
         }
         return new TripDates(departOn, returnOn);
+    }
+
+    /** Every day of the trip, the return day included. */
+    public Stream<LocalDate> dates() {
+        return departOn.datesUntil(returnOn.plusDays(1));
     }
 
     public int nights() {

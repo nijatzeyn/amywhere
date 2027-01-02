@@ -8,7 +8,6 @@ import com.amywhere.localfee.LocalFee;
 import com.amywhere.localfee.LocalFee.Unit;
 import com.amywhere.localfee.LocalFeeService;
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -30,7 +29,7 @@ class LocalFeeCalculator {
         BigDecimal low = BigDecimal.ZERO;
         BigDecimal high = BigDecimal.ZERO;
         for (LocalFee fee : fees) {
-            int times = timesCharged(fee, trip);
+            int times = fee.timesCharged(trip);
             if (times > 0) {
                 Optional<BigDecimal> forLow = price(fee, prices.low(), converter);
                 Optional<BigDecimal> forHigh = price(fee, prices.high(), converter);
@@ -45,20 +44,10 @@ class LocalFeeCalculator {
                 CostKind.LOCAL_FEES,
                 Maybe.of(AznConverter.toWholeManats(low.min(high), low.max(high))),
                 fees.stream()
-                        .filter(fee -> trip.departOn().datesUntil(trip.returnOn().plusDays(1)).anyMatch(fee::isValidOn))
+                        .filter(fee -> fee.timesCharged(trip) > 0)
                         .map(LocalFee::source)
                         .toList(),
                 false);
-    }
-
-    /** Nights from the first one, so that the night limit counts across a change of the rate. */
-    private static int timesCharged(LocalFee fee, TripDates trip) {
-        if (fee.unit() == Unit.ONE_OFF) {
-            return fee.isValidOn(trip.departOn()) ? 1 : 0;
-        }
-        int nights = fee.maxNights() == null ? trip.nights() : Math.min(trip.nights(), fee.maxNights());
-        LocalDate first = trip.departOn();
-        return (int) first.datesUntil(first.plusDays(nights)).filter(fee::isValidOn).count();
     }
 
     /** Price of one unit; empty if an exchange rate is missing. */

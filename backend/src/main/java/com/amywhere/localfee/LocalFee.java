@@ -2,6 +2,7 @@ package com.amywhere.localfee;
 
 import com.amywhere.common.AppLocale;
 import com.amywhere.common.SourceStatus;
+import com.amywhere.common.TripDates;
 import com.amywhere.content.Source;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.math.BigDecimal;
@@ -74,6 +75,21 @@ public record LocalFee(
     /** True if the amount is known well enough to be part of a total. */
     public boolean hasReliableRate() {
         return rate != null && source.status() != SourceStatus.CONFLICTING;
+    }
+
+    /**
+     * How many times one person pays it during a trip. The night limit counts from the first night of
+     * the trip, also across a change of the rate. A mandatory one-off fee is paid on arrival.
+     */
+    public int timesCharged(TripDates trip) {
+        if (unit == Unit.ONE_OFF) {
+            boolean applies = obligation == Obligation.MANDATORY
+                    ? isValidOn(trip.departOn())
+                    : trip.dates().anyMatch(this::isValidOn);
+            return applies ? 1 : 0;
+        }
+        int nights = maxNights == null ? trip.nights() : Math.min(trip.nights(), maxNights);
+        return (int) trip.dates().limit(nights).filter(this::isValidOn).count();
     }
 
     boolean overlaps(LocalFee other) {

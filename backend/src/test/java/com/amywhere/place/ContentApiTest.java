@@ -112,6 +112,10 @@ class ContentApiTest {
                 .andExpect(jsonPath("$.risks[0].months").value(contains(1)))
                 .andExpect(jsonPath("$.risks[2].months").value(contains(1, 2)))
                 .andExpect(jsonPath("$.risks[2].startsOn").value("2027-01-31"));
+        content("dubai", "2027-01-05", "2027-01-09", "en").andExpect(jsonPath("$.risks").isEmpty());
+        content("dubai", "2027-06-05", "2027-06-09", "en")
+                .andExpect(jsonPath("$.risks[*].id").value(contains("dxb-museum")))
+                .andExpect(jsonPath("$.risks[0].endsOn").value(nullValue()));
     }
 
     @Test
@@ -120,13 +124,13 @@ class ContentApiTest {
                 .andExpect(jsonPath("$.localFees[*].id").value(contains("vce-tax", "vce-entry")))
                 .andExpect(jsonPath("$.localFees[*].includedInTotal").value(contains(true, false)))
                 .andExpect(jsonPath("$.localFees[*].obligation").value(contains("mandatory", "optional")))
-                .andExpect(jsonPath("$.localFees[0].unit").value("personNight"))
-                .andExpect(jsonPath("$.localFees[0].localAmount.amount").value(4.5))
-                .andExpect(jsonPath("$.localFees[0].amount.min").value(9))
-                .andExpect(jsonPath("$.localFees[0].maxNights").value(5))
+                .andExpect(jsonPath("$.localFees[0].basis.unit").value("personNight"))
+                .andExpect(jsonPath("$.localFees[0].basis.rate").value(4.5))
+                .andExpect(jsonPath("$.localFees[0].amount.min").value(36))
+                .andExpect(jsonPath("$.localFees[0].basis.maxNights").value(5))
                 .andExpect(jsonPath("$.localFees[0].appliesTo").value("Everyone en"));
         content("venice", "2027-01-05", "2027-01-09", "en")
-                .andExpect(jsonPath("$.localFees[0].localAmount").value(nullValue()))
+                .andExpect(jsonPath("$.localFees[0].amount").value(nullValue()))
                 .andExpect(jsonPath("$.localFees[0].includedInTotal").value(false));
     }
 

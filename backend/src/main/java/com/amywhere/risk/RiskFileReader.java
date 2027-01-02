@@ -45,10 +45,10 @@ class RiskFileReader {
         LocalDate from = row.optionalDate("starts_on");
         LocalDate to = row.optionalDate("ends_on");
         boolean everyYear = months != null && from == null && to == null;
-        boolean onePeriod = months == null && from != null && to != null;
-        check(everyYear || onePeriod, "fill either months or both starts_on and ends_on");
+        boolean onePeriod = months == null && from != null;
+        check(everyYear || onePeriod, "fill either months or starts_on");
         check(!everyYear || months.matches(MONTH + "(;" + MONTH + ")*"), "months must look like 7;8");
-        check(!onePeriod || !to.isBefore(from), "ends_on is before starts_on");
+        check(to == null || !to.isBefore(from), "ends_on is before starts_on");
         return new Risk(
                 id,
                 row.requiredOneOf("destination_id", destinationIds),

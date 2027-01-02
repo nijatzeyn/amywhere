@@ -2,3 +2,4 @@ risk_id,destination_id,kind,months,starts_on,ends_on,source_url,checked_at,statu
 vce-high-water,venice,flood,1;11;12,,,https://example.com/water,2026-12-30,confirmed
 vce-crowds,venice,crowds,2,,,https://example.com/crowds,2026-12-30,confirmed
 vce-museum,venice,closure,,2027-01-31,2027-02-28,https://example.com/museum,2026-12-30,unconfirmed
+dxb-museum,dubai,closure,,2027-01-10,,https://example.com/dxb,2026-12-30,confirmed

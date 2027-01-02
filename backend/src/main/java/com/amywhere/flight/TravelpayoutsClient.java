@@ -12,7 +12,9 @@ import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
@@ -54,6 +56,25 @@ class TravelpayoutsClient {
         return find(route, months.departure().toString(), months.returning().toString());
     }
 
+    /** City codes of the directions the source lists as popular. */
+    Set<String> findPopularDestinations(String origin) {
+        try {
+            PopularResponse response = http.get()
+                    .uri(uri -> uri.path("/v1/city-directions")
+                            .queryParam("origin", origin)
+                            .queryParam("currency", "azn")
+                            .build())
+                    .retrieve()
+                    .body(PopularResponse.class);
+            if (response == null || !response.success() || response.data() == null) {
+                throw new FareSourceException("The source sent an unusable list of directions", null);
+            }
+            return Set.copyOf(response.data().keySet());
+        } catch (RestClientException e) {
+            throw new FareSourceException("The list of directions is unavailable", e);
+        }
+    }
+
     private List<Fare> find(Route route, String departure, String returning) {
         try {
             Response response = http.get()
@@ -83,6 +104,9 @@ class TravelpayoutsClient {
         } catch (RestClientException e) {
             throw new FareSourceException("The fare source is unavailable", e);
         }
+    }
+
+    private record PopularResponse(boolean success, Map<String, Object> data) {
     }
 
     private record Response(boolean success, List<Item> data) {

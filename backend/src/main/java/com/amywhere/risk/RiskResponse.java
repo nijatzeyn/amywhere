@@ -8,8 +8,8 @@ import java.time.LocalDate;
 import java.util.List;
 
 /**
- * {@code months} are the months of the trip it applies to. The dates are null if the risk comes back
- * every year.
+ * {@code months} are the months of the trip it applies to. Both dates are null if the risk comes
+ * back every year, and only {@code endsOn} if the end is not announced.
  */
 public record RiskResponse(
         String id,

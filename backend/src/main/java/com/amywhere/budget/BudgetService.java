@@ -31,7 +31,7 @@ import org.springframework.stereotype.Service;
 class BudgetService {
 
     private static final Logger log = LoggerFactory.getLogger(BudgetService.class);
-    private static final String DEFAULT_ORIGIN = "BAK";
+    static final String DEFAULT_ORIGIN = "BAK";
 
     private final DestinationService destinations;
     private final FareService fares;
