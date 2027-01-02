@@ -1,0 +1,169 @@
+risk_id,locale,impact,advice
+tbilisi-rain,az,Yağışlı may və iyun. İlin ən yağıntılı ayları: hər ay 80 mm-dən çox yağış düşür.,Çətir və su keçirməyən ayaqqabı götürün.
+tbilisi-rain,ru,Дождливые май и июнь. Самые влажные месяцы года: больше 80 мм осадков в месяц.,Возьмите зонт и непромокаемую обувь.
+tbilisi-rain,en,"Rainy May and June. The wettest months of the year, with more than 80 mm of rain each.",Bring an umbrella and waterproof shoes.
+tbilisi-rain,tr,Yağışlı mayıs ve haziran. Yılın en yağışlı ayları: her ay 80 mm'den fazla yağış düşer.,Şemsiye ve su geçirmez ayakkabı getirin.
+tbilisi-heat,az,"Yay istisi. Gündüz orta hesabla 30 dərəcəyə yaxın olur, bəzi günlər daha isti keçir.",Gəzintini səhərə və ya axşama saxlayın.
+tbilisi-heat,ru,"Летняя жара. Днём в среднем около 30 градусов, в отдельные дни жарче.",Гуляйте утром или вечером.
+tbilisi-heat,en,"Summer heat. Daytime highs average about 30 degrees, and some days are hotter.",Do your walking in the morning or evening.
+tbilisi-heat,tr,"Yaz sıcağı. Gündüz ortalama 30 dereceye yakındır, bazı günler daha sıcak geçer.",Yürüyüşleri sabaha veya akşama bırakın.
+tbilisi-protests,az,"Etiraz aksiyaları. Parlament ətrafında, Rustaveli prospektində aksiyalar və toqquşmalar ola bilər.","İzdihamdan uzaq durun, yerli xəbərlərə baxın."
+tbilisi-protests,ru,Акции протеста. У парламента на проспекте Руставели возможны акции и столкновения.,Держитесь подальше от толпы и следите за местными новостями.
+tbilisi-protests,en,Protests. Demonstrations and clashes can happen near the parliament on Rustaveli Avenue.,Stay away from crowds and follow local news.
+tbilisi-protests,tr,"Protestolar. Rustaveli Caddesi'nde, parlamento çevresinde gösteri ve çatışmalar olabilir.","Kalabalıktan uzak durun, yerel haberleri takip edin."
+istanbul-rain,az,"Yağışlı qış. Dekabr ən yağıntılı aydır, təxminən 85 mm. Bəzən qar da yağır.",Muzey və qapalı bazar kimi yerləri plana əlavə edin.
+istanbul-rain,ru,"Дождливая зима. Декабрь — самый влажный месяц, около 85 мм. Иногда бывает снег.",Добавьте в план музеи и крытый базар.
+istanbul-rain,en,"Wet winter. December is the wettest month, with about 85 mm of rain. It sometimes snows.",Add indoor places such as museums and the covered bazaar.
+istanbul-rain,tr,"Yağışlı kış. Aralık en yağışlı aydır, yaklaşık 85 mm. Bazen kar da yağar.",Plana müze ve kapalı çarşı gibi yerler ekleyin.
+istanbul-may-day,az,"1 Mayda Taksim bağlana bilər. 2026-cı ildə Taksim meydanı, ətraf küçələr və üç metro stansiyası bağlanmışdı.",Həmin gün üçün Taksimdən kənar plan qurun. 2027 qərarı hələ yoxdur.
+istanbul-may-day,ru,"1 мая Таксим могут закрыть. В 2026 году закрыли площадь Таксим, соседние улицы и три станции метро.",На этот день планируйте другие районы. Решения на 2027 год пока нет.
+istanbul-may-day,en,"Taksim may close on 1 May. In 2026, Taksim Square, nearby streets and three metro stations were closed.",Plan other districts for that day. There is no decision for 2027 yet.
+istanbul-may-day,tr,"1 Mayıs'ta Taksim kapanabilir. 2026'da Taksim Meydanı, çevre sokaklar ve üç metro istasyonu kapatıldı.",O gün için başka semtler planlayın. 2027 kararı henüz yok.
+dubai-heat,az,"Çox isti yay. Gündüz orta hesabla 39–42 dərəcə olur, rütubət yüksəkdir.","Gündüz qapalı yerləri seçin, su gəzdirin."
+dubai-heat,ru,"Очень жаркое лето. Днём в среднем 39–42 градуса, высокая влажность.",Днём выбирайте закрытые места и носите с собой воду.
+dubai-heat,en,"Extreme summer heat. Daytime highs average 39–42 degrees, with high humidity.",Choose indoor places during the day and carry water.
+dubai-heat,tr,"Çok sıcak yaz. Gündüz ortalama 39–42 derece olur, nem yüksektir.","Gündüz kapalı mekânları seçin, yanınızda su taşıyın."
+dubai-future-museum,az,"Gələcəyin Muzeyi bağlıdır. Muzey 2026-cı ilin sentyabrından yenilənməyə görə bağlıdır. Açılış 2027-ci ilin birinci rübünə planlaşdırılır, dəqiq gün yoxdur.",Binaya çöldən baxa bilərsiniz. Bilet almazdan əvvəl rəsmi saytı yoxlayın.
+dubai-future-museum,ru,"Музей будущего закрыт. Музей закрыт на обновление с сентября 2026 года. Открытие планируют на первый квартал 2027 года, точного дня нет.",Здание можно посмотреть снаружи. Перед покупкой билета проверьте официальный сайт.
+dubai-future-museum,en,"Museum of the Future is closed. The museum has been closed for an update since September 2026. Reopening is planned for the first quarter of 2027, with no exact day.",You can still see the building from outside. Check the official site before buying a ticket.
+dubai-future-museum,tr,"Gelecek Müzesi kapalı. Müze Eylül 2026'dan beri yenileme nedeniyle kapalı. Açılış 2027'nin ilk çeyreğine planlanıyor, kesin gün yok.",Binayı dışarıdan görebilirsiniz. Bilet almadan önce resmî siteye bakın.
+dubai-rain,az,"Qış leysanları. Yağış nadirdir, amma güclü yağanda yolları su basa bilər.","Yağış xəbərdarlığı varsa, hava limanına erkən çıxın."
+dubai-rain,ru,"Зимние ливни. Дожди редки, но при сильном ливне дороги может затопить.",При предупреждении о дожде выезжайте в аэропорт заранее.
+dubai-rain,en,"Winter downpours. Rain is rare, but heavy showers can flood the roads.","If there is a rain warning, leave early for the airport."
+dubai-rain,tr,"Kış sağanakları. Yağmur seyrektir, ama şiddetli yağınca yolları su basabilir.",Yağış uyarısı varsa havalimanına erken çıkın.
+dubai-ramadan,az,Ramazan ayı. Təxminən 8 fevral – 9 mart 2027. İş saatları qısala bilər.,Yerlərin iş saatını əvvəlcədən yoxlayın. Dəqiq tarix ayın görünməsindən asılıdır.
+dubai-ramadan,ru,Месяц Рамадан. Примерно 8 февраля – 9 марта 2027. Часы работы могут сокращаться.,Проверяйте часы работы заранее. Точная дата зависит от появления луны.
+dubai-ramadan,en,Ramadan. Around 8 February – 9 March 2027. Opening hours may be shorter.,Check opening hours in advance. The exact dates depend on the sighting of the moon.
+dubai-ramadan,tr,Ramazan ayı. Yaklaşık 8 Şubat – 9 Mart 2027. Çalışma saatleri kısalabilir.,Çalışma saatlerini önceden kontrol edin. Kesin tarih hilalin görülmesine bağlıdır.
+tashkent-air,az,Qışda çirkli hava. Soyuq aylarda havada zərərli narın hissəciklər ən yüksək həddə çatır.,"Hava keyfiyyətini tətbiqdə izləyin. Astma varsa, başqa ay seçin."
+tashkent-air,ru,Грязный воздух зимой. В холодные месяцы уровень вредных мелких частиц в воздухе самый высокий.,Следите за качеством воздуха в приложении. При астме выберите другой месяц.
+tashkent-air,en,Polluted winter air. Harmful fine particles in the air reach their peak in the cold months.,"Follow an air quality app. If you have asthma, choose another month."
+tashkent-air,tr,Kışın kirli hava. Soğuk aylarda havadaki zararlı ince parçacıklar en yüksek düzeye çıkar.,Hava kalitesini uygulamadan izleyin. Astımınız varsa başka bir ay seçin.
+tashkent-heat,az,"Yayın «çillə» dövrü. Təxminən 25 iyundan avqustun əvvəlinə qədər ən isti dövrdür, bəzi günlər 40 dərəcəni keçir.","Günorta açıq havada gəzməyin, su gəzdirin."
+tashkent-heat,ru,"Летняя «чилля». Примерно с 25 июня до начала августа самое жаркое время, в отдельные дни выше 40 градусов.","Не гуляйте в полдень, носите с собой воду."
+tashkent-heat,en,"The summer ""chilla"". The hottest period runs from about 25 June to early August, and some days pass 40 degrees.",Avoid walking at midday and carry water.
+tashkent-heat,tr,"Yazın «çille» dönemi. Yaklaşık 25 Haziran'dan ağustos başına kadar en sıcak dönemdir, bazı günler 40 dereceyi aşar.","Öğle saatlerinde açık havada gezmeyin, su taşıyın."
+cairo-khamsin,az,"Xəmsin küləyi və toz. Yazda isti külək səhradan qum gətirir, görmə məsafəsi azalır.",Toz xəbərdarlığı olanda ehramları başqa günə keçirin.
+cairo-khamsin,ru,"Ветер хамсин и пыль. Весной горячий ветер приносит песок из пустыни, видимость падает.",При предупреждении о пыли перенесите пирамиды на другой день.
+cairo-khamsin,en,Khamsin wind and dust. In spring a hot wind brings desert sand and cuts visibility.,"If there is a dust warning, move the pyramids to another day."
+cairo-khamsin,tr,"Hamsin rüzgârı ve toz. Baharda sıcak rüzgâr çölden kum getirir, görüş azalır.",Toz uyarısı varsa piramitleri başka güne bırakın.
+cairo-heat,az,Yay istisi. İyulda gündüz orta temperatur mənbədən asılı olaraq 34–38 dərəcə göstərilir.,Ehramlara səhər açılışda gedin.
+cairo-heat,ru,Летняя жара. Средняя дневная температура в июле по разным источникам 34–38 градусов.,Приезжайте к пирамидам к открытию.
+cairo-heat,en,"Summer heat. Average July highs are given as 34–38 degrees, depending on the source.",Visit the pyramids at opening time.
+cairo-heat,tr,Yaz sıcağı. Temmuzda ortalama gündüz sıcaklığı kaynağa göre 34–38 derece.,Piramitlere sabah açılışta gidin.
+cairo-ramadan,az,"Ramazan ayı. 8 və ya 9 fevralda başlayır, martın əvvəlində bitir. Muzeylər adətən tez bağlanır.","2027 iş saatları hələ elan olunmayıb, səfərdən əvvəl yoxlayın."
+cairo-ramadan,ru,"Месяц Рамадан. Начнётся 8 или 9 февраля, закончится в начале марта. Музеи обычно закрываются раньше.","Часы работы на 2027 год ещё не объявлены, проверьте перед поездкой."
+cairo-ramadan,en,Ramadan. It starts on 8 or 9 February and ends in early March. Museums usually close earlier.,Opening hours for 2027 are not announced yet; check before you travel.
+cairo-ramadan,tr,"Ramazan ayı. 8 veya 9 Şubat'ta başlar, mart başında biter. Müzeler genellikle erken kapanır.","2027 çalışma saatleri henüz açıklanmadı, yolculuktan önce kontrol edin."
+cairo-smog,az,Payız dumanı. Deltada düyü küləşi yandırılanda şəhərin üstünə tüstü yığılır.,Hava keyfiyyətini izləyin. Uşaq və yaşlılarla bu dövrdə ehtiyatlı olun.
+cairo-smog,ru,"Осенний смог. Когда в дельте жгут рисовую солому, над городом скапливается дым.","Следите за качеством воздуха, особенно с детьми и пожилыми."
+cairo-smog,en,"Autumn smog. When rice straw is burned in the Delta, smoke collects over the city.","Watch the air quality, especially with children or older people."
+cairo-smog,tr,Sonbahar sisi. Delta'da pirinç sapı yakılınca şehrin üzerinde duman birikir.,"Hava kalitesini izleyin, çocuk ve yaşlılarla dikkatli olun."
+beijing-spring-festival-2027,az,"Bayram izdihamı. 5–13 fevral və 1–7 oktyabr 2027 ölkə üzrə tətildir, görməli yerlər və qatarlar dolu olur.","Mümkünsə başqa həftə seçin, yoxsa hər şeyi əvvəlcədən alın."
+beijing-spring-festival-2027,ru,"Толпы в праздники. 5–13 февраля и 1–7 октября 2027 по всей стране каникулы, достопримечательности и поезда переполнены.",По возможности выберите другую неделю или купите всё заранее.
+beijing-spring-festival-2027,en,"Holiday crowds. 5–13 February and 1–7 October 2027 are national holidays, and sights and trains are full.","Choose another week if you can, or book everything in advance."
+beijing-spring-festival-2027,tr,"Tatil kalabalığı. 5–13 Şubat ve 1–7 Ekim 2027 ülke genelinde tatil, gezilecek yerler ve trenler dolu olur.",Mümkünse başka bir hafta seçin ya da her şeyi önceden alın.
+beijing-national-week-2027,az,"Bayram izdihamı. 5–13 fevral və 1–7 oktyabr 2027 ölkə üzrə tətildir, görməli yerlər və qatarlar dolu olur.","Mümkünsə başqa həftə seçin, yoxsa hər şeyi əvvəlcədən alın."
+beijing-national-week-2027,ru,"Толпы в праздники. 5–13 февраля и 1–7 октября 2027 по всей стране каникулы, достопримечательности и поезда переполнены.",По возможности выберите другую неделю или купите всё заранее.
+beijing-national-week-2027,en,"Holiday crowds. 5–13 February and 1–7 October 2027 are national holidays, and sights and trains are full.","Choose another week if you can, or book everything in advance."
+beijing-national-week-2027,tr,"Tatil kalabalığı. 5–13 Şubat ve 1–7 Ekim 2027 ülke genelinde tatil, gezilecek yerler ve trenler dolu olur.",Mümkünse başka bir hafta seçin ya da her şeyi önceden alın.
+beijing-rain,az,"Yay leysanları. İlin ən çox yağışı iyul və avqustda yağır, leysan qəfil başlaya bilər.",Çin səddinə getməzdən əvvəl hava proqnozuna baxın.
+beijing-rain,ru,"Летние ливни. Больше всего дождей в июле и августе, ливень может начаться внезапно.",Перед поездкой на Великую стену проверьте прогноз.
+beijing-rain,en,"Summer downpours. Most of the year's rain falls in July and August, and storms can start suddenly.",Check the forecast before going to the Great Wall.
+beijing-rain,tr,"Yaz sağanakları. Yılın en çok yağışı temmuz ve ağustosta düşer, sağanak aniden başlayabilir.",Çin Seddi'ne gitmeden önce hava tahminine bakın.
+beijing-dust,az,"Yazda toz fırtınası. Küləkli günlərdə səhradan toz gələ bilər, hava çirklənir.","Maska götürün, tozlu gündə muzey planlayın."
+beijing-dust,ru,"Пыльные бури весной. В ветреные дни из пустыни приносит пыль, воздух становится грязным.","Возьмите маску, на пыльный день запланируйте музей."
+beijing-dust,en,Spring dust storms. On windy days dust can blow in from the desert and pollute the air.,Bring a mask and plan a museum for a dusty day.
+beijing-dust,tr,"Baharda toz fırtınası. Rüzgârlı günlerde çölden toz gelebilir, hava kirlenir.","Maske getirin, tozlu güne müze planlayın."
+beijing-palace-booking,az,"Qadağan olunmuş şəhərə bilet qurtara bilər. Biletlər yalnız onlayn, pasportla satılır və tez bitir. Bazar ertəsi adətən bağlıdır.","Satış təxminən 7 gün əvvəl açılır, həmin gün alın."
+beijing-palace-booking,ru,"Билеты в Запретный город заканчиваются. Билеты продают только онлайн по паспорту, их быстро раскупают. По понедельникам обычно закрыто.","Продажа открывается примерно за 7 дней, покупайте в тот же день."
+beijing-palace-booking,en,Forbidden City tickets sell out. Tickets are sold only online with a passport and go fast. It is usually closed on Mondays.,"Sales open about 7 days ahead, so buy on that day."
+beijing-palace-booking,tr,"Yasak Şehir biletleri tükenebilir. Biletler yalnızca internetten, pasaportla satılır ve hızla biter. Pazartesi genellikle kapalıdır.","Satış yaklaşık 7 gün önce açılır, o gün alın."
+tokyo-golden-week,az,"Qızıl Həftə. Bayramlar üst-üstə düşür, qatarlar və parklar dolu olur, qiymətlər qalxa bilər.",Oteli və qatarı bir neçə ay əvvəl bron edin.
+tokyo-golden-week,ru,"Золотая неделя. Праздники идут подряд, поезда и парки переполнены, цены могут расти.",Бронируйте отель и поезд за несколько месяцев.
+tokyo-golden-week,en,"Golden Week. Several holidays fall together, trains and parks are full, and prices may rise.",Book your hotel and train a few months ahead.
+tokyo-golden-week,tr,"Altın Hafta. Tatiller art arda gelir, trenler ve parklar dolu olur, fiyatlar artabilir.",Oteli ve treni birkaç ay önceden ayırtın.
+tokyo-rainy-season,az,Yağışlı mövsüm. Təxminən iyunun əvvəlindən iyulun ortasına qədər tez-tez yağış yağır.,"Çətir götürün, hər günə qapalı yer də əlavə edin."
+tokyo-rainy-season,ru,Сезон дождей. Примерно с начала июня до середины июля часто идут дожди.,Возьмите зонт и на каждый день добавьте место под крышей.
+tokyo-rainy-season,en,Rainy season. It rains often from about early June to mid-July.,Bring an umbrella and add an indoor place to each day.
+tokyo-rainy-season,tr,Yağmur mevsimi. Yaklaşık haziran başından temmuz ortasına kadar sık yağmur yağar.,"Şemsiye getirin, her güne kapalı bir mekân ekleyin."
+tokyo-heat,az,İsti və rütubətli yay. Yağışlı mövsümdən sonra avqustun sonuna qədər çox istidir.,"Günorta içəridə olun, tez-tez su için."
+tokyo-heat,ru,Жаркое и влажное лето. После сезона дождей и до конца августа очень жарко.,"В полдень будьте в помещении, чаще пейте воду."
+tokyo-heat,en,Hot and humid summer. It is very hot from the end of the rainy season until late August.,Stay indoors at midday and drink water often.
+tokyo-heat,tr,Sıcak ve nemli yaz. Yağmur mevsiminden ağustos sonuna kadar çok sıcaktır.,"Öğlen içeride olun, sık sık su için."
+tokyo-typhoon,az,Tayfun mövsümü. Güclü külək və yağış uçuşları və qatarları dayandıra bilər.,"Dəyişdirilə bilən bilet seçin, proqnoza baxın."
+tokyo-typhoon,ru,Сезон тайфунов. Сильный ветер и дождь могут остановить рейсы и поезда.,Берите билеты с обменом и следите за прогнозом.
+tokyo-typhoon,en,Typhoon season. Strong wind and rain can stop flights and trains.,Choose tickets you can change and follow the forecast.
+tokyo-typhoon,tr,Tayfun mevsimi. Şiddetli rüzgâr ve yağmur uçuşları ve trenleri durdurabilir.,"Değiştirilebilir bilet seçin, hava tahminini izleyin."
+berlin-winter,az,"Soyuq və qaranlıq qış. Yanvarda gündə orta hesabla 1,5 saat günəş olur, gecələr təxminən -3 dərəcədir.","İsti geyinin, açıq hava planlarını günortaya qoyun."
+berlin-winter,ru,"Холодная и тёмная зима. В январе в среднем 1,5 часа солнца в день, ночью около -3 градусов.","Одевайтесь тепло, прогулки планируйте на середину дня."
+berlin-winter,en,"Cold, dark winter. January has about 1.5 hours of sun a day, and nights are around -3 degrees.",Dress warmly and plan outdoor sights for midday.
+berlin-winter,tr,"Soğuk ve karanlık kış. Ocakta günde ortalama 1,5 saat güneş olur, geceler yaklaşık -3 derecedir.","Sıkı giyinin, açık hava planlarını öğlene koyun."
+berlin-pergamon-closed,az,Perqamon muzeyi iyuna qədər bağlıdır. Muzey 4 iyun 2027-də qismən açılır. İştar qapısının olduğu hissə bağlı qalır.,"Muzey sizin üçün vacibdirsə, iyundan sonra gəlin."
+berlin-pergamon-closed,ru,Пергамский музей закрыт до июня. Музей частично откроется 4 июня 2027. Часть с воротами Иштар останется закрытой.,"Если музей для вас важен, приезжайте после открытия."
+berlin-pergamon-closed,en,Pergamon Museum closed until June. The museum partly reopens on 4 June 2027. The wing with the Ishtar Gate stays closed.,"If the museum matters to you, come after it reopens."
+berlin-pergamon-closed,tr,Bergama Müzesi hazirana kadar kapalı. Müze 4 Haziran 2027'de kısmen açılıyor. İştar Kapısı'nın olduğu bölüm kapalı kalıyor.,Müze sizin için önemliyse açılıştan sonra gelin.
+paris-pompidou,az,Pompidu Mərkəzi bağlıdır. Muzey təmirə görə 2030-cu ilə qədər bağlıdır.,Müasir incəsənət üçün başqa muzey seçin.
+paris-pompidou,ru,Центр Помпиду закрыт. Музей закрыт на ремонт до 2030 года.,Для современного искусства выберите другой музей.
+paris-pompidou,en,Centre Pompidou is closed. The museum is closed for renovation until 2030.,Choose another museum for modern art.
+paris-pompidou,tr,Pompidou Merkezi kapalı. Müze tadilat nedeniyle 2030'a kadar kapalı.,Modern sanat için başka bir müze seçin.
+paris-heat,az,İsti dalğaları. 2026-cı ilin yayında Parisdə bir neçə dəfə isti xəbərdarlığı elan olundu.,Kondisioneri olan otel seçin.
+paris-heat,ru,Волны жары. Летом 2026 года в Париже несколько раз объявляли предупреждение о жаре.,Выбирайте отель с кондиционером.
+paris-heat,en,Heatwaves. Heat alerts were issued in Paris several times in summer 2026.,Choose a hotel with air conditioning.
+paris-heat,tr,Sıcak hava dalgaları. 2026 yazında Paris'te birkaç kez sıcaklık uyarısı verildi.,Klimalı otel seçin.
+paris-louvre,az,"Luvrda tətil və sıxlıq. İşçilərin tətili muzeyi qəfil bağlaya bilər, 2025-ci ildə belə olub. Çərşənbə axşamı bağlıdır.",Bileti vaxt seçərək alın və həmin səhər saytı yoxlayın.
+paris-louvre,ru,"Забастовки и толпы в Лувре. Забастовка сотрудников может внезапно закрыть музей, так было в 2025 году. По вторникам закрыто.",Купите билет на конкретное время и утром проверьте сайт.
+paris-louvre,en,"Strikes and crowds at the Louvre. Staff strikes can close the museum at short notice, as happened in 2025. It is closed on Tuesdays.",Buy a timed ticket and check the website that morning.
+paris-louvre,tr,"Louvre'da grev ve kalabalık. Çalışanların grevi müzeyi aniden kapatabilir, 2025'te böyle oldu. Salı günleri kapalı.",Saatli bilet alın ve o sabah siteyi kontrol edin.
+venice-high-water,az,"Yüksək su (acqua alta). Yüksək su hallarının təxminən 70%-i bu üç ayda olur, ən çox noyabrda.","Su proqnozuna baxın, rezin çəkmə hazır olsun."
+venice-high-water,ru,"Высокая вода (acqua alta). Около 70% случаев высокой воды приходится на эти три месяца, чаще всего на ноябрь.",Следите за прогнозом приливов и возьмите резиновые сапоги.
+venice-high-water,en,"High water (acqua alta). About 70% of high water events happen in these three months, most of them in November.",Check the tide forecast and have rubber boots ready.
+venice-high-water,tr,"Yüksek su (acqua alta). Yüksek su olaylarının yaklaşık %70'i bu üç ayda, en çok kasımda olur.","Gelgit tahminine bakın, lastik çizme bulundurun."
+venice-access-fee,az,"Günübirlik gələnlər üçün giriş haqqı. Bu dövrün 72 günündə saat 8:30–16:30 arası şəhərə giriş ödənişlidir: 5 €, son 9 gündə alanda 10 €.","10 gün əvvəl ödəyin. Şəhərdə gecələyənlər adətən azaddır, amma qaydanı yoxlayın."
+venice-access-fee,ru,"Плата за вход для однодневных туристов. В 72 дня этого периода вход в город с 8:30 до 16:30 платный: 5 €, при оплате в последние 9 дней 10 €.","Платите за 10 дней. Ночующие в городе обычно освобождены, но проверьте правила."
+venice-access-fee,en,"Entry fee for day visitors. On 72 days in this period, entering the city between 8:30 and 16:30 costs 5 €, or 10 € if you pay in the last 9 days.","Pay 10 days ahead. Overnight guests are usually exempt, but check the rules."
+venice-access-fee,tr,"Günübirlik ziyaretçiler için giriş ücreti. Bu dönemin 72 gününde 8:30–16:30 arası şehre giriş ücretli: 5 €, son 9 günde ödenirse 10 €.","10 gün önce ödeyin. Şehirde konaklayanlar genellikle muaftır, ama kuralı kontrol edin."
+rome-heat,az,"Yay istisi. Gündüz orta hesabla 30 dərəcədən yuxarı olur, açıq tarixi yerlərdə kölgə azdır.",Kolizeyə səhər və ya axşamüstü gedin.
+rome-heat,ru,"Летняя жара. Днём в среднем выше 30 градусов, на открытых раскопках мало тени.",Идите в Колизей утром или ближе к вечеру.
+rome-heat,en,"Summer heat. Daytime highs average above 30 degrees, and open-air ruins have little shade.",Visit the Colosseum in the morning or late afternoon.
+rome-heat,tr,"Yaz sıcağı. Gündüz ortalama 30 derecenin üzerindedir, açık hava kalıntılarında gölge azdır.",Kolezyum'a sabah veya akşamüstü gidin.
+rome-ferragosto,az,Avqustda bağlı restoranlar. 15 avqust ətrafında bəzi restoran və mağazalar bir-iki həftə bağlanır.,Restoranda yeri əvvəlcədən ayırın.
+rome-ferragosto,ru,Закрытые рестораны в августе. Около 15 августа часть ресторанов и магазинов закрывается на неделю-две.,Бронируйте столик заранее.
+rome-ferragosto,en,Restaurants closed in August. Around 15 August some restaurants and shops close for a week or two.,Reserve a table in advance.
+rome-ferragosto,tr,Ağustosta kapalı restoranlar. 15 Ağustos civarında bazı restoran ve mağazalar bir iki hafta kapanır.,Masanızı önceden ayırtın.
+rome-rain,az,Yağışlı noyabr. Noyabr ilin ən yağıntılı ayıdır.,Muzeyləri yağışlı günə saxlayın.
+rome-rain,ru,Дождливый ноябрь. Ноябрь — самый влажный месяц года.,Оставьте музеи на дождливый день.
+rome-rain,en,Rainy November. November is the wettest month of the year.,Keep the museums for a rainy day.
+rome-rain,tr,Yağışlı kasım. Kasım yılın en yağışlı ayıdır.,Müzeleri yağmurlu güne saklayın.
+brussels-rain,az,Tutqun və yağışlı dekabr. Dekabrda orta hesabla 19 gün yağıntılı olur.,"Yağış paltarı götürün, qapalı yerləri də plana salın."
+brussels-rain,ru,Пасмурный дождливый декабрь. В декабре в среднем 19 дней с осадками.,Возьмите дождевик и добавьте места под крышей.
+brussels-rain,en,"Grey, wet December. December has 19 days with rain on average.",Bring a raincoat and include indoor places.
+brussels-rain,tr,Kapalı ve yağışlı aralık. Aralıkta ortalama 19 gün yağışlı geçer.,"Yağmurluk getirin, kapalı mekânları da plana ekleyin."
+brussels-strikes,az,"Ümummilli tətillər. 23 noyabr 2026-da hava limanı işləmədi, metroda yalnız iki xətt qaldı. Yenə təkrarlana bilər.",Səfərdən bir neçə gün əvvəl aviaşirkəti və STIB-i yoxlayın.
+brussels-strikes,ru,"Национальные забастовки. 23 ноября 2026 аэропорт не работал, в метро осталось две линии. Это может повториться.",За несколько дней до поездки проверьте авиакомпанию и STIB.
+brussels-strikes,en,National strikes. On 23 November 2026 the airport had no flights and only two metro lines ran. It can happen again.,Check your airline and STIB a few days before you travel.
+brussels-strikes,tr,"Ulusal grevler. 23 Kasım 2026'da havalimanında uçuş olmadı, metroda yalnızca iki hat çalıştı. Tekrarlanabilir.",Yolculuktan birkaç gün önce havayolunu ve STIB'i kontrol edin.
+brussels-kings-house,az,Kral Evi bağlıdır. Qran-Plasdakı şəhər muzeyi dam və fasad işlərinə görə bağlıdır.,"2 martdan birinci iki mərtəbə açılır, meydana hər vaxt baxa bilərsiniz."
+brussels-kings-house,ru,Дом короля закрыт. Городской музей на Гран-Плас закрыт из-за работ на крыше и фасаде.,"Со 2 марта откроются два нижних этажа, сама площадь доступна всегда."
+brussels-kings-house,en,The King's House is closed. The city museum on the Grand-Place is closed for roof and facade work.,"The two lower floors reopen on 2 March, and the square itself is always open."
+brussels-kings-house,tr,Kral Evi kapalı. Grand-Place'taki şehir müzesi çatı ve cephe çalışması nedeniyle kapalı.,"2 Mart'ta alt iki kat açılıyor, meydan her zaman gezilebilir."
+budapest-heat,az,Yay istisi. 2026-cı ilin iyulunda ən yüksək dərəcəli isti xəbərdarlığı verilib.,"Günorta hamam və muzeyləri seçin, su gəzdirin."
+budapest-heat,ru,Летняя жара. В июле 2026 года объявляли высший уровень предупреждения о жаре.,"В полдень выбирайте купальни и музеи, носите воду."
+budapest-heat,en,Summer heat. The highest level of heat warning was issued in July 2026.,Choose baths and museums at midday and carry water.
+budapest-heat,tr,Yaz sıcağı. Temmuz 2026'da en yüksek düzeyde sıcaklık uyarısı verildi.,"Öğlen hamam ve müzeleri seçin, su taşıyın."
+budapest-flood,az,"Dunayın daşması. Nadir hallarda çay sahil yollarını basır, 2024-cü ilin sentyabrında belə olub.",Güclü yağışlardan sonra sahil yolu və gəmi turlarını yoxlayın.
+budapest-flood,ru,"Разлив Дуная. Изредка река заливает набережные, так было в сентябре 2024 года.",После сильных дождей проверьте набережные и речные прогулки.
+budapest-flood,en,"Danube flooding. On rare occasions the river covers the embankments, as in September 2024.","After heavy rain, check the embankments and boat tours."
+budapest-flood,tr,"Tuna taşkını. Nehir nadiren rıhtımları basar, Eylül 2024'te böyle oldu.",Şiddetli yağmurdan sonra rıhtımları ve tekne turlarını kontrol edin.
+bratislava-flood,az,"Dunayın daşması. Nadir hallarda sahil yolları və Devin qalası bağlanır, 2024-cü ilin sentyabrında belə olub.",Güclü yağışlardan sonra Devinə getməzdən əvvəl yoxlayın.
+bratislava-flood,ru,"Разлив Дуная. Изредка закрывают набережные и замок Девин, так было в сентябре 2024 года.","После сильных дождей проверьте, открыт ли Девин."
+bratislava-flood,en,"Danube flooding. On rare occasions the embankments and Devín Castle close, as in September 2024.","After heavy rain, check that Devín is open before you go."
+bratislava-flood,tr,"Tuna taşkını. Nadiren rıhtımlar ve Devín Kalesi kapanır, Eylül 2024'te böyle oldu.",Şiddetli yağmurdan sonra Devín'e gitmeden önce kontrol edin.
+bratislava-winter,az,"Soyuq və dumanlı yanvar. Gündüz təxminən 4, gecə -2 dərəcə olur, səhərlər duman ola bilər.","İsti geyinin, mənzərə qülləsini açıq havaya saxlayın."
+bratislava-winter,ru,"Холодный туманный январь. Днём около 4, ночью -2 градуса, по утрам бывает туман.","Одевайтесь тепло, смотровую башню оставьте на ясный день."
+bratislava-winter,en,"Cold, foggy January. It is about 4 degrees by day and -2 at night, with fog on some mornings.",Dress warmly and keep the viewing tower for a clear day.
+bratislava-winter,tr,"Soğuk ve sisli ocak. Gündüz yaklaşık 4, gece -2 derece olur, bazı sabahlar sis görülür.","Sıkı giyinin, seyir kulesini açık havaya saklayın."
+bratislava-shops,az,Pasxada bağlı mağazalar. Qanuna görə mağazaların çoxu 26 və 28 martda işləmir.,Lazım olan şeyləri əvvəlcədən alın. Aptek və yanacaq doldurma məntəqələri istisna ola bilər.
+bratislava-shops,ru,Магазины закрыты на Пасху. По закону большинство магазинов не работает 26 и 28 марта.,Купите нужное заранее. Аптеки и заправки могут быть исключением.
+bratislava-shops,en,"Shops closed at Easter. By law, most shops are closed on 26 and 28 March.",Buy what you need in advance. Pharmacies and petrol stations may be exceptions.
+bratislava-shops,tr,Paskalya'da kapalı mağazalar. Yasaya göre mağazaların çoğu 26 ve 28 Mart'ta çalışmaz.,İhtiyacınızı önceden alın. Eczane ve akaryakıt istasyonları istisna olabilir.

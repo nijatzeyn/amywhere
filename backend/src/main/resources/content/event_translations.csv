@@ -1,0 +1,253 @@
+event_id,locale,name,description,note
+tbilisi-easter-2027,az,Pravoslav Pasxası,"Böyük Cümədən Pasxa bazar ertəsinə qədər qeyri-iş günləri, kilsələrdə gecə ayinləri.",Yollar və qonaq evləri bu günlərdə dolu olur.
+tbilisi-easter-2027,ru,Православная Пасха,"Выходные от Страстной пятницы до пасхального понедельника, ночные службы в церквях.",Дороги и гостевые дома в эти дни загружены.
+tbilisi-easter-2027,en,Orthodox Easter,"Days off from Good Friday to Easter Monday, with night services in the churches.",Roads and guesthouses are busy on these days.
+tbilisi-easter-2027,tr,Ortodoks Paskalyası,"Kutsal Cuma'dan Paskalya pazartesisine kadar resmî tatil, kiliselerde gece ayinleri.",Bu günlerde yollar ve konukevleri dolu olur.
+tbilisi-whisky-2027,az,Tbilisi Viski Festivalı,Metexi yaxınlığındakı oteldə iki günlük dequstasiya festivalı.,Tarix bir mənbədən götürülüb.
+tbilisi-whisky-2027,ru,Тбилисский фестиваль виски,Двухдневный дегустационный фестиваль в отеле у Метехи.,Дата взята из одного источника.
+tbilisi-whisky-2027,en,Tbilisi Whisky Festival,A two-day tasting festival in a hotel near Metekhi.,The date comes from a single source.
+tbilisi-whisky-2027,tr,Tiflis Viski Festivali,Metehi yakınındaki bir otelde iki günlük tadım festivali.,Tarih tek bir kaynaktan alındı.
+tbilisi-independence-2027,az,Gürcüstanın Müstəqillik Günü,"Rustaveli prospektində yarmarka, konsertlər və axşam atəşfəşanlığı gözlənilir.",Proqram hələ elan olunmayıb.
+tbilisi-independence-2027,ru,День независимости Грузии,"На проспекте Руставели ожидаются ярмарка, концерты и вечерний салют.",Программа ещё не объявлена.
+tbilisi-independence-2027,en,Independence Day of Georgia,"A fair, concerts and evening fireworks are expected on Rustaveli Avenue.",The programme has not been announced yet.
+tbilisi-independence-2027,tr,Gürcistan Bağımsızlık Günü,"Rustaveli Caddesi'nde panayır, konserler ve akşam havai fişek gösterisi bekleniyor.",Program henüz açıklanmadı.
+tbilisi-tbilisoba-2027,az,Tbilisoba,"Şəhər günü: küçələrdə musiqi, rəqs, yemək və şərab.","2027 tarixi elan olunmayıb, adətən oktyabrın əvvəlində olur."
+tbilisi-tbilisoba-2027,ru,Тбилисоба,"День города: музыка, танцы, еда и вино на улицах.","Дата 2027 года не объявлена, обычно праздник проходит в начале октября."
+tbilisi-tbilisoba-2027,en,Tbilisoba,"The city's day: music, dancing, food and wine in the streets.",The 2027 date is not announced; it is usually held in early October.
+tbilisi-tbilisoba-2027,tr,Tbilisoba,"Şehrin günü: sokaklarda müzik, dans, yemek ve şarap.","2027 tarihi açıklanmadı, genellikle ekim başında yapılır."
+istanbul-eid-2027,az,Ramazan bayramı,"Üç günlük dini bayram, ailələr bir-birini ziyarət edir, şəhər bayram ovqatında olur.","Bayram günlərində bəzi yerlər bağlı ola bilər, iş saatını əvvəlcədən yoxlayın."
+istanbul-eid-2027,ru,Рамазан-байрам,"Трёхдневный религиозный праздник: семьи ходят в гости, в городе праздничное настроение.","В праздничные дни некоторые места могут быть закрыты, проверьте часы работы заранее."
+istanbul-eid-2027,en,Eid al-Fitr,A three-day religious holiday when families visit each other and the city is in a festive mood.,"Some places may close during the holiday, so check opening hours in advance."
+istanbul-eid-2027,tr,Ramazan Bayramı,"Ailelerin birbirini ziyaret ettiği, şehrin bayram havasına girdiği üç günlük dinî bayram.","Bayram günlerinde bazı yerler kapalı olabilir, çalışma saatlerini önceden kontrol edin."
+istanbul-film-2027,az,İstanbul Film Festivalı,"46-cı festival: beynəlxalq və milli müsabiqə, qısa filmlər.",
+istanbul-film-2027,ru,Стамбульский кинофестиваль,46-й фестиваль: конкурсные программы и короткометражное кино.,
+istanbul-film-2027,en,Istanbul Film Festival,"The 46th festival, with competition sections and short films.",
+istanbul-film-2027,tr,İstanbul Film Festivali,46. festival: yarışmalı bölümler ve kısa filmler.,
+istanbul-half-marathon-2027,az,İstanbul Yarımmarafonu,21 km və 10 km məsafələrə kütləvi qaçış.,Bəzi yollar bağlana bilər.
+istanbul-half-marathon-2027,ru,Стамбульский полумарафон,Массовый забег на 21 км и 10 км.,Некоторые дороги могут быть перекрыты.
+istanbul-half-marathon-2027,en,Istanbul Half Marathon,A mass race over 21 km and 10 km.,Some roads may be closed.
+istanbul-half-marathon-2027,tr,İstanbul Yarı Maratonu,21 km ve 10 km parkurlarında kitlesel koşu.,Bazı yollar kapanabilir.
+istanbul-f1-2027,az,Formula 1 Türkiyə Qran-prisi,"Formula 1 İstanbul Parka qayıdır, əsas yarış bazar günüdür.",Otelləri erkən bron edin.
+istanbul-f1-2027,ru,Гран-при Турции «Формулы-1»,"«Формула-1» возвращается на трассу «Истанбул Парк», главная гонка в воскресенье.",Бронируйте отель заранее.
+istanbul-f1-2027,en,Formula 1 Turkish Grand Prix,"Formula 1 returns to Istanbul Park, with the main race on Sunday.",Book hotels early.
+istanbul-f1-2027,tr,Formula 1 Türkiye Grand Prix'si,"Formula 1 İstanbul Park'a dönüyor, ana yarış pazar günü.",Otelleri erken ayırtın.
+istanbul-marathon-2027,az,İstanbul Marafonu,"Payız marafonu, hər il minlərlə qaçışçı toplayır.","Mənbələr fərqlidir: bəzisi 7 noyabr yazır, bəzisi oktyabrın sonunu. Rəsmi elanı gözləyin."
+istanbul-marathon-2027,ru,Стамбульский марафон,"Осенний марафон, который каждый год собирает тысячи бегунов.","Источники расходятся: одни называют 7 ноября, другие конец октября. Дождитесь официального объявления."
+istanbul-marathon-2027,en,Istanbul Marathon,An autumn marathon that draws thousands of runners every year.,"Sources differ: some give 7 November, others the end of October. Wait for the official announcement."
+istanbul-marathon-2027,tr,İstanbul Maratonu,Her yıl binlerce koşucuyu bir araya getiren sonbahar maratonu.,"Kaynaklar farklı: bazıları 7 Kasım, bazıları ekim sonu diyor. Resmî duyuruyu bekleyin."
+dubai-shopping-2027,az,Dubay Alış-veriş Festivalı,"Endirimlər, konsertlər və dron şouları ilə 45 günlük festival.",
+dubai-shopping-2027,ru,Дубайский торговый фестиваль,"45-дневный фестиваль со скидками, концертами и шоу дронов.",
+dubai-shopping-2027,en,Dubai Shopping Festival,"A 45-day festival with discounts, concerts and drone shows.",
+dubai-shopping-2027,tr,Dubai Alışveriş Festivali,"İndirimler, konserler ve drone gösterileriyle 45 günlük festival.",
+dubai-world-cup-2027,az,Dubay Dünya Kuboku,Meydan hipodromunda mövsümün ən böyük at yarışı günü.,
+dubai-world-cup-2027,ru,Кубок мира в Дубае,Главный день скачек сезона на ипподроме Мейдан.,
+dubai-world-cup-2027,en,Dubai World Cup,"The biggest horse racing day of the season, at Meydan Racecourse.",
+dubai-world-cup-2027,tr,Dubai Dünya Kupası,Meydan Hipodromu'nda sezonun en büyük at yarışı günü.,
+dubai-art-2027,az,Art Dubai,Madinat Jumeirah-da beynəlxalq müasir incəsənət sərgisi.,Bunlar hamı üçün açıq günlərdir. 7 və 8 aprel yalnız dəvətlilər üçündür.
+dubai-art-2027,ru,Art Dubai,Международная ярмарка современного искусства в Мадинат Джумейра.,Это дни для всех посетителей. 7 и 8 апреля вход только по приглашениям.
+dubai-art-2027,en,Art Dubai,An international contemporary art fair at Madinat Jumeirah.,These are the public days. 7 and 8 April are by invitation only.
+dubai-art-2027,tr,Art Dubai,Madinat Jumeirah'ta uluslararası çağdaş sanat fuarı.,Bunlar halka açık günlerdir. 7 ve 8 Nisan yalnızca davetliler içindir.
+dubai-kfest-2027,az,Dubai K-Fest,Koreya mədəniyyətinə həsr olunmuş payız festivalı.,
+dubai-kfest-2027,ru,Dubai K-Fest,"Осенний фестиваль, посвящённый корейской культуре.",
+dubai-kfest-2027,en,Dubai K-Fest,An autumn festival dedicated to Korean culture.,
+dubai-kfest-2027,tr,Dubai K-Fest,Kore kültürüne adanmış sonbahar festivali.,
+tashkent-navruz-2027,az,Novruz,"Yazın gəlişi bayramı: xalq musiqisi, oyunlar və bayram yeməkləri.","2027-ci ildə bayram bazar gününə düşür, 22 mart da istirahət günüdür."
+tashkent-navruz-2027,ru,Навруз,"Праздник прихода весны: народная музыка, игры и праздничная еда.","В 2027 году праздник выпадает на воскресенье, 22 марта тоже выходной."
+tashkent-navruz-2027,en,Navruz,"The spring holiday, with folk music, games and festive food.","In 2027 it falls on a Sunday, and 22 March is also a day off."
+tashkent-navruz-2027,tr,Nevruz,"Baharın gelişi bayramı: halk müziği, oyunlar ve bayram yemekleri.","2027'de bayram pazara denk geliyor, 22 Mart da tatil."
+tashkent-marathon-2027,az,Daşkənd Beynəlxalq Marafonu,"Marafon, həmçinin 10 km və 5 km qaçış.","Təqvim saytları 4 aprel 2027 yazır, rəsmi elan tapılmadı."
+tashkent-marathon-2027,ru,Ташкентский международный марафон,"Марафон, а также забеги на 10 км и 5 км.","Сайты-календари пишут 4 апреля 2027, официального объявления не найдено."
+tashkent-marathon-2027,en,Tashkent International Marathon,A marathon plus 10 km and 5 km runs.,"Calendar sites give 4 April 2027, but no official announcement was found."
+tashkent-marathon-2027,tr,Taşkent Uluslararası Maratonu,"Maraton, ayrıca 10 km ve 5 km koşuları.","Takvim siteleri 4 Nisan 2027 yazıyor, resmî duyuru bulunamadı."
+tashkent-independence-2027,az,Özbəkistanın Müstəqillik Günü,Ölkənin əsas dövlət bayramı.,3 sentyabr da istirahət günü elan olunub.
+tashkent-independence-2027,ru,День независимости Узбекистана,Главный государственный праздник страны.,3 сентября тоже объявлено выходным.
+tashkent-independence-2027,en,Independence Day of Uzbekistan,The country's main national holiday.,3 September has also been declared a day off.
+tashkent-independence-2027,tr,Özbekistan Bağımsızlık Günü,Ülkenin en önemli ulusal bayramı.,3 Eylül de tatil ilan edildi.
+tashkent-u20-2027,az,FIFA U-20 Dünya Çempionatı,Gənclər arasında futbol üzrə dünya çempionatını Özbəkistan və Azərbaycan birgə keçirir.,"Tarix FIFA-nın elanındandır, bəzi saytlar son günü 9 oktyabr yazır. Daşkənddəki oyunların cədvəli tapılmadı."
+tashkent-u20-2027,ru,Чемпионат мира FIFA U-20,Молодёжный чемпионат мира по футболу совместно проводят Узбекистан и Азербайджан.,"Даты из объявления FIFA, некоторые сайты называют последним днём 9 октября. Расписание матчей в Ташкенте не найдено."
+tashkent-u20-2027,en,FIFA U-20 World Cup,Uzbekistan and Azerbaijan co-host the youth football world cup.,The dates are from FIFA; some sites give 9 October as the last day. No schedule of Tashkent matches was found.
+tashkent-u20-2027,tr,FIFA U-20 Dünya Kupası,Gençler futbol dünya kupasına Özbekistan ve Azerbaycan birlikte ev sahipliği yapıyor.,"Tarihler FIFA duyurusundan, bazı siteler son günü 9 Ekim yazıyor. Taşkent maçlarının programı bulunamadı."
+cairo-book-fair-2027,az,Qahirə Beynəlxalq Kitab Sərgisi,"Misir Beynəlxalq Sərgi Mərkəzində 58-ci kitab sərgisi, fəxri qonaq Qətərdir.",
+cairo-book-fair-2027,ru,Каирская международная книжная ярмарка,"58-я ярмарка в Египетском международном выставочном центре, почётный гость Катар.",
+cairo-book-fair-2027,en,Cairo International Book Fair,"The 58th fair, at the Egypt International Exhibition Center, with Qatar as guest of honour.",
+cairo-book-fair-2027,tr,Kahire Uluslararası Kitap Fuarı,"Mısır Uluslararası Fuar Merkezi'nde 58. fuar, onur konuğu Katar.",
+cairo-marathon-2027,az,Qahirə Marafonu,Heliopolisdə marafon və daha qısa məsafələr.,Mənbələr fərqlidir: 2 aprel və ya 6 fevral 2027. Təşkilatçının elanını yoxlayın.
+cairo-marathon-2027,ru,Каирский марафон,Марафон и более короткие дистанции в Гелиополисе.,Источники расходятся: 2 апреля или 6 февраля 2027. Проверьте объявление организатора.
+cairo-marathon-2027,en,Cairo Marathon,A marathon and shorter runs in Heliopolis.,Sources differ: 2 April or 6 February 2027. Check the organiser's announcement.
+cairo-marathon-2027,tr,Kahire Maratonu,Heliopolis'te maraton ve daha kısa koşular.,Kaynaklar farklı: 2 Nisan veya 6 Şubat 2027. Organizatörün duyurusunu kontrol edin.
+cairo-african-games-2027,az,Afrika Oyunları,Afrika ölkələrinin 14-cü çoxnövçülü idman oyunları.,"Afrika İttifaqı 27 avqust – 10 sentyabr, Misir hökuməti 20 avqust – 3 sentyabr 2027 göstərir."
+cairo-african-games-2027,ru,Африканские игры,14-е комплексные спортивные игры стран Африки.,"Африканский союз называет 27 августа – 10 сентября, правительство Египта 20 августа – 3 сентября 2027."
+cairo-african-games-2027,en,African Games,The 14th multi-sport games of African countries.,"The African Union gives 27 August – 10 September, Egypt's government 20 August – 3 September 2027."
+cairo-african-games-2027,tr,Afrika Oyunları,Afrika ülkelerinin 14. çok sporlu oyunları.,"Afrika Birliği 27 Ağustos – 10 Eylül, Mısır hükûmeti 20 Ağustos – 3 Eylül 2027 diyor."
+cairo-film-2027,az,Qahirə Beynəlxalq Film Festivalı,Qahirə Opera Evində keçirilən film festivalı.,"2027 tarixi elan olunmayıb, noyabrda gözlənilir."
+cairo-film-2027,ru,Каирский международный кинофестиваль,Кинофестиваль в Каирской опере.,"Дата 2027 года не объявлена, ожидается в ноябре."
+cairo-film-2027,en,Cairo International Film Festival,A film festival held at the Cairo Opera House.,The 2027 date is not announced; it is expected in November.
+cairo-film-2027,tr,Kahire Uluslararası Film Festivali,Kahire Opera Binası'nda düzenlenen film festivali.,"2027 tarihi açıklanmadı, kasımda bekleniyor."
+beijing-spring-2027,az,Çin Yeni ili,Rəsmi bayram günləri. Parklarda məbəd yarmarkaları və fənər sərgiləri planlaşdırılır.,Hər yarmarkanın öz tarixi ayrıca elan olunur.
+beijing-spring-2027,ru,Китайский Новый год,Официальные праздничные дни. В парках планируются храмовые ярмарки и выставки фонарей.,Даты каждой ярмарки объявляют отдельно.
+beijing-spring-2027,en,Chinese New Year,The official holiday period. Temple fairs and lantern displays are planned in the parks.,Each fair announces its own dates.
+beijing-spring-2027,tr,Çin Yeni Yılı,Resmî tatil dönemi. Parklarda tapınak panayırları ve fener sergileri planlanıyor.,Her panayırın tarihi ayrıca duyurulur.
+beijing-half-marathon-2027,az,Pekin Yarımmarafonu,Tyananmen meydanından Olimpiya parkına qədər yaz qaçışı.,"Tarix təqvim saytlarındandır, rəsmi elanı yoxlayın."
+beijing-half-marathon-2027,ru,Пекинский полумарафон,Весенний забег от площади Тяньаньмэнь до Олимпийского парка.,"Дата взята с сайтов-календарей, проверьте официальное объявление."
+beijing-half-marathon-2027,en,Beijing Half Marathon,A spring race from Tiananmen Square to the Olympic Park.,The date is from calendar sites; check the official announcement.
+beijing-half-marathon-2027,tr,Pekin Yarı Maratonu,Tiananmen Meydanı'ndan Olimpiyat Parkı'na bahar koşusu.,"Tarih takvim sitelerinden alındı, resmî duyuruyu kontrol edin."
+beijing-athletics-2027,az,Atletika üzrə Dünya Çempionatı,Dünyanın ən güclü atletləri «Quş yuvası» stadionunda yarışır.,Tarix dəyişib: köhnə mənbələrdə başlanğıc 11 sentyabr yazılır.
+beijing-athletics-2027,ru,Чемпионат мира по лёгкой атлетике,Сильнейшие легкоатлеты мира соревнуются на стадионе «Птичье гнездо».,Дату меняли: в старых источниках начало указано 11 сентября.
+beijing-athletics-2027,en,World Athletics Championships,The world's best athletes compete at the Bird's Nest stadium.,The dates were changed: older sources give 11 September as the start.
+beijing-athletics-2027,tr,Dünya Atletizm Şampiyonası,Dünyanın en iyi atletleri «Kuş Yuvası» stadyumunda yarışıyor.,Tarih değişti: eski kaynaklarda başlangıç 11 Eylül yazıyor.
+beijing-national-day-2027,az,Çinin Milli Günü,Ölkə üzrə yeddi günlük rəsmi bayram tətili.,"Görməli yerlər çox dolu olur, biletləri əvvəlcədən alın."
+beijing-national-day-2027,ru,День образования КНР,Семидневные официальные каникулы по всей стране.,"В популярных местах очень людно, покупайте билеты заранее."
+beijing-national-day-2027,en,National Day of China,A seven-day official holiday across the country.,"Sights get very crowded, so buy tickets in advance."
+beijing-national-day-2027,tr,Çin Ulusal Günü,Ülke genelinde yedi günlük resmî tatil.,"Gezilecek yerler çok kalabalık olur, biletleri önceden alın."
+tokyo-sumo-january-2027,az,Yanvar sumo turniri,Ryoqoku Kokuqikan arenasında 15 günlük böyük sumo turniri.,
+tokyo-sumo-january-2027,ru,Январский турнир по сумо,Большой 15-дневный турнир на арене Рёгоку Кокугикан.,
+tokyo-sumo-january-2027,en,January Sumo Tournament,A 15-day grand sumo tournament at the Ryogoku Kokugikan arena.,
+tokyo-sumo-january-2027,tr,Ocak Sumo Turnuvası,Ryogoku Kokugikan arenasında 15 günlük büyük sumo turnuvası.,
+tokyo-marathon-2027,az,Tokio Marafonu,Şəhərin 20-ci yubiley marafonu.,Mərkəzdə yollar bağlana bilər.
+tokyo-marathon-2027,ru,Токийский марафон,Юбилейный 20-й городской марафон.,В центре возможны перекрытия дорог.
+tokyo-marathon-2027,en,Tokyo Marathon,The city's 20th anniversary marathon.,Roads in the centre may be closed.
+tokyo-marathon-2027,tr,Tokyo Maratonu,Şehrin 20. yıl maratonu.,Merkezde yollar kapanabilir.
+tokyo-sumo-may-2027,az,May sumo turniri,Ryoqoku Kokuqikan arenasında 15 günlük böyük sumo turniri.,Bilet satışı 10 apreldə başlayır.
+tokyo-sumo-may-2027,ru,Майский турнир по сумо,Большой 15-дневный турнир на арене Рёгоку Кокугикан.,Продажа билетов начинается 10 апреля.
+tokyo-sumo-may-2027,en,May Sumo Tournament,A 15-day grand sumo tournament at the Ryogoku Kokugikan arena.,Ticket sales start on 10 April.
+tokyo-sumo-may-2027,tr,Mayıs Sumo Turnuvası,Ryogoku Kokugikan arenasında 15 günlük büyük sumo turnuvası.,Bilet satışı 10 Nisan'da başlıyor.
+tokyo-sanja-2027,az,Sandza Matsuri,Asakusada küçələrdə daşınan səyyar ziyarətgahlarla böyük bayram.,Tarixi Asakusa ziyarətgahının saytında yoxlayın.
+tokyo-sanja-2027,ru,Сандзя-мацури,Большой праздник в Асакусе: по улицам несут переносные святилища.,Проверьте дату на сайте святилища Асакуса.
+tokyo-sanja-2027,en,Sanja Matsuri,"A big festival in Asakusa, with portable shrines carried through the streets.",Check the date on the Asakusa Shrine website.
+tokyo-sanja-2027,tr,Sanja Matsuri,Asakusa'da sokaklarda taşınan mikoşilerle büyük festival.,Tarihi Asakusa Tapınağı'nın sitesinden kontrol edin.
+tokyo-sumida-fireworks-2027,az,Sumida çayı atəşfəşanlığı,Yayda çay üzərində böyük atəşfəşanlıq.,"2027 tarixi elan olunmayıb, adətən iyulun son şənbəsi olur."
+tokyo-sumida-fireworks-2027,ru,Фейерверк на реке Сумида,Большой летний фейерверк над рекой.,"Дата 2027 года не объявлена, обычно это последняя суббота июля."
+tokyo-sumida-fireworks-2027,en,Sumida River Fireworks,A big summer fireworks show over the river.,The 2027 date is not announced; it is usually the last Saturday of July.
+tokyo-sumida-fireworks-2027,tr,Sumida Nehri Havai Fişekleri,Yazın nehir üzerinde büyük havai fişek gösterisi.,"2027 tarihi açıklanmadı, genellikle temmuzun son cumartesisi yapılır."
+tokyo-sumo-september-2027,az,Sentyabr sumo turniri,Ryoqoku Kokuqikan arenasında 15 günlük böyük sumo turniri.,Bilet satışı 7 avqustda başlayır.
+tokyo-sumo-september-2027,ru,Сентябрьский турнир по сумо,Большой 15-дневный турнир на арене Рёгоку Кокугикан.,Продажа билетов начинается 7 августа.
+tokyo-sumo-september-2027,en,September Sumo Tournament,A 15-day grand sumo tournament at the Ryogoku Kokugikan arena.,Ticket sales start on 7 August.
+tokyo-sumo-september-2027,tr,Eylül Sumo Turnuvası,Ryogoku Kokugikan arenasında 15 günlük büyük sumo turnuvası.,Bilet satışı 7 Ağustos'ta başlıyor.
+berlin-green-week-2027,az,Yaşıl Həftə,"Messe Berlində yemək, kənd təsərrüfatı və bağçılıq sərgisi.",
+berlin-green-week-2027,ru,Зелёная неделя,"Выставка еды, сельского хозяйства и садоводства в Messe Berlin.",
+berlin-green-week-2027,en,Green Week,"A food, farming and gardening fair at Messe Berlin.",
+berlin-green-week-2027,tr,Yeşil Hafta,"Messe Berlin'de gıda, tarım ve bahçecilik fuarı.",
+berlin-berlinale-2027,az,Berlinale,77-ci Berlin Beynəlxalq Film Festivalı.,20 və 21 fevral tamaşaçı günləridir.
+berlin-berlinale-2027,ru,Берлинале,77-й Берлинский международный кинофестиваль.,20 и 21 февраля — дни зрителей.
+berlin-berlinale-2027,en,Berlinale,The 77th Berlin International Film Festival.,20 and 21 February are the audience days.
+berlin-berlinale-2027,tr,Berlinale,77. Berlin Uluslararası Film Festivali.,20 ve 21 Şubat izleyici günleridir.
+berlin-karneval-2027,az,Mədəniyyətlər karnavalı,"Kroytsberqdə küçə festivalı: musiqi, rəqs və müxtəlif ölkələrin yeməkləri.",
+berlin-karneval-2027,ru,Карнавал культур,"Уличный фестиваль в Кройцберге: музыка, танцы и кухня разных стран.",
+berlin-karneval-2027,en,Carnival of Cultures,"A street festival in Kreuzberg with music, dance and food from many countries.",
+berlin-karneval-2027,tr,Kültürler Karnavalı,"Kreuzberg'de sokak festivali: müzik, dans ve farklı ülkelerin yemekleri.",
+berlin-pergamon-2027,az,Perqamon muzeyi yenidən açılır,Uzun təmirdən sonra Perqamon altarı və İslam incəsənəti muzeyi yenidən ziyarətə açılır.,"Muzeyin bir hissəsi, o cümlədən İştar qapısı hələ bağlı qalır."
+berlin-pergamon-2027,ru,Пергамский музей снова открывается,После долгого ремонта снова открываются Пергамский алтарь и Музей исламского искусства.,"Часть музея, включая ворота Иштар, пока остаётся закрытой."
+berlin-pergamon-2027,en,Pergamon Museum reopens,"After long renovation, the Pergamon Altar and the Museum of Islamic Art open to visitors again.","Part of the museum, including the Ishtar Gate, stays closed for now."
+berlin-pergamon-2027,tr,Bergama Müzesi yeniden açılıyor,Uzun tadilatın ardından Bergama Sunağı ve İslam Sanatı Müzesi yeniden ziyarete açılıyor.,İştar Kapısı dahil müzenin bir bölümü şimdilik kapalı kalıyor.
+berlin-marathon-2027,az,Berlin Marafonu,Dünyanın ən böyük marafonlarından biri.,"Otelləri erkən bron edin, mərkəzdə yollar bağlana bilər."
+berlin-marathon-2027,ru,Берлинский марафон,Один из крупнейших марафонов мира.,"Бронируйте отель заранее, в центре возможны перекрытия дорог."
+berlin-marathon-2027,en,Berlin Marathon,One of the biggest marathons in the world.,Book hotels early; roads in the centre may be closed.
+berlin-marathon-2027,tr,Berlin Maratonu,Dünyanın en büyük maratonlarından biri.,"Otelleri erken ayırtın, merkezde yollar kapanabilir."
+paris-marathon-2027,az,Paris Marafonu,"50-ci marafon: start Yelisey çöllərindən, finiş Foş prospektində.","Bəzi saytlarda köhnə tarix, 11 aprel qalıb."
+paris-marathon-2027,ru,Парижский марафон,"50-й марафон: старт на Елисейских Полях, финиш на авеню Фош.","На некоторых сайтах осталась старая дата, 11 апреля."
+paris-marathon-2027,en,Paris Marathon,"The 50th marathon, from the Champs-Élysées to Avenue Foch.","Some sites still show the old date, 11 April."
+paris-marathon-2027,tr,Paris Maratonu,"50. maraton: start Champs-Élysées'de, bitiş Avenue Foch'ta.",Bazı sitelerde eski tarih olan 11 Nisan duruyor.
+paris-roland-garros-2027,az,Rolan Qarros,Torpaq kortlarda keçirilən Böyük Dəbilqə tennis turniri.,Əsas mərhələ 23 mayda başlayır.
+paris-roland-garros-2027,ru,Ролан Гаррос,Теннисный турнир Большого шлема на грунтовых кортах.,Основная сетка начинается 23 мая.
+paris-roland-garros-2027,en,Roland-Garros,The Grand Slam tennis tournament played on clay.,The main draw starts on 23 May.
+paris-roland-garros-2027,tr,Roland-Garros,Toprak kortta oynanan Grand Slam tenis turnuvası.,Ana tablo 23 Mayıs'ta başlıyor.
+paris-nuit-blanche-2027,az,Ağ Gecə,"Bir gecəlik incəsənət bayramı: instalyasiyalar, sərgilər və konsertlər.","Tarix turizm təqvimindəndir, şəhərin rəsmi elanı hələ tapılmadı."
+paris-nuit-blanche-2027,ru,Белая ночь,"Ночь искусства: инсталляции, выставки и концерты.","Дата взята из туристического календаря, официального объявления города пока не найдено."
+paris-nuit-blanche-2027,en,Nuit Blanche,"A night of art with installations, exhibitions and concerts.",The date is from the tourism calendar; no official city announcement was found yet.
+paris-nuit-blanche-2027,tr,Beyaz Gece,"Bir gecelik sanat şöleni: enstalasyonlar, sergiler ve konserler.","Tarih turizm takviminden alındı, belediyenin resmî duyurusu henüz bulunamadı."
+paris-tour-2027,az,Tur de Fransın finişi,Velosipedçilər Monmartrdan keçib yarışı Yelisey çöllərində bitirir.,Marşrut boyu yollar bağlanır.
+paris-tour-2027,ru,Финиш «Тур де Франс»,Велогонщики проедут через Монмартр и финишируют на Елисейских Полях.,Дороги вдоль маршрута перекрывают.
+paris-tour-2027,en,Tour de France finish,Riders pass through Montmartre and finish on the Champs-Élysées.,Roads along the route are closed.
+paris-tour-2027,tr,Tour de France bitişi,Bisikletçiler Montmartre'dan geçip yarışı Champs-Élysées'de bitiriyor.,Parkur boyunca yollar kapanır.
+venice-carnival-2027,az,Venesiya Karnavalı,"Maskalar, su paradı və San Marko meydanında şənliklər.",Otellər tez dolur və bahalaşa bilər.
+venice-carnival-2027,ru,Венецианский карнавал,"Маски, парад на воде и праздник на площади Сан-Марко.",Отели быстро заполняются и могут дорожать.
+venice-carnival-2027,en,Venice Carnival,"Masks, a water parade and celebrations in St Mark's Square.",Hotels fill up quickly and may cost more.
+venice-carnival-2027,tr,Venedik Karnavalı,"Maskeler, su geçidi ve San Marco Meydanı'nda şenlikler.",Oteller hızla dolar ve pahalanabilir.
+venice-architecture-2027,az,Memarlıq Biennalesi,Cardini və Arsenalda 20-ci Beynəlxalq Memarlıq Sərgisi.,
+venice-architecture-2027,ru,Архитектурная биеннале,20-я Международная архитектурная выставка в Джардини и Арсенале.,
+venice-architecture-2027,en,Architecture Biennale,The 20th International Architecture Exhibition at the Giardini and the Arsenale.,
+venice-architecture-2027,tr,Mimarlık Bienali,Giardini ve Arsenale'de 20. Uluslararası Mimarlık Sergisi.,
+venice-redentore-2027,az,Redentore bayramı,"Şənbə gecəsi lagunada atəşfəşanlıq, bazar günü qondola yarışı.",
+venice-redentore-2027,ru,Праздник Реденторе,"В субботу ночью салют над лагуной, в воскресенье гонки гондол.",
+venice-redentore-2027,en,Festa del Redentore,Fireworks over the lagoon on Saturday night and gondola races on Sunday.,
+venice-redentore-2027,tr,Redentore Festivali,"Cumartesi gecesi lagünde havai fişekler, pazar günü gondol yarışı.",
+venice-regata-2027,az,Tarixi Reqata,Böyük kanalda tarixi qayıqların keçidi və avarçəkmə yarışları.,Təşkilatçı tarixi hələ təsdiqləməyib.
+venice-regata-2027,ru,Историческая регата,Процессия старинных лодок и гонки на Гранд-канале.,Организатор ещё не подтвердил дату.
+venice-regata-2027,en,Historical Regatta,A procession of historic boats and rowing races on the Grand Canal.,The organiser has not confirmed the date yet.
+venice-regata-2027,tr,Tarihî Regatta,Büyük Kanal'da tarihî teknelerin geçidi ve kürek yarışları.,Organizatör tarihi henüz onaylamadı.
+rome-marathon-2027,az,Roma Marafonu,Şəhərin tarixi mərkəzindən keçən marafon.,Mərkəzdə yollar bağlana bilər.
+rome-marathon-2027,ru,Римский марафон,Марафон через исторический центр города.,В центре возможны перекрытия дорог.
+rome-marathon-2027,en,Rome Marathon,A marathon through the historic centre of the city.,Roads in the centre may be closed.
+rome-marathon-2027,tr,Roma Maratonu,Şehrin tarihî merkezinden geçen maraton.,Merkezde yollar kapanabilir.
+rome-easter-2027,az,Katolik Pasxası,Müqəddəs Pyotr meydanında bayram ayini və «Urbi et Orbi» xeyir-duası gözlənilir.,Vatikan proqramı hələ dərc olunmayıb. Muzeyləri 28 və 29 martda bağlı ola bilər.
+rome-easter-2027,ru,Католическая Пасха,На площади Святого Петра ожидаются праздничная месса и благословение «Urbi et Orbi».,Программа Ватикана ещё не опубликована. Его музеи 28 и 29 марта могут быть закрыты.
+rome-easter-2027,en,Easter,"A festive Mass and the ""Urbi et Orbi"" blessing are expected in St Peter's Square.",The Vatican programme is not published yet. Its museums may be closed on 28 and 29 March.
+rome-easter-2027,tr,Katolik Paskalyası,Aziz Petrus Meydanı'nda bayram ayini ve «Urbi et Orbi» kutsaması bekleniyor.,Vatikan programı henüz yayımlanmadı. Müzeleri 28 ve 29 Mart'ta kapalı olabilir.
+rome-tennis-2027,az,İtaliya Açıq Tennis Turniri,Foro Italikoda kişi və qadınların böyük tennis turniri.,
+rome-tennis-2027,ru,Открытый чемпионат Италии по теннису,Крупный мужской и женский турнир на Форо Италико.,
+rome-tennis-2027,en,Italian Open Tennis,A major men's and women's tennis tournament at the Foro Italico.,
+rome-tennis-2027,tr,İtalya Açık Tenis Turnuvası,Foro Italico'da büyük erkek ve kadın tenis turnuvası.,
+rome-republic-day-2027,az,İtaliya Respublika Günü,Dövlət bayramı. Hərbi parad adətən Forum küçəsindən keçir.,Ötən illərdə Kolizey ətrafında yollar və metro stansiyaları bağlanıb.
+rome-republic-day-2027,ru,День Республики в Италии,Государственный праздник. Военный парад обычно проходит по улице Императорских форумов.,В прошлые годы закрывали дороги и станции метро у Колизея.
+rome-republic-day-2027,en,Italian Republic Day,A national holiday. The military parade usually goes along Via dei Fori Imperiali.,"In past years, roads and metro stations near the Colosseum were closed."
+rome-republic-day-2027,tr,İtalya Cumhuriyet Bayramı,Ulusal bayram. Askerî geçit töreni genellikle Via dei Fori Imperiali'den geçer.,Önceki yıllarda Kolezyum çevresinde yollar ve metro istasyonları kapatıldı.
+rome-rock-2027,az,Rock in Roma,Kapannelle hipodromunda yay konsertləri silsiləsi.,"Mənbələr başlanğıcı 12 və ya 13 iyun, sonu 17 və ya 20 iyul göstərir. Hər konsertin bileti ayrıdır."
+rome-rock-2027,ru,Rock in Roma,Серия летних концертов на ипподроме Капаннелле.,"Источники называют начало 12 или 13 июня, конец 17 или 20 июля. Билеты на каждый концерт отдельные."
+rome-rock-2027,en,Rock in Roma,A series of summer concerts at the Capannelle racecourse.,Sources give the start as 12 or 13 June and the end as 17 or 20 July. Each concert has its own ticket.
+rome-rock-2027,tr,Rock in Roma,Capannelle Hipodromu'nda yaz konserleri serisi.,"Kaynaklar başlangıcı 12 veya 13 Haziran, bitişi 17 veya 20 Temmuz olarak veriyor. Her konserin bileti ayrıdır."
+brussels-greenhouses-2027,az,Laken Kral İstixanaları,Kral bağındakı istixanalar yazda təxminən üç həftə ziyarətə açılır.,2027 tarixləri ilin əvvəlində elan olunacaq. Qış bağı təmirə görə bağlıdır.
+brussels-greenhouses-2027,ru,Королевские оранжереи Лакена,Оранжереи королевского парка открывают весной примерно на три недели.,Даты 2027 года объявят в начале года. Зимний сад закрыт на ремонт.
+brussels-greenhouses-2027,en,Royal Greenhouses of Laeken,The greenhouses of the royal park open for about three weeks in spring.,The 2027 dates will be announced early in the year. The Winter Garden is closed for renovation.
+brussels-greenhouses-2027,tr,Laeken Kraliyet Seraları,Kraliyet parkındaki seralar baharda yaklaşık üç hafta ziyarete açılır.,2027 tarihleri yılın başında açıklanacak. Kış Bahçesi tadilat nedeniyle kapalı.
+brussels-jazz-2027,az,Brüssel Caz Həftəsonu,Meydanlarda və klublarda pulsuz caz konsertləri.,
+brussels-jazz-2027,ru,Брюссельский джазовый уик-энд,Бесплатные джазовые концерты на площадях и в клубах.,
+brussels-jazz-2027,en,Brussels Jazz Weekend,Free jazz concerts in squares and clubs.,
+brussels-jazz-2027,tr,Brüksel Caz Hafta Sonu,Meydanlarda ve kulüplerde ücretsiz caz konserleri.,
+brussels-20km-2027,az,Brüssel 20 km qaçışı,Şəhər küçələrində kütləvi qaçış.,Tarix təqvim saytlarındandır. Bəzi yollar bağlana bilər.
+brussels-20km-2027,ru,20 км Брюсселя,Массовый забег по улицам города.,Дата взята с сайтов-календарей. Некоторые дороги могут быть перекрыты.
+brussels-20km-2027,en,20 km of Brussels,A mass run through the city streets.,The date is from calendar sites. Some roads may be closed.
+brussels-20km-2027,tr,Brüksel 20 km,Şehir sokaklarında kitlesel koşu.,Tarih takvim sitelerinden alındı. Bazı yollar kapanabilir.
+brussels-ommegang-2027,az,Ommeqanq,Tarixi geyimlərdə yürüş və Qran-Plas meydanında axşam tamaşası.,Tamaşa yalnız 30 iyun və 2 iyul axşamlarıdır.
+brussels-ommegang-2027,ru,Оммеганг,Шествие в исторических костюмах и вечернее представление на Гран-Плас.,Представления только вечером 30 июня и 2 июля.
+brussels-ommegang-2027,en,Ommegang,A parade in historical costumes and an evening show on the Grand-Place.,The show is only on the evenings of 30 June and 2 July.
+brussels-ommegang-2027,tr,Ommegang,Tarihî kostümlerle geçit ve Grand-Place'ta akşam gösterisi.,Gösteri yalnızca 30 Haziran ve 2 Temmuz akşamları.
+budapest-vivicitta-2027,az,Vivicittà qaçış festivalı,Marqaret adasında müxtəlif məsafələrə yaz qaçışı.,
+budapest-vivicitta-2027,ru,Беговой фестиваль Vivicittà,Весенние забеги на разные дистанции на острове Маргит.,
+budapest-vivicitta-2027,en,Vivicittà Running Festival,Spring runs over various distances on Margaret Island.,
+budapest-vivicitta-2027,tr,Vivicittà Koşu Festivali,Margit Adası'nda farklı mesafelerde bahar koşuları.,
+budapest-aquatics-2027,az,Su idmanı üzrə Dünya Çempionatı,"Üzgüçülük, su polosu, suya tullanma və digər növlər.",Bu həftələrdə oteli erkən bron edin.
+budapest-aquatics-2027,ru,Чемпионат мира по водным видам спорта,"Плавание, водное поло, прыжки в воду и другие виды.",На эти недели бронируйте отель заранее.
+budapest-aquatics-2027,en,World Aquatics Championships,"Swimming, water polo, diving and other events.",Book your hotel early for these weeks.
+budapest-aquatics-2027,tr,Dünya Su Sporları Şampiyonası,"Yüzme, su topu, atlama ve diğer dallar.",Bu haftalar için oteli erken ayırtın.
+budapest-f1-2027,az,Formula 1 Macarıstan Qran-prisi,"Budapeşt yaxınlığında, Hunqarorinq trasında yarış həftəsonu.",
+budapest-f1-2027,ru,Гран-при Венгрии «Формулы-1»,Гоночный уик-энд на трассе Хунгароринг под Будапештом.,
+budapest-f1-2027,en,Formula 1 Hungarian Grand Prix,A race weekend at the Hungaroring near Budapest.,
+budapest-f1-2027,tr,Formula 1 Macaristan Grand Prix'si,Budapeşte yakınındaki Hungaroring'de yarış hafta sonu.,
+budapest-sziget-2027,az,Sziget Festivalı,Dunay adasında Avropanın ən böyük musiqi festivallarından biri.,
+budapest-sziget-2027,ru,Фестиваль Sziget,Один из крупнейших музыкальных фестивалей Европы на острове на Дунае.,
+budapest-sziget-2027,en,Sziget Festival,"One of Europe's biggest music festivals, on an island in the Danube.",
+budapest-sziget-2027,tr,Sziget Festivali,Tuna üzerindeki bir adada Avrupa'nın en büyük müzik festivallerinden biri.,
+budapest-st-stephen-2027,az,Müqəddəs İştvan Günü,"Dövlət bayramı, axşam Dunay üzərində atəşfəşanlıq.",Mağazaların çoxu bağlı olur.
+budapest-st-stephen-2027,ru,День святого Иштвана,"Государственный праздник, вечером салют над Дунаем.",Большинство магазинов закрыто.
+budapest-st-stephen-2027,en,St Stephen's Day,A national holiday with evening fireworks over the Danube.,Most shops are closed.
+budapest-st-stephen-2027,tr,Aziz Stephen Günü,"Ulusal bayram, akşam Tuna üzerinde havai fişek gösterisi.",Mağazaların çoğu kapalı olur.
+budapest-marathon-2027,az,Budapeşt Marafonu,"İki günlük qaçış festivalı, marafon bazar günüdür.",Tarixi təşkilatçının saytında yoxlayın.
+budapest-marathon-2027,ru,Будапештский марафон,"Двухдневный беговой фестиваль, марафон в воскресенье.",Проверьте дату на сайте организатора.
+budapest-marathon-2027,en,Budapest Marathon,"A two-day running festival, with the marathon on Sunday.",Check the date on the organiser's website.
+budapest-marathon-2027,tr,Budapeşte Maratonu,"İki günlük koşu festivali, maraton pazar günü.",Tarihi organizatörün sitesinden kontrol edin.
+bratislava-marathon-2027,az,Bratislava Marafonu,"Şənbə qısa məsafələr, bazar günü marafon.",Mərkəzdə yollar bağlana bilər.
+bratislava-marathon-2027,ru,Братиславский марафон,"В субботу короткие дистанции, в воскресенье марафон.",В центре возможны перекрытия дорог.
+bratislava-marathon-2027,en,Bratislava Marathon,Shorter runs on Saturday and the marathon on Sunday.,Roads in the centre may be closed.
+bratislava-marathon-2027,tr,Bratislava Maratonu,"Cumartesi kısa koşular, pazar maraton.",Merkezde yollar kapanabilir.
+bratislava-summer-2027,az,Bratislava Mədəniyyət Yayı,Yay boyu şəhərdə konsertlər və tamaşalar.,2027 proqramı və tarixləri tapılmadı.
+bratislava-summer-2027,ru,Братиславское культурное лето,Концерты и представления в городе всё лето.,Программа и даты 2027 года не найдены.
+bratislava-summer-2027,en,Bratislava Cultural Summer,Concerts and performances around the city all summer.,The 2027 programme and dates were not found.
+bratislava-summer-2027,tr,Bratislava Kültür Yazı,Yaz boyunca şehirde konserler ve gösteriler.,2027 programı ve tarihleri bulunamadı.
+bratislava-music-2027,az,Bratislava Musiqi Festivalı,Payızda klassik musiqi festivalı.,Mənbələr fərqlidir: 1–15 oktyabr və ya 22 sentyabr – 10 oktyabr 2027.
+bratislava-music-2027,ru,Братиславский музыкальный фестиваль,Осенний фестиваль классической музыки.,Источники расходятся: 1–15 октября или 22 сентября – 10 октября 2027.
+bratislava-music-2027,en,Bratislava Music Festival,An autumn festival of classical music.,Sources differ: 1–15 October or 22 September – 10 October 2027.
+bratislava-music-2027,tr,Bratislava Müzik Festivali,Sonbaharda klasik müzik festivali.,Kaynaklar farklı: 1–15 Ekim veya 22 Eylül – 10 Ekim 2027.
+bratislava-jazz-2027,az,Bratislava Caz Günləri,Payızda üç günlük caz festivalı.,"Təqvim saytları 22–24 oktyabr 2027 yazır, təşkilatçının elanı tapılmadı."
+bratislava-jazz-2027,ru,Братиславские джазовые дни,Трёхдневный осенний джазовый фестиваль.,"Сайты-календари пишут 22–24 октября 2027, объявления организатора не найдено."
+bratislava-jazz-2027,en,Bratislava Jazz Days,A three-day autumn jazz festival.,"Calendar sites give 22–24 October 2027, but no announcement from the organiser was found."
+bratislava-jazz-2027,tr,Bratislava Caz Günleri,Sonbaharda üç günlük caz festivali.,"Takvim siteleri 22–24 Ekim 2027 yazıyor, organizatörün duyurusu bulunamadı."
