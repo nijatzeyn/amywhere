@@ -15,9 +15,9 @@
     "to": "To",
     "depart": "Departure",
     "return": "Return",
-    "citizenship": "Citizenship",
+    "citizenship": "Citizenship (optional)",
     "choose": "Choose",
-    "citizenshipHint": "Visa information depends on this.",
+    "citizenshipHint": "Choose it to see visa rules too.",
     "budget": "Budget, AZN (optional)",
     "budgetHint": "Add it and we will work out if it is enough.",
     "scope": "What is this amount for?",
@@ -29,14 +29,13 @@
   "errors": {
     "summary": "{count, plural, one {Fix # field} other {Fix # fields}}",
     "summaryHint": "The errors are shown under the fields.",
-    "citizenshipRequired": "Choose your citizenship.",
     "destinationRequired": "Choose a destination.",
     "sameCity": "Choose a city other than your departure city.",
     "dateRequired": "Choose a date.",
     "dateInPast": "This date has passed. Choose today or a later day.",
     "returnBeforeDeparture": "The return cannot be before the departure.",
     "tripTooLong": "A trip cannot be longer than 30 days.",
-    "budgetInvalid": "Enter an amount above 0 or leave it empty.",
+    "budgetInvalid": "Enter a whole amount above 0, for example 300, or leave it empty.",
     "dateTooFar": "Departure can be at most 11 months from today."
   },
   "ideas": {
@@ -75,7 +74,7 @@
     "azOnly": "Some of the visa text is only in Azerbaijani.",
     "tightHint": "{left, plural, one {# day} other {# days}} until the trip, we recommend {buffer}.",
     "late": "Usually too late for a visa",
-    "lateHint": "{left, plural, one {# day} other {# days}} until the trip. Apply at least {cutoff} days before it.",
+    "lateHint": "{left, plural, one {# day} other {# days}} until the trip. We recommend applying at least {cutoff} days before it.",
     "chooseCitizenship": "Choose your citizenship to see visa rules",
     "choose": "Choose citizenship",
     "unknown": "Visa rules are not checked yet",
@@ -181,7 +180,9 @@
     "insuranceExcluded": "Mandatory insurance is not included.",
     "localFeesExcluded": "City tax is not included.",
     "sources": "Cost sources",
-    "visaServiceFeeExcluded": "The visa service fee is not included."
+    "visaServiceFeeExcluded": "The visa service fee is not included.",
+    "visaFee": "Visa fee",
+    "visaServiceFee": "Visa service fee"
   },
   "budget": {
     "title": "Your budget",
@@ -191,14 +192,35 @@
     "enter": "Enter a budget",
     "change": "Change the budget",
     "enough": "Your budget is enough",
-    "possible_with_savings": "Possible if you save",
+    "possible_with_savings": "Could be enough if you save",
     "not_enough": "Your budget is not enough",
     "ticketShort": "Short for the ticket",
     "tripShort": "Short for the whole trip",
-    "upTo": "up to {amount} AZN",
     "unknown": "Some costs are unknown, so we cannot say if the budget is enough.",
     "failed": "We could not check the budget right now.",
-    "unknownFare": "There is no fare, so we cannot say if the budget is enough."
+    "unknownFare": "There is no fare, so we cannot say if the budget is enough.",
+    "total": "Trip",
+    "ticketOnlyNote": "Other costs are not counted.",
+    "pageTitle": "Budget for {city}",
+    "offers": "See options",
+    "cheaper": "Make this trip cheaper",
+    "otherDates": "Other dates",
+    "fewerNights": "{count, plural, one {# night less} other {# nights less}}",
+    "cheaperStay": "Cheaper stay",
+    "stayHint": "Hostel or guest house.",
+    "saved": "You save",
+    "savedUpTo": "up to {amount} AZN",
+    "stillShort": "Still over your budget.",
+    "apply": "Use this",
+    "withinReach": "Other destinations for this budget",
+    "cheapestOverBudget": "Cheapest trips over your budget",
+    "overBudgetHint": "We found nothing near your budget. These are the cheapest for these dates.",
+    "noOffers": "We found nothing cheaper for these dates.",
+    "short": "Short by",
+    "view": "View trip",
+    "offersNote": "For 1 person. Places where it is too late for a visa are not shown.",
+    "openDates": "See these dates",
+    "tripMayBeShort": "Could be short at average prices"
   },
   "places": {
     "title": "Places to visit",
@@ -208,6 +230,7 @@
     "free": "free",
     "noPrice": "no price information",
     "checkBeforeVisit": "Check opening hours and the price before you go.",
-    "map": "Open on the map"
+    "map": "Open on the map",
+    "empty": "There is no information for this city yet."
   }
 }

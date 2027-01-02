@@ -74,7 +74,11 @@ async function VisaCard({ visa, livesAbroad }: { visa: Visa; livesAbroad: boolea
     const status = visa.fieldStatuses.find((item) => item.field === field)?.status;
     if (!value && !status) return null;
     return (
-      <Row label={t(field)} note={value && status && status !== "missing" ? tTrip(status) : null} lang={value ? lang : undefined}>
+      <Row
+        label={t(field)}
+        note={value && status && status !== "missing" ? tTrip(status) : null}
+        lang={value ? lang : undefined}
+      >
         {value ?? tTrip("noData")}
       </Row>
     );
@@ -119,12 +123,7 @@ async function VisaCard({ visa, livesAbroad }: { visa: Visa; livesAbroad: boolea
       )}
       {livesAbroad && visa.requirement !== "none" && <p>{t("otherResidence")}</p>}
       {textLang && <p className={ui.hint}>{t("azOnly")}</p>}
-      <SourceLine
-        url={visa.sourceUrl}
-        checkedAt={visa.checkedAt}
-        isStale={visa.isStale}
-        status={t(visa.status)}
-      >
+      <SourceLine url={visa.sourceUrl} checkedAt={visa.checkedAt} isStale={visa.isStale} status={t(visa.status)}>
         <a href={visa.officialUrl} target="_blank" rel="noopener">
           {t("official")}
         </a>

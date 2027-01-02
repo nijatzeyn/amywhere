@@ -54,10 +54,10 @@ export async function getOrigin(iata: string, locale: Locale): Promise<Origin | 
   }
 }
 
-export const getTripIdeas = (origin: string, locale: Locale, citizenship: string | null): Promise<TripIdeas> =>
+export const getTripIdeas = (origin: string, citizenship: string | null): Promise<TripIdeas> =>
   isMock
     ? Promise.resolve(mock.tripIdeas(origin, citizenship))
-    : request("/v1/trip-ideas", { origin, locale, citizenship });
+    : request("/v1/trip-ideas", { origin, citizenship });
 
 export type TripKey = {
   destinationId: string;
