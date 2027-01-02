@@ -55,8 +55,13 @@ public class FareService {
         return store.find(route, trip, oldestFoundAt());
     }
 
-    /** Not confirmed yet: check a fare with {@link #findConfirmed} before showing it. */
-    List<Fare> findCandidates(Route route, LocalDate from, LocalDate to, int nights) {
+    /** Cities whose fares are collected in advance. */
+    public List<String> mainOrigins() {
+        return properties.refreshOrigins();
+    }
+
+    /** Cheapest first. Not confirmed yet: check a fare with {@link #findConfirmed} before showing it. */
+    public List<Fare> findCandidates(Route route, LocalDate from, LocalDate to, int nights) {
         return store.findByLength(route, from, to, nights, oldestFoundAt());
     }
 

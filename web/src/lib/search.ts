@@ -1,4 +1,4 @@
-import { isIsoDate, MAX_TRIP_DAYS, tripDays, type IsoDate } from "./dates";
+import { isIsoDate, lastDepartureDay, MAX_TRIP_DAYS, tripDays, type IsoDate } from "./dates";
 
 export const DEFAULT_ORIGIN = "BAK";
 
@@ -45,7 +45,7 @@ export function parseBudget(input: string): BudgetInput {
   return amount > 0 ? { ok: true, amount } : { ok: false };
 }
 
-export type DateError = "dateRequired" | "dateInPast" | "returnBeforeDeparture" | "tripTooLong";
+export type DateError = "dateRequired" | "dateInPast" | "dateTooFar" | "returnBeforeDeparture" | "tripTooLong";
 export type FieldErrors = {
   to?: "destinationRequired" | "sameCity";
   depart?: DateError;
@@ -69,6 +69,7 @@ export function validateSearch(input: {
 
   if (!trip.depart) errors.depart = "dateRequired";
   else if (trip.depart < today) errors.depart = "dateInPast";
+  else if (trip.depart > lastDepartureDay(today)) errors.depart = "dateTooFar";
 
   if (!trip.return) errors.return = "dateRequired";
   else if (trip.depart && trip.return < trip.depart) errors.return = "returnBeforeDeparture";

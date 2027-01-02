@@ -5,8 +5,10 @@ import { useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { dateNames, formatLong, formatMonth, formatWithWeekday } from "@/lib/date-format";
 import {
+  addDays,
   addMonths,
   daysOfMonth,
+  lastDepartureDay,
   MAX_TRIP_DAYS,
   splitDate,
   startOfMonth,
@@ -27,13 +29,18 @@ export function Calendar({ trip, today }: { trip: TripQuery; today: IsoDate }) {
   const locale = useLocale();
   const router = useRouter();
 
-  const initialDepart = trip.depart && trip.depart >= today ? trip.depart : null;
+  const lastDepart = lastDepartureDay(today);
+  const initialDepart = trip.depart && trip.depart >= today && trip.depart <= lastDepart ? trip.depart : null;
   const [depart, setDepart] = useState(initialDepart);
   const [back, setBack] = useState(
     initialDepart && trip.return && trip.return >= initialDepart ? trip.return : null,
   );
   const [month, setMonth] = useState(startOfMonth(initialDepart ?? today));
   const [error, setError] = useState<string | null>(null);
+
+  const pickingReturn = Boolean(depart && !back);
+  const lastDay = depart && pickingReturn ? addDays(depart, MAX_TRIP_DAYS - 1) : lastDepart;
+  const lastMonth = startOfMonth(lastDay > lastDepart ? lastDay : lastDepart);
 
   function pick(day: IsoDate) {
     setError(null);
@@ -81,9 +88,11 @@ export function Calendar({ trip, today }: { trip: TripQuery; today: IsoDate }) {
         ) : (
           <span />
         )}
-        <button type="button" className={`${ui.button} ${ui.secondary}`} onClick={() => setMonth(addMonths(month, 1))}>
-          {t("nextMonth")}
-        </button>
+        {month < lastMonth && (
+          <button type="button" className={`${ui.button} ${ui.secondary}`} onClick={() => setMonth(addMonths(month, 1))}>
+            {t("nextMonth")}
+          </button>
+        )}
       </div>
       <h2 id="month" className={styles.month} aria-live="polite">
         {formatMonth(month, locale)}
@@ -103,7 +112,7 @@ export function Calendar({ trip, today }: { trip: TripQuery; today: IsoDate }) {
               type="button"
               className={`${styles.day} ${isEnd ? styles.end : inRange ? styles.inRange : ""}`}
               style={index === 0 ? { gridColumnStart: weekdayIndex(day) + 1 } : undefined}
-              disabled={day < today}
+              disabled={day < today || (day > lastDepart && day > lastDay)}
               aria-pressed={isEnd || inRange}
               aria-label={dayLabel(day)}
               onClick={() => pick(day)}

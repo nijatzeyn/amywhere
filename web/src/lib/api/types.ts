@@ -1,7 +1,4 @@
-/**
- * Subset of the v1 API contract draft used by the screens built so far.
- * To be replaced by types generated from the backend's OpenAPI file.
- */
+/** Responses of the Amywhere API, as defined by the response records in `backend`. */
 import type { Locale } from "next-intl";
 
 export type { Locale };
@@ -43,7 +40,125 @@ export type Fare = {
   returnTransfers: number;
 };
 
+export type Missing =
+  | "NO_FARE"
+  | "NO_DATA"
+  | "NOT_VERIFIED"
+  | "CITIZENSHIP_REQUIRED"
+  | "CITIZENSHIP_UNSUPPORTED"
+  | "SOURCE_UNAVAILABLE";
+
+/** A value, or the reason why there is none. */
+export type Maybe<T> = { value: T; reason: null } | { value: null; reason: Missing };
+
+export type WarningLevel = "none" | "yellow" | "red";
+export type SourceStatus = "confirmed" | "unconfirmed" | "conflicting";
 export type VisaRequirement = "none" | "eVisa" | "visa";
+
+export type AlternativeFare = Fare & { visaWarningLevel?: WarningLevel | null };
+
+export type FlightPrice = { fare: Maybe<Fare>; deeplink: string; alternativeDates: AlternativeFare[] };
+
+/** Amount as the source states it, in its own currency. */
+export type LocalMoney = { amount: number; currency: string };
+
+export type VisaField =
+  | "fee"
+  | "serviceFee"
+  | "processingDays"
+  | "applyAt"
+  | "allowedStayDays"
+  | "passportValidity"
+  | "applicationOpensAt"
+  | "insurance"
+  | "notes";
+
+export type Visa = {
+  requirement: VisaRequirement;
+  type: string | null;
+  applyAt: string | null;
+  applyCountryCode: string | null;
+  appliesInOtherCountry: boolean;
+  processingDays: { min: number; max: number } | null;
+  /** The fee in manats; null without a recent exchange rate. */
+  fee: Money | null;
+  localFee: LocalMoney | null;
+  serviceFee: Money | null;
+  localServiceFee: LocalMoney | null;
+  allowedStayDays: number | null;
+  passportValidity: string | null;
+  officialUrl: string;
+  applicationOpensAt: string | null;
+  daysLeft: number;
+  cutoffDays: number;
+  bufferDays: number;
+  /** Only the fields that are less certain than the rule itself. */
+  fieldStatuses: { field: VisaField; status: "conflicting" | "unconfirmed" | "missing" }[];
+  notes: string[];
+  warningLevel: WarningLevel;
+  sourceUrl: string;
+  checkedAt: string;
+  status: SourceStatus;
+  isStale: boolean;
+  contentLocale: Locale;
+};
+
+export type Place = {
+  id: string;
+  kind: "famous" | "hiddenGem";
+  name: string;
+  description: string;
+  cost: MoneyRange | null;
+  /** null: the price is unknown; 0-0: free entry. */
+  localCost: { min: number; max: number; currency: string } | null;
+  mapUrl: string;
+  image: Image | null;
+  note: string | null;
+  checkBeforeVisit: boolean;
+  sourceUrl: string;
+  checkedAt: string;
+  status: SourceStatus;
+  isStale: boolean;
+  contentLocale: Locale;
+};
+
+export type Content = { places: Place[] };
+
+export type BudgetMode = "wholeTrip" | "ticketOnly";
+
+export type BudgetRequest = {
+  origin: string;
+  destinationId: string;
+  departOn: string;
+  returnOn: string;
+  budget: Money | null;
+  mode: BudgetMode;
+  citizenship: string | null;
+};
+
+export type CostKind = "ticket" | "visa" | "insurance" | "lodging" | "food" | "transport" | "localFees";
+
+export type CostComponent = {
+  kind: CostKind;
+  range: Maybe<MoneyRange>;
+  sources: { url: string; checkedAt: string; status: SourceStatus }[];
+  sourcesDiffer: boolean;
+};
+
+/** `savings` and `suggestions` are also returned; they are typed when the budget screen is built. */
+export type BudgetEstimate = {
+  components: CostComponent[];
+  total: Maybe<MoneyRange>;
+  ticketIncluded: boolean;
+  visaCostIncluded: boolean;
+  /** null when there is no service fee, or the visa cost is not in the total. */
+  visaServiceFeeIncluded: boolean | null;
+  /** null when insurance is not mandatory. */
+  insuranceCostIncluded: boolean | null;
+  verdict: "enough" | "possible_with_savings" | "not_enough" | null;
+  ticketShortfall: Money | null;
+  tripShortfall: MoneyRange | null;
+};
 
 export type TripSummary = {
   destinationId: string;
