@@ -1,0 +1,2 @@
+destination_id,name,unit,rate,currency,max_nights,free_below,valid_from,valid_to,source_url,checked_at,status
+brussels,City tax,roomNight,5,AZN,,,,,https://example.com/tax,2026-12-30,unconfirmed

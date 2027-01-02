@@ -1,5 +1,6 @@
 package com.amywhere.flight;
 
+import com.amywhere.common.AmywhereProperties;
 import com.amywhere.common.ParallelTasks;
 import com.amywhere.common.TripDates;
 import java.time.Clock;
@@ -23,12 +24,19 @@ public class AlternativeDatesFinder {
 
     private final FareService fares;
     private final FareProperties properties;
+    private final AmywhereProperties limits;
     private final Clock clock;
     private final ParallelTasks tasks;
 
-    AlternativeDatesFinder(FareService fares, FareProperties properties, Clock clock, ParallelTasks tasks) {
+    AlternativeDatesFinder(
+            FareService fares,
+            FareProperties properties,
+            AmywhereProperties limits,
+            Clock clock,
+            ParallelTasks tasks) {
         this.fares = fares;
         this.properties = properties;
+        this.limits = limits;
         this.clock = clock;
         this.tasks = tasks;
     }
@@ -44,7 +52,9 @@ public class AlternativeDatesFinder {
         LocalDate today = LocalDate.now(clock);
         LocalDate earliest = trip.departOn().minusDays(properties.alternativeWindowDays());
         LocalDate from = earliest.isBefore(today) ? today : earliest;
-        LocalDate to = trip.departOn().plusDays(properties.alternativeWindowDays());
+        LocalDate latest = trip.departOn().plusDays(properties.alternativeWindowDays());
+        LocalDate lastAllowed = limits.latestDeparture(today);
+        LocalDate to = latest.isAfter(lastAllowed) ? lastAllowed : latest;
         int nights = (int) ChronoUnit.DAYS.between(trip.departOn(), trip.returnOn());
 
         loadMissingMonths(route, from, to, nights);

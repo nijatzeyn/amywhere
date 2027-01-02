@@ -1,5 +1,6 @@
 package com.amywhere.common;
 
+import java.time.LocalDate;
 import java.util.List;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
@@ -13,4 +14,8 @@ public record AmywhereProperties(
         int visaStaleAfterDays,
         List<String> supportedCitizenships,
         int exchangeRateMaxAgeDays) {
+
+    public LocalDate latestDeparture(LocalDate today) {
+        return today.plusMonths(maxMonthsAhead);
+    }
 }

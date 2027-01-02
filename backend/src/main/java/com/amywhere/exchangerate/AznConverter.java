@@ -11,7 +11,7 @@ public class AznConverter {
 
     private final Map<String, BigDecimal> aznPerUnit;
 
-    AznConverter(Map<String, BigDecimal> aznPerUnit) {
+    public AznConverter(Map<String, BigDecimal> aznPerUnit) {
         this.aznPerUnit = aznPerUnit;
     }
 

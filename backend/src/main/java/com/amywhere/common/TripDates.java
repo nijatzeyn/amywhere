@@ -10,7 +10,7 @@ public record TripDates(LocalDate departOn, LocalDate returnOn) {
         if (departOn.isBefore(today)) {
             throw ApiException.badRequest("departOn", ErrorCode.DATE_IN_PAST, "Departure is in the past");
         }
-        if (departOn.isAfter(today.plusMonths(limits.maxMonthsAhead()))) {
+        if (departOn.isAfter(limits.latestDeparture(today))) {
             throw ApiException.badRequest("departOn", ErrorCode.DATE_TOO_FAR, "Departure is too far ahead");
         }
         if (returnOn.isBefore(departOn)) {

@@ -289,6 +289,9 @@ class BudgetApiTest {
                 .andExpect(jsonPath("$.visaCostIncluded").value(true))
                 .andExpect(jsonPath("$.visaServiceFeeIncluded").value(false))
                 .andExpect(jsonPath("$.components[3].range.value.min").value(12))   // 3 nights x (3 + 4 + 4.5) / 3
+                .andExpect(jsonPath("$.components[6].range.value.min").value(15))
+                .andExpect(jsonPath("$.components[6].sources[0].status").value("unconfirmed"))
+                .andExpect(jsonPath("$.total.value.min").value(100 + 70 + 12 + 40 + 20 + 15))
                 .andExpect(jsonPath("$.verdict").value("enough"));
     }
 

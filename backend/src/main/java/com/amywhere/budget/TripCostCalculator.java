@@ -24,11 +24,14 @@ class TripCostCalculator {
 
     private final CostData data;
     private final VisaService visas;
+    private final LocalFeeCalculator localFeeCalculator;
     private final BudgetProperties properties;
 
-    TripCostCalculator(CostData data, VisaService visas, BudgetProperties properties) {
+    TripCostCalculator(
+            CostData data, VisaService visas, LocalFeeCalculator localFeeCalculator, BudgetProperties properties) {
         this.data = data;
         this.visas = visas;
+        this.localFeeCalculator = localFeeCalculator;
         this.properties = properties;
     }
 
@@ -57,8 +60,7 @@ class TripCostCalculator {
         components.add(daily(CostKind.LODGING, daily, trip.nights(), cheapStay, converter));
         components.add(daily(CostKind.FOOD, daily, trip.days(), false, converter));
         components.add(daily(CostKind.TRANSPORT, daily, trip.days(), false, converter));
-        // City taxes and similar fees are not collected yet.
-        components.add(CostComponent.missing(CostKind.LOCAL_FEES, Missing.NO_DATA));
+        components.add(localFees(destination, daily, trip, cheapStay, converter));
         return new TripCosts(destination, trip, fare, visa, insuranceMandatory, components);
     }
 
@@ -107,6 +109,20 @@ class TripCostCalculator {
                 Maybe.of(AznConverter.toWholeManats(one.min(other), one.max(other))),
                 rows.stream().map(DailyCost::source).toList(),
                 differ(low) || differ(high));
+    }
+
+    /** Some city taxes are a share of the price of the night, so lodging must be known. */
+    private CostComponent localFees(
+            Destination destination, List<DailyCost> daily, TripDates trip, boolean cheapStay, AznConverter converter) {
+        List<DailyCost> lodging = daily.stream().filter(cost -> cost.kind() == CostKind.LODGING).toList();
+        List<BigDecimal> low = amounts(lodging, Level.LOW, converter);
+        List<BigDecimal> high = cheapStay ? low : amounts(lodging, Level.HIGH, converter);
+        if (low.isEmpty() || high.isEmpty()) {
+            return CostComponent.missing(
+                    CostKind.LOCAL_FEES, lodging.isEmpty() ? Missing.NO_DATA : Missing.SOURCE_UNAVAILABLE);
+        }
+        var prices = new LocalFeeCalculator.NightPrices(averageTimes(low, 1), averageTimes(high, 1));
+        return localFeeCalculator.calculate(data.localFeesOf(destination.getId()), trip, prices, converter);
     }
 
     private static List<BigDecimal> amounts(List<DailyCost> rows, Level level, AznConverter converter) {

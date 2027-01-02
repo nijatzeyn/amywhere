@@ -44,6 +44,27 @@ class CostFileReaderTest {
                 .withMessageContaining("paris: no high lodging cost");
     }
 
+    @Test
+    void reportsProblemsOfLocalFees() throws IOException {
+        Files.writeString(directory.resolve("local_fees.csv"), """
+                destination_id,name,unit,rate,currency,max_nights,free_below,valid_from,valid_to,source_url,checked_at,status
+                paris,Tax,personNight,5,EUR,,,,2027-12-31,https://e.com,2026-12-30,confirmed
+                paris,Tax,personNight,6,EUR,,,2027-12-31,,https://e.com,2026-12-30,confirmed
+                paris,Other,personNight,6,,,,,,https://e.com,2026-12-30,confirmed
+                rome,Tax,perStay,6,EUR,,,,,https://e.com,2026-12-30,confirmed
+                rome,Tax,roomNight,6,EUR,,,2027-02-01,2027-01-01,https://e.com,2026-12-30,confirmed
+                berlin,Tax,lodgingPercent,7.5,,,,,,https://e.com,2026-12-30,confirmed
+                """);
+
+        assertThatExceptionOfType(InvalidContentException.class)
+                .isThrownBy(() -> CostFileReader.readLocalFees(new FileSystemResource(directory + "/"), CITIES))
+                .withMessageContaining("row 2: dates overlap")
+                .withMessageContaining("row 3: currency is empty")
+                .withMessageContaining("row 4: unit must be one of personNight, roomNight, lodgingPercent")
+                .withMessageContaining("row 5: valid_to is before valid_from")
+                .withMessageNotContaining("row 6");
+    }
+
     /** Guards the real content once it is in the repository. */
     @Test
     void acceptsTheShippedContent() throws IOException {

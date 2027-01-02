@@ -134,6 +134,17 @@ class FlightPriceApiTest {
                 .andExpect(jsonPath("$.alternativeDates[0].visaWarningLevel").value(nullValue()));
     }
 
+    /** Today is 31 January, so 31 December is the last day a trip can start. */
+    @Test
+    void neverSuggestsADepartureTooFarAhead() throws Exception {
+        Fare[] fares = {fare("2027-12-31", 90, "2027-01-30"), fare("2028-01-01", 50, "2027-01-30")};
+        when(source.findByMonths(eq(BAKU_PARIS), any())).thenReturn(List.of(fares));
+        exact(fares);
+
+        request("2027-12-28", "2028-01-01")
+                .andExpect(jsonPath("$.alternativeDates[*].departOn").value(contains("2027-12-31")));
+    }
+
     @Test
     void neverSuggestsAPastDeparture() throws Exception {
         when(source.findByMonths(eq(BAKU_PARIS), any())).thenReturn(List.of(fare("2027-01-30", 50, "2027-01-30")));
