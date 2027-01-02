@@ -2,6 +2,7 @@
 export type IsoDate = string;
 
 export const MAX_TRIP_DAYS = 30;
+const MAX_MONTHS_AHEAD = 11;
 
 const DAY_MS = 86_400_000;
 const toUtc = (date: IsoDate) => Date.parse(`${date}T00:00:00Z`);
@@ -44,6 +45,14 @@ export const startOfMonth = (date: IsoDate): IsoDate => `${date.slice(0, 7)}-01`
 export function addMonths(date: IsoDate, months: number): IsoDate {
   const { year, month } = splitDate(date);
   return new Date(Date.UTC(year, month + months, 1)).toISOString().slice(0, 10);
+}
+
+/** Airlines do not sell further ahead. Like the API, 31 March + 11 months is the last day of February. */
+export function lastDepartureDay(today: IsoDate): IsoDate {
+  const month = addMonths(today, MAX_MONTHS_AHEAD);
+  const lastDay = addDays(addMonths(month, 1), -1);
+  const sameDay = addDays(month, splitDate(today).day - 1);
+  return sameDay < lastDay ? sameDay : lastDay;
 }
 
 export function daysOfMonth(monthStart: IsoDate): IsoDate[] {

@@ -122,3 +122,16 @@
 .alertRisk svg {
   color: var(--risk-icon);
 }
+
+.alertWarning {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.alertWarning svg {
+  color: inherit;
+}
+
+.alert a {
+  color: inherit;
+}
