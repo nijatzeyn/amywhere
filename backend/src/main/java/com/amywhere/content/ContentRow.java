@@ -4,6 +4,7 @@ import com.amywhere.common.SourceStatus;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Arrays;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import org.apache.commons.csv.CSVRecord;
@@ -25,6 +26,18 @@ public class ContentRow {
     public String required(String column) {
         String value = row.get(column);
         check(value != null, column + " is empty");
+        return value;
+    }
+
+    public String requiredId(String column) {
+        String value = required(column);
+        check(value.matches("[a-z0-9]+(-[a-z0-9]+)*"), column + " must look like ist-hagia-sophia");
+        return value;
+    }
+
+    public String requiredOneOf(String column, Set<String> known) {
+        String value = required(column);
+        check(known.contains(value), "unknown " + column + " " + value);
         return value;
     }
 

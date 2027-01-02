@@ -1,2 +1,5 @@
-destination_id,name,unit,rate,currency,max_nights,free_below,valid_from,valid_to,source_url,checked_at,status
-brussels,City tax,roomNight,5,AZN,,,,,https://example.com/tax,2026-12-30,unconfirmed
+fee_id,destination_id,obligation,unit,rate,currency,max_nights,free_below,valid_from,valid_to,source_url,checked_at,status
+bru-tax,brussels,mandatory,roomNight,5,AZN,,,,,https://example.com/tax,2026-12-30,unconfirmed
+vce-tax,venice,mandatory,personNight,,EUR,5,,,2027-01-31,https://example.com/vtax,2026-12-30,unconfirmed
+vce-tax,venice,mandatory,personNight,4.5,EUR,5,,2027-02-01,,https://example.com/vtax,2026-12-30,confirmed
+vce-entry,venice,optional,oneOff,10,EUR,,,,,https://example.com/entry,2026-12-30,confirmed

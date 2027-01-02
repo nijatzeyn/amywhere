@@ -1,0 +1,13 @@
+risk_id,locale,impact,advice
+vce-high-water,az,Impact az,Advice az
+vce-high-water,ru,Impact ru,Advice ru
+vce-high-water,en,Impact en,Advice en
+vce-high-water,tr,Impact tr,Advice tr
+vce-crowds,az,Impact az,Advice az
+vce-crowds,ru,Impact ru,Advice ru
+vce-crowds,en,Impact en,Advice en
+vce-crowds,tr,Impact tr,Advice tr
+vce-museum,az,Impact az,Advice az
+vce-museum,ru,Impact ru,Advice ru
+vce-museum,en,Impact en,Advice en
+vce-museum,tr,Impact tr,Advice tr

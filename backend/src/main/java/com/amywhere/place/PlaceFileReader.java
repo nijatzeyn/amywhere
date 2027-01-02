@@ -66,8 +66,7 @@ class PlaceFileReader {
     }
 
     private void readPlace(ContentRow row) {
-        String id = row.required("place_id");
-        check(id.matches("[a-z0-9]+(-[a-z0-9]+)*"), "place_id must look like ist-hagia-sophia");
+        String id = row.requiredId("place_id");
         Place place = new Place(
                 id,
                 row.required("destination_id"),

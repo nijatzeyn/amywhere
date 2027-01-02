@@ -85,6 +85,62 @@ class ContentApiTest {
                 .andExpect(jsonPath("$.places[1].checkBeforeVisit").value(true));
     }
 
+    /** The example of US-3: the carnival is two weeks after the trip. Today is 1 January. */
+    @Test
+    void separatesEventsDuringTheTripFromThoseNearIt() throws Exception {
+        content("venice", "2027-01-05", "2027-01-09", "ru")
+                .andExpect(jsonPath("$.events[*].id").value(contains("vce-concert", "vce-new-year", "vce-carnival")))
+                .andExpect(jsonPath("$.events[*].shiftDays").value(contains(0, -4, 14)))
+                .andExpect(jsonPath("$.events[*].placement")
+                        .value(contains("duringTrip", "ifYouShift", "ifYouShift")))
+                .andExpect(jsonPath("$.events[*].dateConfirmed").value(contains(false, true, true)))
+                .andExpect(jsonPath("$.events[0].name").value("Concert ru"))
+                .andExpect(jsonPath("$.events[0].isStale").value(true))
+                .andExpect(jsonPath("$.events[0].sourceUrl").value("https://example.com/concert"))
+                .andExpect(jsonPath("$.events[0].source").doesNotExist());
+    }
+
+    @Test
+    void showsTheRisksOfEveryMonthOfTheTrip() throws Exception {
+        content("venice", "2027-01-05", "2027-01-09", "en")
+                .andExpect(jsonPath("$.risks[*].id").value(contains("vce-high-water")))
+                .andExpect(jsonPath("$.risks[0].kind").value("flood"))
+                .andExpect(jsonPath("$.risks[0].impact").value("Impact en"))
+                .andExpect(jsonPath("$.risks[0].advice").value("Advice en"));
+        content("venice", "2027-01-30", "2027-02-02", "en")
+                .andExpect(jsonPath("$.risks[*].id").value(contains("vce-high-water", "vce-crowds", "vce-museum")))
+                .andExpect(jsonPath("$.risks[0].months").value(contains(1)))
+                .andExpect(jsonPath("$.risks[2].months").value(contains(1, 2)))
+                .andExpect(jsonPath("$.risks[2].startsOn").value("2027-01-31"));
+    }
+
+    @Test
+    void showsOnlyLocalFeesValidDuringTheTrip() throws Exception {
+        content("venice", "2027-02-05", "2027-02-09", "en")
+                .andExpect(jsonPath("$.localFees[*].id").value(contains("vce-tax", "vce-entry")))
+                .andExpect(jsonPath("$.localFees[*].includedInTotal").value(contains(true, false)))
+                .andExpect(jsonPath("$.localFees[*].obligation").value(contains("mandatory", "optional")))
+                .andExpect(jsonPath("$.localFees[0].unit").value("personNight"))
+                .andExpect(jsonPath("$.localFees[0].localAmount.amount").value(4.5))
+                .andExpect(jsonPath("$.localFees[0].amount.min").value(9))
+                .andExpect(jsonPath("$.localFees[0].maxNights").value(5))
+                .andExpect(jsonPath("$.localFees[0].appliesTo").value("Everyone en"));
+        content("venice", "2027-01-05", "2027-01-09", "en")
+                .andExpect(jsonPath("$.localFees[0].localAmount").value(nullValue()))
+                .andExpect(jsonPath("$.localFees[0].includedInTotal").value(false));
+    }
+
+    @Test
+    void tellsNotCollectedFromNone() throws Exception {
+        content("rome", "2027-01-05", "2027-01-09", "en")
+                .andExpect(jsonPath("$.events").value(nullValue()))
+                .andExpect(jsonPath("$.risks").value(nullValue()))
+                .andExpect(jsonPath("$.localFees").value(nullValue()));
+        content("venice", "2027-06-05", "2027-06-09", "en")
+                .andExpect(jsonPath("$.events").isEmpty())
+                .andExpect(jsonPath("$.events").isArray());
+    }
+
     @Test
     void separatesFreeFromUnknownAndMarksOldData() throws Exception {
         content("2027-01-05", "2027-01-09", "en")
@@ -163,7 +219,11 @@ class ContentApiTest {
     }
 
     private ResultActions content(String departOn, String returnOn, String locale) throws Exception {
-        return mvc.perform(get("/v1/destinations/paris/content")
+        return content("paris", departOn, returnOn, locale);
+    }
+
+    private ResultActions content(String id, String departOn, String returnOn, String locale) throws Exception {
+        return mvc.perform(get("/v1/destinations/{id}/content", id)
                 .param("departOn", departOn).param("returnOn", returnOn).param("locale", locale));
     }
 

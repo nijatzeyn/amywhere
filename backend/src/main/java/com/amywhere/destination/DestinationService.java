@@ -4,6 +4,8 @@ import com.amywhere.common.ApiException;
 import com.amywhere.common.AppLocale;
 import com.amywhere.common.ErrorCode;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -34,5 +36,9 @@ public class DestinationService {
     @Transactional(readOnly = true)
     public List<Destination> findAll() {
         return destinations.findAll();
+    }
+
+    public Set<String> findAllIds() {
+        return findAll().stream().map(Destination::getId).collect(Collectors.toSet());
     }
 }
