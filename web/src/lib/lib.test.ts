@@ -161,6 +161,8 @@ describe("messages", () => {
       amount: 307,
       url: "x",
       list: "x",
+      name: "x",
+      total: 14,
     };
     for (const [key] of base) expect(t(key, values)).not.toBe("");
     expect(failures).toEqual([]);

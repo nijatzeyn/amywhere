@@ -3,6 +3,7 @@ import { cache } from "react";
 import * as mock from "./mock";
 import * as mockTrip from "./mock-trip";
 import type {
+  Anywhere,
   BudgetEstimate,
   BudgetRequest,
   Content,
@@ -11,6 +12,8 @@ import type {
   Locale,
   Maybe,
   Origin,
+  Surprise,
+  SurpriseRequest,
   TripIdeas,
   Visa,
 } from "./types";
@@ -87,3 +90,9 @@ export const getContent = cache(
 /** The budget travels in the body only, so it stays out of access logs. */
 export const estimateBudget = (input: BudgetRequest): Promise<BudgetEstimate> =>
   isMock ? Promise.resolve(mockTrip.budget(input)) : request("/v1/budget-estimates", {}, input);
+
+export const findSurprise = (input: SurpriseRequest): Promise<Surprise> =>
+  isMock ? Promise.resolve(mockTrip.surprise(input)) : request("/v1/surprise", {}, input);
+
+export const getAnywhere = (params: Omit<TripKey, "destinationId">): Promise<Anywhere> =>
+  isMock ? Promise.resolve(mockTrip.anywhere(params)) : request("/v1/anywhere", params);

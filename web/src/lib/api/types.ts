@@ -142,19 +142,23 @@ export type Risk = {
   advice: string;
 } & SourceInfo;
 
-/** The price of one unit, not of the whole trip. All amounts are null if the price is unknown. */
+/** `amount` is for the whole trip of one person; null for a share of the lodging price or an unknown rate. */
 export type LocalFee = {
   id: string;
   name: string;
   reason: string | null;
   appliesTo: string | null;
   obligation: "mandatory" | "optional";
-  unit: "personNight" | "roomNight" | "lodgingPercent" | "oneOff";
-  percent: number | null;
-  localAmount: LocalMoney | null;
   amount: MoneyRange | null;
-  maxNights: number | null;
   includedInTotal: boolean;
+  /** `rate` is a percentage for `lodgingPercent`. */
+  basis: {
+    unit: "personNight" | "roomNight" | "lodgingPercent" | "oneOff";
+    rate: number | null;
+    currency: string | null;
+    maxNights: number | null;
+    freeBelow: number | null;
+  };
 } & SourceInfo;
 
 /** null: nobody has collected this for the city yet; an empty list: there is none. */
@@ -229,8 +233,48 @@ export type TripSummary = {
   total: MoneyRange;
   visaCostIncluded: boolean;
   /** null when insurance is not mandatory. */
+  visaServiceFeeIncluded: boolean | null;
   insuranceCostIncluded: boolean | null;
   visa: { requirement: VisaRequirement; warningLevel: "none" | "yellow" } | null;
 };
 
 export type TripIdeas = { originSupported: boolean; ideas: TripSummary[] };
+
+export type SurpriseRequest = {
+  origin: string;
+  budget: Money;
+  days: number;
+  departOn: string;
+  citizenship: string;
+  locale: Locale;
+};
+
+/** `text` is the name of the event. */
+export type SurpriseReason = { kind: "event"; text: string } | { kind: "price"; text: null };
+
+/** `suggestionsType` is null if the results fit the budget. */
+export type Surprise = {
+  results: (Suggestion & { reason: SurpriseReason })[];
+  suggestionsType: BudgetEstimate["suggestionsType"];
+  /** Some prices could not be loaded, so an empty list does not prove that nothing fits. */
+  pricesMissing: boolean;
+};
+
+export type AnywhereItem = {
+  destinationId: string;
+  fare: Maybe<Fare>;
+  /** null if there is no flight without transfers. */
+  directFare: Fare | null;
+  /** Uses `fare`. */
+  total: Maybe<MoneyRange>;
+  visaCostIncluded: boolean;
+  visaServiceFeeIncluded: boolean | null;
+  insuranceCostIncluded: boolean | null;
+  visa: Maybe<{ requirement: VisaRequirement; status: SourceStatus; warningLevel: WarningLevel }>;
+  isPopular: boolean | null;
+};
+
+export type Anywhere = {
+  items: AnywhereItem[];
+  popularitySource: { name: string; url: string; checkedAt: string } | null;
+};

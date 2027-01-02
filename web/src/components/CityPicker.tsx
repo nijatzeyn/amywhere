@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { toQuery, type TripQuery } from "@/lib/search";
+import { ANYWHERE, toQuery, type TripQuery } from "@/lib/search";
 import { Alert } from "./Alert";
 import { CitySearch } from "./CitySearch";
 import { Header } from "./Header";
@@ -26,6 +26,19 @@ export function CityPicker({ kind, trip, search, cities }: Props) {
         </h2>
         {cities.length ? (
           <ul className={styles.list}>
+            {kind === "to" && !search && (
+              <li>
+                <Link
+                  href={{ pathname: "/", query: toQuery({ ...trip, to: ANYWHERE }) }}
+                  className={styles.row}
+                  aria-current={trip.to === ANYWHERE ? "true" : undefined}
+                >
+                  <span className={styles.city}>{t("anywhere")}</span>
+                  <span className={ui.hint}>{t("anywhereHint")}</span>
+                  {trip.to === ANYWHERE && <Icon name="check" />}
+                </Link>
+              </li>
+            )}
             {cities.map(({ value, city, country }) => {
               const current = trip[kind] === value;
               return (

@@ -24,7 +24,16 @@
     "wholeTrip": "The whole trip",
     "ticketOnly": "The ticket only",
     "submit": "Show the trip",
-    "privacy": "No sign-up needed. Your budget and citizenship are not shared with anyone."
+    "privacy": "No sign-up needed. Your budget and citizenship are not shared with anyone.",
+    "tripTab": "Find a trip",
+    "surprise": "Where to go?",
+    "kind": "Search type",
+    "anywhere": "Anywhere",
+    "citizenshipLabel": "Citizenship",
+    "budgetLabel": "Budget, AZN",
+    "surpriseVisaHint": "We leave out countries where it is too late for a visa.",
+    "surpriseBudgetHint": "For the whole trip, 1 person.",
+    "surpriseSubmit": "Find me a trip"
   },
   "errors": {
     "summary": "{count, plural, one {Fix # field} other {Fix # fields}}",
@@ -36,7 +45,9 @@
     "returnBeforeDeparture": "The return cannot be before the departure.",
     "tripTooLong": "A trip cannot be longer than 30 days.",
     "budgetInvalid": "Enter a whole amount above 0, for example 300, or leave it empty.",
-    "dateTooFar": "Departure can be at most 11 months from today."
+    "dateTooFar": "Departure can be at most 11 months from today.",
+    "budgetRequired": "Enter your budget.",
+    "citizenshipRequired": "Choose your citizenship."
   },
   "ideas": {
     "title": "Trip ideas",
@@ -90,7 +101,9 @@
     "originEmpty": "We could not find that city",
     "originEmptyHint": "Check the spelling or type the country name.",
     "destinationEmpty": "This city is not available yet",
-    "destinationEmptyHint": "Clear the search and choose a city from the list."
+    "destinationEmptyHint": "Clear the search and choose a city from the list.",
+    "anywhere": "Anywhere",
+    "anywhereHint": "all cities by price"
   },
   "dates": {
     "title": "When?",
@@ -288,5 +301,33 @@
     "maxNights": "{count, plural, one {For # night at most.} other {For # nights at most.}}",
     "included": "Included in the total.",
     "notIncluded": "Not included in the total."
+  },
+  "surprise": {
+    "heading": "Set a budget, we find the place",
+    "description": "We show trips you can afford, or could if you save.",
+    "found": "{count, plural, one {# trip} other {# trips}} for {amount} AZN",
+    "notFound": "No trips for {amount} AZN",
+    "pricesMissing": "Some city prices did not load. Try again a bit later.",
+    "why": "Why:",
+    "price": "chosen for the ticket price.",
+    "event": "{name} is during your trip.",
+    "change": "Change search"
+  },
+  "anywhere": {
+    "title": "Anywhere",
+    "filters": "Filter",
+    "popular": "Popular",
+    "visaFree": "Visa-free",
+    "direct": "Direct flight",
+    "count": "{count} of {total} cities have a price",
+    "order": "Cheapest tickets first. Bags may not be included.",
+    "late": "Too late for a visa",
+    "lateHint": "A visa for these cities is usually not ready in time.",
+    "noFare": "No price for these dates",
+    "nearby": "Nearby dates",
+    "empty": "No cities match this filter.",
+    "clear": "Clear filters",
+    "popularSource": "Popularity source: {name}",
+    "visaUnknown": "not checked"
   }
 }

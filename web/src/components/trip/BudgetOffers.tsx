@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import type { Destination, MoneyRange, Saving, Suggestion } from "@/lib/api/types";
+import type { BudgetEstimate, Destination, MoneyRange, Saving } from "@/lib/api/types";
 import { formatRange } from "@/lib/date-format";
 import { addDays, tripDays } from "@/lib/dates";
 import { toQuery, type TripQuery } from "@/lib/search";
@@ -10,6 +10,8 @@ import ui from "../ui.module.css";
 import { BudgetVerdict, useMoney } from "./BudgetVerdict";
 import { Row } from "./Row";
 import { SectionState } from "./SectionState";
+import { CostNotes } from "./CostNotes";
+import { TripCard } from "./TripCard";
 import { useBudget, type Place } from "./use-budget";
 import styles from "./trip.module.css";
 
@@ -51,7 +53,14 @@ export function BudgetOffers({ trip, query, destinations }: Props) {
           </h2>
           <ul className={styles.grid}>
             {savings.map((saving) => (
-              <SavingCard key={JSON.stringify(saving.changes)} saving={saving} trip={trip} budget={amount} />
+              <SavingCard
+                key={JSON.stringify(saving.changes)}
+                saving={saving}
+                trip={trip}
+                budget={amount}
+                estimate={estimate!}
+                ticketOnly={mode === "ticketOnly"}
+              />
             ))}
           </ul>
         </section>
@@ -64,9 +73,9 @@ export function BudgetOffers({ trip, query, destinations }: Props) {
           {estimate.suggestionsType === "cheapestOverBudget" && <p>{t("overBudgetHint")}</p>}
           <ul className={styles.grid}>
             {suggestions.map((suggestion) => (
-              <SuggestionCard
+              <TripCard
                 key={suggestion.destinationId}
-                suggestion={suggestion}
+                {...suggestion}
                 origin={trip.origin}
                 destination={destinations.find((item) => item.id === suggestion.destinationId)}
                 ticketOnly={mode === "ticketOnly"}
@@ -87,7 +96,9 @@ function newDates(trip: Place, { changes }: Saving) {
   return shorter ? { departOn: trip.departOn, returnOn: addDays(trip.departOn, shorter.nights) } : null;
 }
 
-function SavingCard({ saving, trip, budget }: { saving: Saving; trip: Place; budget: number }) {
+type SavingProps = { saving: Saving; trip: Place; budget: number; estimate: BudgetEstimate; ticketOnly: boolean };
+
+function SavingCard({ saving, trip, budget, estimate, ticketOnly }: SavingProps) {
   const t = useTranslations("budget");
   const tCosts = useTranslations("costs");
   const money = useMoney();
@@ -122,6 +133,14 @@ function SavingCard({ saving, trip, budget }: { saving: Saving; trip: Place; bud
         <Row label={tCosts("total")}>{money.range(saving.total)}</Row>
       </dl>
       <p className={ui.hint}>{fits(saving.total)}</p>
+      {!ticketOnly && (
+        <CostNotes
+          {...estimate}
+          localFeesIncluded={estimate.components.every(
+            (item) => item.kind !== "localFees" || item.range.value !== null,
+          )}
+        />
+      )}
       {dates && (
         <Link
           href={{
@@ -134,51 +153,6 @@ function SavingCard({ saving, trip, budget }: { saving: Saving; trip: Place; bud
           {action}
         </Link>
       )}
-    </li>
-  );
-}
-
-type SuggestionProps = {
-  suggestion: Suggestion;
-  origin: string;
-  destination: Destination | undefined;
-  ticketOnly: boolean;
-};
-
-function SuggestionCard({ suggestion, origin, destination, ticketOnly }: SuggestionProps) {
-  const t = useTranslations("budget");
-  const tVisa = useTranslations("visa");
-  const tFare = useTranslations("fare");
-  const tCosts = useTranslations("costs");
-  const money = useMoney();
-  if (!destination) return null;
-  const { fare, visa, shortfall } = suggestion;
-  const name = `${destination.city}, ${destination.country}`;
-  return (
-    <li className={styles.card}>
-      <h3>{name}</h3>
-      <dl className={styles.rows}>
-        <Row label={ticketOnly ? tCosts("ticket") : t("total")}>{money.range(suggestion.total)}</Row>
-        {shortfall && <Row label={t("short")}>{money.shortfall(shortfall)}</Row>}
-        <Row label={tFare("outbound")}>{tFare("transfers", { count: fare.outboundTransfers })}</Row>
-        <Row label={tFare("return")}>{tFare("transfers", { count: fare.returnTransfers })}</Row>
-        <Row label={tVisa("title")} note={visa.warningLevel === "yellow" ? tVisa("tight") : null}>
-          {tVisa(visa.requirement)}
-        </Row>
-      </dl>
-      {!ticketOnly && suggestion.insuranceCostIncluded === false && (
-        <p className={ui.hint}>{tCosts("insuranceExcluded")}</p>
-      )}
-      <Link
-        href={{
-          pathname: `/trip/${destination.id}`,
-          query: { from: origin, depart: suggestion.departOn, return: suggestion.returnOn },
-        }}
-        className={`${ui.button} ${ui.secondary}`}
-        aria-label={`${t("view")}: ${name}`}
-      >
-        {t("view")}
-      </Link>
     </li>
   );
 }

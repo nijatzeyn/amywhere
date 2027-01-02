@@ -24,7 +24,16 @@
     "wholeTrip": "Bütün səfər üçün",
     "ticketOnly": "Yalnız bilet üçün",
     "submit": "Səfəri göstər",
-    "privacy": "Qeydiyyat lazım deyil. Büdcəniz və vətəndaşlığınız heç kimə ötürülmür."
+    "privacy": "Qeydiyyat lazım deyil. Büdcəniz və vətəndaşlığınız heç kimə ötürülmür.",
+    "tripTab": "Səfər axtar",
+    "surprise": "Hara gedim?",
+    "kind": "Axtarış növü",
+    "anywhere": "İstənilən yer",
+    "citizenshipLabel": "Vətəndaşlıq",
+    "budgetLabel": "Büdcə, AZN",
+    "surpriseVisaHint": "Vizaya artıq gec olan ölkələri göstərmirik.",
+    "surpriseBudgetHint": "Bütün səfər üçün, 1 nəfərə.",
+    "surpriseSubmit": "Mənə səfər tap"
   },
   "errors": {
     "summary": "{count} sahəni düzəldin",
@@ -36,7 +45,9 @@
     "returnBeforeDeparture": "Qayıdış gedişdən əvvəl ola bilməz.",
     "tripTooLong": "Səfər 30 gündən uzun ola bilməz.",
     "budgetInvalid": "0-dan böyük tam məbləğ yazın, məsələn 300, və ya boş saxlayın.",
-    "dateTooFar": "Gediş bu gündən ən çoxu 11 ay sonra ola bilər."
+    "dateTooFar": "Gediş bu gündən ən çoxu 11 ay sonra ola bilər.",
+    "budgetRequired": "Büdcəni yazın.",
+    "citizenshipRequired": "Vətəndaşlığı seçin."
   },
   "ideas": {
     "title": "Səfər ideyaları",
@@ -90,7 +101,9 @@
     "originEmpty": "Belə şəhər tapmadıq",
     "originEmptyHint": "Yazılışı yoxlayın və ya ölkənin adını yazın.",
     "destinationEmpty": "Bu şəhər hələ yoxdur",
-    "destinationEmptyHint": "Axtarışı silin və siyahıdakı şəhərlərdən birini seçin."
+    "destinationEmptyHint": "Axtarışı silin və siyahıdakı şəhərlərdən birini seçin.",
+    "anywhere": "İstənilən yer",
+    "anywhereHint": "bütün şəhərlər, qiymətə görə"
   },
   "dates": {
     "title": "Nə vaxt?",
@@ -288,5 +301,33 @@
     "maxNights": "Ən çoxu {count} gecə üçün.",
     "included": "Cəmə daxildir.",
     "notIncluded": "Cəmə daxil deyil."
+  },
+  "surprise": {
+    "heading": "Büdcəni yazın, istiqaməti biz tapaq",
+    "description": "Çatan və ya qənaətlə çata biləcək səfərləri göstərəcəyik.",
+    "found": "{amount} AZN-ə {count} səfər",
+    "notFound": "{amount} AZN-ə səfər tapmadıq",
+    "pricesMissing": "Bəzi şəhərlərin qiymətini ala bilmədik. Bir azdan yenidən yoxlayın.",
+    "why": "Niyə:",
+    "price": "biletin qiymətinə görə seçilib.",
+    "event": "{name}, səfərinizə düşür.",
+    "change": "Axtarışı dəyiş"
+  },
+  "anywhere": {
+    "title": "İstənilən yer",
+    "filters": "Filtr",
+    "popular": "Populyar yerlər",
+    "visaFree": "Vizasız",
+    "direct": "Birbaşa uçuş",
+    "count": "{total} şəhərdən {count} şəhərdə qiymət var",
+    "order": "Ən ucuz bilet əvvəl göstərilir. Baqaj daxil olmaya bilər.",
+    "late": "Vizaya artıq gecdir",
+    "lateHint": "Bu şəhərlərə viza adətən vaxtında hazır olmur.",
+    "noFare": "Bu tarixlərə qiymət tapılmadı",
+    "nearby": "Yaxın tarixlər",
+    "empty": "Bu filtrə uyğun şəhər yoxdur.",
+    "clear": "Filtrləri sil",
+    "popularSource": "Populyarlıq mənbəyi: {name}",
+    "visaUnknown": "yoxlanmayıb"
   }
 }

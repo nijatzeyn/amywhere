@@ -8,7 +8,12 @@ export type TripQuery = {
   to: string | null;
   depart: IsoDate | null;
   return: IsoDate | null;
+  /** The search where we choose the destination. */
+  mode?: "surprise";
 };
+
+/** Value of `to` when the person is open to every city. */
+export const ANYWHERE = "anywhere";
 
 export type RawParams = Record<string, string | string[] | undefined>;
 
@@ -26,6 +31,7 @@ export function parseTripQuery(params: RawParams): TripQuery {
     to: to && /^[a-z0-9-]{1,40}$/.test(to) ? to : null,
     depart: isIsoDate(depart) ? depart : null,
     return: isIsoDate(back) ? back : null,
+    ...(text("mode") === "surprise" && { mode: "surprise" }),
   };
 }
 
@@ -50,7 +56,8 @@ export type FieldErrors = {
   to?: "destinationRequired" | "sameCity";
   depart?: DateError;
   return?: DateError;
-  budget?: "budgetInvalid";
+  budget?: "budgetInvalid" | "budgetRequired";
+  citizenship?: "citizenshipRequired";
 };
 
 export function validateSearch(input: {

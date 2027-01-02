@@ -191,3 +191,74 @@
 .skeleton span:last-child {
   width: 60%;
 }
+
+.picture {
+  height: 130px;
+  margin: -18px -18px 6px;
+  border-radius: var(--radius-m) var(--radius-m) 0 0;
+  background: var(--landscape) 50% 100% / cover;
+}
+
+.grid > .card > a:last-child {
+  margin-top: auto;
+}
+
+.enough,
+.possible_with_savings,
+.not_enough {
+  align-self: start;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 15px;
+  line-height: 21px;
+  font-weight: 600;
+}
+
+.enough {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.possible_with_savings {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.not_enough {
+  background: var(--risk-bg);
+  color: var(--risk-text);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filters button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--field-border);
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.filters button[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+@media (min-width: 1024px) {
+  .wide {
+    max-width: 1216px;
+  }
+
+  .wide .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

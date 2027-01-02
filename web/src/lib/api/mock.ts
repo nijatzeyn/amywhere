@@ -107,6 +107,7 @@ export function tripIdeas(origin: string, citizenship: string | null): TripIdeas
       },
       total: { min, max, currency: "AZN" as const },
       visaCostIncluded: citizenship !== null,
+      visaServiceFeeIncluded: null,
       insuranceCostIncluded: requirement === "visa" ? true : null,
       visa: citizenship ? { requirement, warningLevel: "none" as const } : null,
     }));
