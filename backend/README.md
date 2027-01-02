@@ -96,6 +96,15 @@ three other dates with the same trip length. Every shown fare was confirmed for 
 | `TRAVELPAYOUTS_MARKER` | Partner id added to ticket links. Not secret |
 | `FARE_REFRESH_ENABLED` | `true` loads 12 months for the main origins every 3 hours. Off by default, because one cycle is about 1350 requests |
 
+`GET /v1/trip-ideas` uses only fares that the background job has stored, so it is empty until the job
+has run. Start the application with `FARE_REFRESH_ENABLED=true` to fill it.
+
+## Origins
+
+`GET /v1/origins` searches the city list of the fare source. The application loads the list at startup
+and then once a week. Until the first load only the main origins are known. The list is not in this
+repository, because its licence is not clear.
+
 ## Budget
 
 `POST /v1/budget-estimates` adds up the trip for one adult and compares it with the budget. If the
