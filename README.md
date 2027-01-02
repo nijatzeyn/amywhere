@@ -46,4 +46,4 @@ Rules worth knowing:
 - The budget never goes into a URL, cookie or log. It stays in the browser tab.
 - Dates are `YYYY-MM-DD` strings and "today" is the Baku calendar day.
 - Name and slogan: `web/src/lib/brand.ts`. Colours: `web/src/app/globals.css`. Texts: `web/src/messages`.
-- `web/src/lib/api/types.ts` follows the API contract draft until types are generated from OpenAPI.
+- `web/src/lib/api/types.ts` mirrors the response records in `backend`; change both together.

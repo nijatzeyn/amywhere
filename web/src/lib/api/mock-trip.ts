@@ -1,0 +1,197 @@
+import { addDays, todayInBaku, tripDays } from "../dates";
+import { destinations } from "./mock";
+import type {
+  BudgetEstimate,
+  BudgetRequest,
+  Content,
+  CostComponent,
+  CostKind,
+  Fare,
+  FlightPrice,
+  Locale,
+  Maybe,
+  MoneyRange,
+  Place,
+  Visa,
+  WarningLevel,
+} from "./types";
+
+/**
+ * Invented numbers for development and tests. Cities differ on purpose so that every state
+ * is reachable: Rome has no fare for the dates, Brussels neither a fare nor near dates, and
+ * the fare source is "down" for Paris.
+ */
+const NO_FARE = ["rome", "brussels"];
+const SCHENGEN = ["DE", "FR", "IT", "BE", "HU", "SK"];
+
+type TripInput = { destinationId: string; departOn: string; returnOn: string; citizenship: string | null };
+
+const azn = (min: number, max = min): MoneyRange => ({ min, max, currency: "AZN" });
+const some = <T,>(value: T): Maybe<T> => ({ value, reason: null });
+const isSchengen = (id: string) =>
+  SCHENGEN.includes(destinations("en").find((item) => item.id === id)?.countryCode ?? "");
+const daysUntil = (date: string) => tripDays(todayInBaku(), date) - 1;
+
+function warningLevel(destinationId: string, departOn: string): WarningLevel {
+  const days = daysUntil(departOn);
+  return !isSchengen(destinationId) || days >= 60 ? "none" : days >= 15 ? "yellow" : "red";
+}
+
+const fareFor = (departOn: string, returnOn: string, amount: number): Fare => ({
+  departOn,
+  returnOn,
+  price: { amount, currency: "AZN" },
+  foundAt: todayInBaku(),
+  outboundTransfers: 1,
+  returnTransfers: 0,
+});
+
+export function flightPrice({ destinationId, departOn, returnOn, citizenship }: TripInput): FlightPrice {
+  const deeplink = "https://example.com/tickets";
+  if (destinationId === "paris") {
+    return { fare: { value: null, reason: "SOURCE_UNAVAILABLE" }, deeplink, alternativeDates: [] };
+  }
+  if (!NO_FARE.includes(destinationId)) {
+    return { fare: some(fareFor(departOn, returnOn, 307)), deeplink, alternativeDates: [] };
+  }
+  const shifts = destinationId === "rome" ? [3, 7] : [];
+  return {
+    fare: { value: null, reason: "NO_FARE" },
+    deeplink,
+    alternativeDates: shifts.map((shift) => ({
+      ...fareFor(addDays(departOn, shift), addDays(returnOn, shift), 290 + shift * 10),
+      visaWarningLevel: citizenship ? warningLevel(destinationId, addDays(departOn, shift)) : null,
+    })),
+  };
+}
+
+export function visa(destinationId: string, departOn: string, citizenship: string | null): Maybe<Visa> {
+  if (!citizenship) return { value: null, reason: "CITIZENSHIP_REQUIRED" };
+  const common = {
+    applicationOpensAt: null,
+    daysLeft: daysUntil(departOn),
+    officialUrl: "https://example.com/visa",
+    warningLevel: warningLevel(destinationId, departOn),
+    sourceUrl: "https://example.com/visa",
+    checkedAt: todayInBaku(),
+    status: "confirmed" as const,
+    isStale: false,
+    contentLocale: "az" as const,
+  };
+  if (!isSchengen(destinationId)) {
+    return some({
+      ...common,
+      requirement: "none",
+      type: null,
+      applyAt: null,
+      applyCountryCode: null,
+      appliesInOtherCountry: false,
+      processingDays: null,
+      fee: null,
+      localFee: null,
+      serviceFee: null,
+      localServiceFee: null,
+      allowedStayDays: 90,
+      passportValidity: null,
+      cutoffDays: 0,
+      bufferDays: 0,
+      fieldStatuses: [{ field: "passportValidity", status: "missing" }],
+      notes: [],
+    });
+  }
+  return some({
+    ...common,
+    requirement: "visa",
+    type: "Nümunə viza növü",
+    applyAt: "Nümunə viza mərkəzi, Bakı",
+    applyCountryCode: destinationId === "brussels" ? "FR" : "IT",
+    appliesInOtherCountry: destinationId === "brussels",
+    processingDays: { min: 15, max: 45 },
+    fee: { amount: 180, currency: "AZN" },
+    localFee: { amount: 90, currency: "EUR" },
+    serviceFee: { amount: 50, currency: "AZN" },
+    localServiceFee: { amount: 50, currency: "AZN" },
+    allowedStayDays: 90,
+    passportValidity: "Nümunə tələb",
+    cutoffDays: 15,
+    bufferDays: 60,
+    fieldStatuses: [{ field: "serviceFee", status: "unconfirmed" }],
+    notes: ["Nümunə qeyd"],
+  });
+}
+
+export function content(locale: Locale): Content {
+  const place = (id: string, kind: Place["kind"], rest: Partial<Place>): Place => ({
+    id,
+    kind,
+    name: `Nümunə yer ${id}`,
+    description: "Nümunə təsvir.",
+    cost: null,
+    localCost: null,
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=example",
+    image: null,
+    note: null,
+    checkBeforeVisit: false,
+    sourceUrl: "https://example.com/place",
+    checkedAt: todayInBaku(),
+    status: "confirmed",
+    isStale: false,
+    contentLocale: locale,
+    ...rest,
+  });
+  return {
+    places: [
+      place("1", "famous", { cost: azn(40, 60), localCost: { min: 20, max: 30, currency: "EUR" } }),
+      place("2", "famous", { localCost: { min: 0, max: 0, currency: "EUR" }, checkBeforeVisit: true }),
+      place("3", "hiddenGem", { localCost: { min: 700, max: 700, currency: "EGP" }, note: "Nümunə qeyd." }),
+      place("4", "hiddenGem", {}),
+    ],
+  };
+}
+
+export function budget(input: BudgetRequest): BudgetEstimate {
+  const nights = tripDays(input.departOn, input.returnOn) - 1;
+  const days = nights + 1;
+  const { fare } = flightPrice(input);
+  const schengen = isSchengen(input.destinationId);
+  const source = { url: "https://example.com/costs", checkedAt: todayInBaku(), status: "unconfirmed" as const };
+  const line = (kind: CostKind, range: MoneyRange): CostComponent => ({
+    kind,
+    range: some(range),
+    sources: [source],
+    sourcesDiffer: kind === "food",
+  });
+  const known = [
+    line("visa", schengen ? azn(230) : azn(0)),
+    ...(schengen ? [line("insurance", azn(15, 30))] : []),
+    line("lodging", azn(60 * nights, 150 * nights)),
+    line("food", azn(30 * days, 80 * days)),
+    line("transport", azn(5 * days, 10 * days)),
+  ];
+  const ticket = fare.value ? azn(fare.value.price.amount) : null;
+  const ranges = [...known.map((item) => item.range.value), ticket].filter((range) => range !== null);
+  const total = azn(
+    ranges.reduce((sum, range) => sum + range.min, 0),
+    ranges.reduce((sum, range) => sum + range.max, 0),
+  );
+  const amount = input.budget?.amount;
+  const price = input.mode === "ticketOnly" ? ticket : total;
+  const judged = amount !== undefined && ticket !== null && price !== null;
+  const wholeTrip = input.mode === "wholeTrip";
+  return {
+    components: [
+      { kind: "ticket", range: ticket ? some(ticket) : { value: null, reason: fare.reason ?? "NO_FARE" }, sources: [], sourcesDiffer: false },
+      ...known,
+      { kind: "localFees", range: { value: null, reason: "NO_DATA" }, sources: [], sourcesDiffer: false },
+    ],
+    total: some(total),
+    ticketIncluded: ticket !== null,
+    visaCostIncluded: true,
+    visaServiceFeeIncluded: schengen ? true : null,
+    insuranceCostIncluded: schengen ? true : null,
+    verdict: !judged ? null : amount >= price.max ? "enough" : amount >= price.min ? "possible_with_savings" : "not_enough",
+    ticketShortfall: judged && amount < ticket.max ? { amount: ticket.max - amount, currency: "AZN" } : null,
+    tripShortfall:
+      judged && wholeTrip && amount < total.max ? azn(Math.max(0, total.min - amount), total.max - amount) : null,
+  };
+}

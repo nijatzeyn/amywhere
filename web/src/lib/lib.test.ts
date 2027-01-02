@@ -5,7 +5,7 @@ import en from "../messages/en.json";
 import ru from "../messages/ru.json";
 import tr from "../messages/tr.json";
 import { dateNames, formatRange, formatShort, formatWithWeekday } from "./date-format";
-import { addMonths, daysOfMonth, isIsoDate, todayInBaku, tripDays } from "./dates";
+import { addMonths, daysOfMonth, isIsoDate, lastDepartureDay, todayInBaku, tripDays } from "./dates";
 import { matchesName, parseBudget, parseTripQuery, toQuery, validateSearch } from "./search";
 
 describe("dates", () => {
@@ -29,6 +29,27 @@ describe("dates", () => {
   it("moves between months and years", () => {
     expect(addMonths("2026-12-01", 1)).toBe("2027-01-01");
     expect(daysOfMonth("2028-02-01")).toHaveLength(29);
+  });
+});
+
+describe("departure limit", () => {
+  it("is 11 calendar months, clamped to the end of a shorter month", () => {
+    expect(lastDepartureDay("2027-01-01")).toBe("2027-12-01");
+    expect(lastDepartureDay("2027-03-31")).toBe("2028-02-29");
+    expect(lastDepartureDay("2027-10-31")).toBe("2028-09-30");
+  });
+
+  it("applies to the departure only", () => {
+    const check = (depart: string, back: string) =>
+      validateSearch({
+        trip: { from: "BAK", to: "venice", depart, return: back },
+        destinationIata: "VCE",
+        citizenship: "AZ",
+        budget: "",
+        today: "2027-01-01",
+      });
+    expect(check("2027-12-01", "2027-12-20")).toEqual({});
+    expect(check("2027-12-02", "2027-12-20")).toEqual({ depart: "dateTooFar" });
   });
 });
 
@@ -137,6 +158,10 @@ describe("messages", () => {
     ) => string;
     const values = {
       brand: "x", code: "x", label: "x", value: "x", days: 5, nights: 4, count: 3, city: "x", range: "x", min: 1, max: 2, date: "x",
+      left: 32,
+      buffer: 60,
+      cutoff: 15,
+      amount: 307,
     };
     for (const [key] of base) expect(t(key, values)).not.toBe("");
     expect(failures).toEqual([]);
