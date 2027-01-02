@@ -16,7 +16,7 @@ export async function findDestination(params: Params) {
   return destinations.find((item) => item.id === destinationId) ?? notFound();
 }
 
-/** Reads the trip from the URL. A link that is old or edited by hand goes back to the search form. */
+/** Reads the trip from the URL. A link that is old or edited by hand goes to a page that helps to fix it. */
 export async function loadTrip(params: Params, searchParams: Promise<RawParams>) {
   const destination = await findDestination(params);
   const query = { ...parseTripQuery(await searchParams), to: destination.id };
@@ -26,6 +26,11 @@ export async function loadTrip(params: Params, searchParams: Promise<RawParams>)
     budget: "",
     today: todayInBaku(),
   });
+  const isOnlyTooOld = errors.depart === "dateInPast" && Object.keys(errors).length === 1;
+  if (query.depart && query.return && isOnlyTooOld) {
+    const pathname = `/trip/${destination.id}/expired`;
+    return redirect({ href: { pathname, query: toQuery({ ...query, to: null }) }, locale: await getLocale() });
+  }
   if (!query.depart || !query.return || Object.keys(errors).length) {
     return redirect({ href: { pathname: "/", query: toQuery(query) }, locale: await getLocale() });
   }

@@ -36,7 +36,9 @@ export function BudgetVerdict({ estimate, mode }: { estimate: BudgetEstimate | n
       <dl className={styles.rows}>
         {price && <Row label={mode === "ticketOnly" ? tCosts("ticket") : t("total")}>{money.range(price)}</Row>}
         {ticketShortfall && <Row label={t("ticketShort")}>{tCosts("amount", { amount: ticketShortfall.amount })}</Row>}
-        {tripShortfall && <Row label={t(tripShortfall.min > 0 ? "tripShort" : "tripMayBeShort")}>{money.shortfall(tripShortfall)}</Row>}
+        {tripShortfall && (
+          <Row label={t(tripShortfall.min > 0 ? "tripShort" : "tripMayBeShort")}>{money.shortfall(tripShortfall)}</Row>
+        )}
       </dl>
     </>
   );

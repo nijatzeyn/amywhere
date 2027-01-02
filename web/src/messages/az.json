@@ -124,7 +124,8 @@
     "source": "Mənbə",
     "checked": "Yoxlanıb: {date}",
     "stale": "Məlumat köhnəlmiş ola bilər.",
-    "sectionFailed": "Bu hissəni indi yükləyə bilmədik. Bir azdan səhifəni yeniləyin."
+    "sectionFailed": "Bu hissəni indi yükləyə bilmədik. Bir azdan səhifəni yeniləyin.",
+    "share": "Səfəri paylaş"
   },
   "failure": {
     "title": "Məlumatı yükləyə bilmədik",
@@ -232,5 +233,25 @@
     "checkBeforeVisit": "Getməzdən əvvəl iş saatlarını və qiyməti yoxlayın.",
     "map": "Xəritədə aç",
     "empty": "Bu şəhər üçün məlumat hələ yoxdur."
+  },
+  "share": {
+    "title": "Səfəri paylaşın",
+    "ticket": "Bilet təxminən {amount} AZN",
+    "noFare": "Qiymətə saytda baxın",
+    "fareNote": "Gediş-qayıdış, qiymət {date} tarixinə. Baqaj daxil olmaya bilər",
+    "from": "Çıxış: {city}",
+    "direct": "Birbaşa uçuş",
+    "sample": "Nümunə məlumatdır, real qiymət deyil",
+    "privacy": "Büdcəniz və vətəndaşlığınız nə kartda, nə də linkdə var. Link eyni səfəri və cari qiyməti açır.",
+    "share": "Paylaş",
+    "download": "Şəkli yüklə",
+    "copy": "Linki köçür",
+    "copied": "Link köçürüldü",
+    "copyFailed": "Köçürə bilmədik. Link: {url}"
+  },
+  "expired": {
+    "title": "Bu səfərin tarixi keçib",
+    "hint": "Linkdəki tarixlər: {range}. Yeni tarix seçin, qiyməti göstərək.",
+    "choose": "Yeni tarix seçin"
   }
 }

@@ -124,7 +124,8 @@
     "source": "Kaynak",
     "checked": "Kontrol edildi: {date}",
     "stale": "Bilgi eskimiş olabilir.",
-    "sectionFailed": "Bu bölümü şu anda yükleyemedik. Birazdan sayfayı yenileyin."
+    "sectionFailed": "Bu bölümü şu anda yükleyemedik. Birazdan sayfayı yenileyin.",
+    "share": "Seyahati paylaş"
   },
   "failure": {
     "title": "Bilgileri yükleyemedik",
@@ -232,5 +233,25 @@
     "checkBeforeVisit": "Gitmeden önce çalışma saatlerini ve fiyatı kontrol edin.",
     "map": "Haritada aç",
     "empty": "Bu şehir için henüz bilgi yok."
+  },
+  "share": {
+    "title": "Seyahati paylaşın",
+    "ticket": "Bilet yaklaşık {amount} AZN",
+    "noFare": "Fiyat için siteye bakın",
+    "fareNote": "Gidiş-dönüş, {date} fiyatı. Bagaj dahil olmayabilir",
+    "from": "Kalkış: {city}",
+    "direct": "Direkt uçuş",
+    "sample": "Örnek veri, gerçek fiyat değil",
+    "privacy": "Bütçeniz ve vatandaşlığınız ne kartta ne de bağlantıda yer alır. Bağlantı aynı seyahati ve güncel fiyatı açar.",
+    "share": "Paylaş",
+    "download": "Görseli indir",
+    "copy": "Bağlantıyı kopyala",
+    "copied": "Bağlantı kopyalandı",
+    "copyFailed": "Kopyalanamadı. Bağlantı: {url}"
+  },
+  "expired": {
+    "title": "Bu seyahatin tarihi geçti",
+    "hint": "Bağlantıdaki tarihler: {range}. Yeni tarih seçin, fiyatı gösterelim.",
+    "choose": "Yeni tarih seçin"
   }
 }

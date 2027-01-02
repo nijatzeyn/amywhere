@@ -9,16 +9,31 @@ import { PlacesSection } from "@/components/trip/PlacesSection";
 import { SectionState } from "@/components/trip/SectionState";
 import { VisaSection, VisaWarning } from "@/components/trip/VisaSection";
 import trip from "@/components/trip/trip.module.css";
+import ui from "@/components/ui.module.css";
+import { Link } from "@/i18n/navigation";
 import { getOrigin, isMock } from "@/lib/api";
+import { brand } from "@/lib/brand";
+import { cardPath, cardSizes } from "@/lib/card";
 import { formatRange } from "@/lib/date-format";
 import { tripDays } from "@/lib/dates";
+import { landscapeStyle } from "@/lib/landscape";
 import { findDestination, loadTrip } from "@/lib/load-trip";
+import { parseTripQuery, toQuery } from "@/lib/search";
 import styles from "./page.module.css";
 
 type Props = PageProps<"/[locale]/trip/[destinationId]">;
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  return { title: (await findDestination(params)).city };
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
+  const [{ id, city, country }, locale, query] = await Promise.all([
+    findDestination(params),
+    getLocale(),
+    searchParams.then(parseTripQuery),
+  ]);
+  const image = cardPath(locale, id, query, "link");
+  return {
+    title: city,
+    openGraph: { siteName: brand.name, title: `${city}, ${country}`, images: [{ ...cardSizes.link, url: image }] },
+  };
 }
 
 export default async function TripPage({ params, searchParams }: Props) {
@@ -36,7 +51,7 @@ export default async function TripPage({ params, searchParams }: Props) {
     <>
       <Header trip={query} back overlay />
       <main>
-        <div className={styles.hero}>
+        <div className={styles.hero} style={landscapeStyle(destination.id)}>
           <h1>
             {destination.city}, {destination.country}
           </h1>
@@ -59,6 +74,12 @@ export default async function TripPage({ params, searchParams }: Props) {
               <VisaWarning trip={key} />
             </Suspense>
             <BudgetCheck trip={place} query={query} />
+            <Link
+              href={{ pathname: `/trip/${destination.id}/share`, query: toQuery({ ...query, to: null }) }}
+              className={`${ui.button} ${ui.secondary}`}
+            >
+              {t("share")}
+            </Link>
           </section>
           <div className={styles.details}>
             <section className={trip.section} aria-labelledby="visa-title">
