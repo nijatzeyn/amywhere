@@ -90,17 +90,17 @@ class SuggestionFinder {
         List<Suggestion> found = tasks.runAll(checks);
 
         List<Suggestion> near = found.stream()
-                .filter(suggestion -> budget.isNear(suggestion.total()))
+                .filter(suggestion -> budget.isNear(suggestion.trip().total()))
                 .sorted(Comparator.comparing(Suggestion::verdict)
-                        .thenComparing(suggestion -> suggestion.visa().warningLevel())
-                        .thenComparing(suggestion -> suggestion.total().max()))
+                        .thenComparing(suggestion -> suggestion.trip().visa().warningLevel())
+                        .thenComparing(suggestion -> suggestion.trip().total().max()))
                 .limit(properties.maxSuggestions())
                 .toList();
         if (!near.isEmpty()) {
             return new Suggestions(Type.WITHIN_REACH, near);
         }
         List<Suggestion> cheapest = found.stream()
-                .sorted(Comparator.comparing(suggestion -> suggestion.total().max()))
+                .sorted(Comparator.comparing(suggestion -> suggestion.trip().total().max()))
                 .limit(properties.maxSuggestions())
                 .toList();
         return cheapest.isEmpty() ? Suggestions.none() : new Suggestions(Type.CHEAPEST_OVER_BUDGET, cheapest);
