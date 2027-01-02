@@ -30,8 +30,8 @@ class RiskFileReaderTest {
         assertThatExceptionOfType(InvalidContentException.class)
                 .isThrownBy(() -> RiskFileReader.read(new FileSystemResource(directory + "/"), Set.of("rome")))
                 .withMessageContaining("row 1: months must look like 7;8")
-                .withMessageContaining("row 2: fill either months or both")
-                .withMessageContaining("row 3: fill either months or both")
+                .withMessageContaining("row 2: fill either months or starts_on")
+                .withMessageContaining("row 3: fill either months or starts_on")
                 .withMessageContaining("row 4: kind must be one of flood");
     }
 }

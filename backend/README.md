@@ -78,7 +78,7 @@ Events, risks and local fees are kept in memory too. Each has a file with facts 
 - Events: one row per year. Leave both dates empty until they are announced; such a row is not shown.
   Only `confirmed` dates are shown as exact. Do not add cancelled events.
 - Risks: `kind` is `flood`, `heavyRain`, `crowds`, `closure` or `other`. Fill either `months` (`7;8`, every
-  year) or both dates (one exact period), not both.
+  year) or the dates (one period), not both. Leave `ends_on` empty if the end is not announced.
 - Fees: `obligation` is `mandatory` or `optional`. Only mandatory fees are part of the trip total. `unit`:
   `personNight`, `roomNight`, `lodgingPercent` or `oneOff` (once per person). A new rate is a new row with
   the same `fee_id` and other dates. Leave `rate` empty if the fee exists but its amount is unknown. Write

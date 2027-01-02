@@ -10,4 +10,9 @@ public record Fare(
         int outboundTransfers,
         int returnTransfers,
         LocalDate foundAt) {
+
+    /** No transfers on the way there and back. */
+    public boolean isDirect() {
+        return outboundTransfers == 0 && returnTransfers == 0;
+    }
 }

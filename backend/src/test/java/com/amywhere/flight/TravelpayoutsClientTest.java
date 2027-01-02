@@ -36,7 +36,7 @@ class TravelpayoutsClientTest {
     @BeforeEach
     void startServer() throws IOException {
         server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
-        server.createContext("/aviasales/v3/prices_for_dates", exchange -> {
+        server.createContext("/", exchange -> {
             query = exchange.getRequestURI().getQuery();
             token = exchange.getRequestHeaders().getFirst("X-Access-Token");
             byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
@@ -105,6 +105,17 @@ class TravelpayoutsClientTest {
 
         assertThatExceptionOfType(FareSourceException.class)
                 .isThrownBy(() -> client.findByDates(ROUTE, DEPART, RETURN));
+    }
+
+    @Test
+    void readsPopularDestinations() {
+        body = "{\"success\":true,\"data\":{\"IST\":{\"price\":154},\"MOW\":{\"price\":225}}}";
+        assertThat(client.findPopularDestinations("BAK")).containsExactlyInAnyOrder("IST", "MOW");
+        assertThat(query).contains("origin=BAK");
+
+        status = 500;
+        assertThatExceptionOfType(FareSourceException.class)
+                .isThrownBy(() -> client.findPopularDestinations("BAK"));
     }
 
     private static String answer(String item) {

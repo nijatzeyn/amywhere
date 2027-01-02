@@ -49,6 +49,11 @@ class SuggestionFinder {
         }
     }
 
+    /** Yellow visa warnings come last among the trips with the same verdict. */
+    static final Comparator<Suggestion> BEST_FIRST = Comparator.comparing(Suggestion::verdict)
+            .thenComparing(suggestion -> suggestion.trip().visa().warningLevel())
+            .thenComparing(suggestion -> suggestion.trip().total().max());
+
     private final DestinationService destinations;
     private final TripCostCalculator calculator;
     private final VisaService visas;
@@ -76,24 +81,45 @@ class SuggestionFinder {
             Budget budget,
             BiFunction<Route, TripDates, Optional<Fare>> fares,
             AznConverter converter) {
-        List<Supplier<Optional<Suggestion>>> checks = destinations.findAll().stream()
-                .filter(city -> !city.getId().equals(current.getId()) && !city.hasCode(origin))
-                .filter(city -> isVisaPossible(city, trip, citizenship, converter))
-                .<Supplier<Optional<Suggestion>>>map(city -> () -> {
-                    Optional<Fare> fare = fares.apply(new Route(origin, city.getIata()), trip);
-                    TripCosts costs = calculator.calculate(
-                            city, trip, Maybe.of(fare, Missing.NO_FARE), citizenship, false, converter);
-                    return Optional.ofNullable(budget.priceOf(costs).value())
-                            .map(price -> Suggestion.from(costs, price, budget));
-                })
-                .toList();
-        List<Suggestion> found = tasks.runAll(checks);
+        List<Supplier<Optional<Suggestion>>> checks =
+                findPossibleCities(origin, trip, citizenship, converter).stream()
+                        .filter(city -> !city.getId().equals(current.getId()))
+                        .<Supplier<Optional<Suggestion>>>map(city -> () -> {
+                            Optional<Fare> fare = fares.apply(new Route(origin, city.getIata()), trip);
+                            return evaluate(
+                                    city, Maybe.of(fare, Missing.NO_FARE), trip, citizenship, budget, converter);
+                        })
+                        .toList();
+        return nearest(tasks.runAll(checks), budget);
+    }
 
+    /** Cities whose visa rule is safe to recommend and whose visa can still be ready in time. */
+    List<Destination> findPossibleCities(
+            String origin, TripDates trip, String citizenship, AznConverter converter) {
+        return destinations.findAll().stream()
+                .filter(city -> !city.hasCode(origin))
+                .filter(city -> isVisaPossible(city, trip, citizenship, converter))
+                .toList();
+    }
+
+    /** Empty if the price of the trip is unknown. */
+    Optional<Suggestion> evaluate(
+            Destination city,
+            Maybe<Fare> fare,
+            TripDates trip,
+            String citizenship,
+            Budget budget,
+            AznConverter converter) {
+        TripCosts costs = calculator.calculate(city, trip, fare, citizenship, false, converter);
+        return Optional.ofNullable(budget.priceOf(costs).value())
+                .map(price -> Suggestion.from(costs, price, budget));
+    }
+
+    /** The trips near the budget, or the cheapest ones if none is near. */
+    Suggestions nearest(List<Suggestion> found, Budget budget) {
         List<Suggestion> near = found.stream()
                 .filter(suggestion -> budget.isNear(suggestion.trip().total()))
-                .sorted(Comparator.comparing(Suggestion::verdict)
-                        .thenComparing(suggestion -> suggestion.trip().visa().warningLevel())
-                        .thenComparing(suggestion -> suggestion.trip().total().max()))
+                .sorted(BEST_FIRST)
                 .limit(properties.maxSuggestions())
                 .toList();
         if (!near.isEmpty()) {

@@ -57,5 +57,6 @@ amywhere:
     near-limit-percent: 30             # a trip further over the budget is not a near suggestion
     sources-differ-percent: 30         # cost sources further apart are marked as differing
     max-suggestions: 3
+    max-surprise-results: 6
     max-fewer-nights: 3
     mandatory-insurance-countries: [GE, DE, FR, BE, IT, HU, SK]

@@ -51,7 +51,7 @@ public class LocalFeeService {
                 .toList();
     }
 
-    /** Fees valid during the trip. Null if nobody has collected the fees of this city yet. */
+    /** Fees one person pays during the trip. Null if nobody has collected the fees of this city yet. */
     public List<LocalFeeResponse> find(
             String destinationId, TripDates trip, AppLocale locale, AznConverter converter) {
         List<LocalFee> fees = feesByCity.get(destinationId);
@@ -61,9 +61,9 @@ public class LocalFeeService {
         boolean totalIsKnown = isTotalKnown(mandatoryFeesOf(destinationId), trip);
         LocalDate staleBefore = LocalDate.now(clock).minusDays(properties.contentStaleAfterDays());
         return fees.stream()
-                .filter(fee -> trip.departOn().datesUntil(trip.returnOn().plusDays(1)).anyMatch(fee::isValidOn))
+                .filter(fee -> fee.timesCharged(trip) > 0)
                 .map(fee -> LocalFeeResponse.from(
-                        fee, totalIsKnown && fee.obligation() == Obligation.MANDATORY, locale, converter, staleBefore))
+                        fee, trip, totalIsKnown && fee.obligation() == Obligation.MANDATORY, locale, converter, staleBefore))
                 .toList();
     }
 
