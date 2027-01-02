@@ -1,0 +1,45 @@
+fee_id,locale,name,reason,applies_to
+par-tourist-tax,az,Turist vergisi,Şəhərdə gecələyənlərdən tutulur.,Hesab 3 ulduzlu otel üçündür. 18 yaşdan kiçiklər azaddır.
+par-tourist-tax,ru,Туристический налог,"Взимается с тех, кто ночует в городе.",Расчёт для отеля 3 звезды. Дети до 18 лет освобождены.
+par-tourist-tax,en,Tourist tax,Charged to people who stay overnight in the city.,Calculated for a 3-star hotel. Under 18s are exempt.
+par-tourist-tax,tr,Turist vergisi,Şehirde geceleyenlerden alınır.,3 yıldızlı otel için hesaplanır. 18 yaş altı muaftır.
+ber-overnight-tax,az,Gecələmə vergisi,Şəhərdə gecələyənlərdən tutulur.,Otelin qiymətindən faizlə hesablanır.
+ber-overnight-tax,ru,Налог на проживание,"Взимается с тех, кто ночует в городе.",Считается в процентах от цены отеля.
+ber-overnight-tax,en,Accommodation tax,Charged to people who stay overnight in the city.,Calculated as a percentage of the hotel price.
+ber-overnight-tax,tr,Konaklama vergisi,Şehirde geceleyenlerden alınır.,Otel fiyatının yüzdesi olarak hesaplanır.
+bts-accommodation-tax,az,Gecələmə vergisi,Şəhərdə gecələyənlərdən tutulur.,Hesab Köhnə şəhər üçündür. 18 yaşdan kiçiklər və 70 yaşdan böyüklər azaddır.
+bts-accommodation-tax,ru,Налог на проживание,"Взимается с тех, кто ночует в городе.",Расчёт для Старого города. Освобождены гости до 18 и старше 70 лет.
+bts-accommodation-tax,en,Accommodation tax,Charged to people who stay overnight in the city.,Calculated for the Old Town. Guests under 18 and over 70 are exempt.
+bts-accommodation-tax,tr,Konaklama vergisi,Şehirde geceleyenlerden alınır.,Eski Şehir için hesaplanır. 18 yaş altı ve 70 yaş üstü muaftır.
+bru-tourist-tax,az,Gecələmə vergisi,Şəhərdə gecələyənlərdən tutulur.,"Adambaşı yox, otaq üçün tutulur."
+bru-tourist-tax,ru,Налог на проживание,"Взимается с тех, кто ночует в городе.","Взимается за номер, а не за человека."
+bru-tourist-tax,en,Accommodation tax,Charged to people who stay overnight in the city.,"Charged per room, not per person."
+bru-tourist-tax,tr,Konaklama vergisi,Şehirde geceleyenlerden alınır.,"Kişi başına değil, oda başına alınır."
+rom-stay-tax,az,Gecələmə vergisi,Şəhərdə gecələyənlərdən tutulur.,"Hesab 3 ulduzlu otel üçündür, ən çox 10 gecə."
+rom-stay-tax,ru,Налог на проживание,"Взимается с тех, кто ночует в городе.","Расчёт для отеля 3 звезды, не более 10 ночей."
+rom-stay-tax,en,Accommodation tax,Charged to people who stay overnight in the city.,"Calculated for a 3-star hotel, for up to 10 nights."
+rom-stay-tax,tr,Konaklama vergisi,Şehirde geceleyenlerden alınır.,"3 yıldızlı otel için, en fazla 10 gece hesaplanır."
+vce-stay-tax,az,Gecələmə vergisi,Şəhərdə gecələyənlərdən tutulur.,"Məbləğ otelin növündən asılıdır, ilk 5 gecə üçün tutulur."
+vce-stay-tax,ru,Налог на проживание,"Взимается с тех, кто ночует в городе.","Сумма зависит от типа отеля, взимается за первые 5 ночей."
+vce-stay-tax,en,Accommodation tax,Charged to people who stay overnight in the city.,The amount depends on the type of hotel and is charged for the first 5 nights.
+vce-stay-tax,tr,Konaklama vergisi,Şehirde geceleyenlerden alınır.,"Tutar otelin türüne bağlıdır, ilk 5 gece için alınır."
+bud-tourism-tax,az,Gecələmə vergisi,Şəhərdə gecələyənlərdən tutulur.,Otelin qiymətindən faizlə hesablanır.
+bud-tourism-tax,ru,Налог на проживание,"Взимается с тех, кто ночует в городе.",Считается в процентах от цены отеля.
+bud-tourism-tax,en,Accommodation tax,Charged to people who stay overnight in the city.,Calculated as a percentage of the hotel price.
+bud-tourism-tax,tr,Konaklama vergisi,Şehirde geceleyenlerden alınır.,Otel fiyatının yüzdesi olarak hesaplanır.
+ist-accommodation-tax,az,Gecələmə vergisi,Şəhərdə gecələyənlərdən tutulur.,Otelin qiymətindən faizlə hesablanır.
+ist-accommodation-tax,ru,Налог на проживание,"Взимается с тех, кто ночует в городе.",Считается в процентах от цены отеля.
+ist-accommodation-tax,en,Accommodation tax,Charged to people who stay overnight in the city.,Calculated as a percentage of the hotel price.
+ist-accommodation-tax,tr,Konaklama vergisi,Şehirde geceleyenlerden alınır.,Otel fiyatının yüzdesi olarak hesaplanır.
+dxb-tourism-dirham,az,Turizm dirhəmi,Şəhərdə gecələyənlərdən tutulur.,"Hesab 3 ulduzlu otel üçündür, otağa görə, ən çox 30 gecə."
+dxb-tourism-dirham,ru,Туристический дирхам,"Взимается с тех, кто ночует в городе.","Расчёт для отеля 3 звезды, за номер, не более 30 ночей."
+dxb-tourism-dirham,en,Tourism Dirham,Charged to people who stay overnight in the city.,"Calculated for a 3-star hotel, per room, for up to 30 nights."
+dxb-tourism-dirham,tr,Turizm Dirhemi,Şehirde geceleyenlerden alınır.,"3 yıldızlı otel için, oda başına, en fazla 30 gece hesaplanır."
+tas-tourist-fee,az,Turist rüsumu,Şəhərdə gecələyənlərdən tutulur.,"Hesab 40-dan çox otağı olan otel üçündür, kiçik otellərdə azdır. 16 yaşdan kiçiklər azaddır."
+tas-tourist-fee,ru,Туристический сбор,"Взимается с тех, кто ночует в городе.","Расчёт для отеля, где больше 40 номеров, в небольших отелях меньше. Дети до 16 лет освобождены."
+tas-tourist-fee,en,Tourist fee,Charged to people who stay overnight in the city.,Calculated for a hotel with more than 40 rooms; smaller hotels charge less. Under 16s are exempt.
+tas-tourist-fee,tr,Turist harcı,Şehirde geceleyenlerden alınır.,"40’tan fazla odası olan otel için hesaplanır, küçük otellerde daha azdır. 16 yaş altı muaftır."
+tyo-accommodation-tax,az,Gecələmə vergisi,Şəhərdə gecələyənlərdən tutulur.,Ucuz otellərdə tutulmur. Qayda 1 aprel 2027-dən dəyişir.
+tyo-accommodation-tax,ru,Налог на проживание,"Взимается с тех, кто ночует в городе.",В недорогих отелях не взимается. Правила меняются с 1 апреля 2027.
+tyo-accommodation-tax,en,Accommodation tax,Charged to people who stay overnight in the city.,Not charged at cheaper hotels. The rules change on 1 April 2027.
+tyo-accommodation-tax,tr,Konaklama vergisi,Şehirde geceleyenlerden alınır.,Ucuz otellerde alınmaz. Kural 1 Nisan 2027’de değişiyor.
