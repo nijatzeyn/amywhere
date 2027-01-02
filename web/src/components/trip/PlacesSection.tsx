@@ -55,7 +55,7 @@ async function PlaceCard({ place }: { place: Place }) {
   function price({ cost, localCost }: Place) {
     if (!localCost) return t("noPrice");
     if (localCost.max === 0) return t("free");
-    const local = `${localCost.min === localCost.max ? localCost.max : `${localCost.min}–${localCost.max}`} ${localCost.currency}`;
+    const local = `${localCost.min === localCost.max ? localCost.max : `${localCost.min}–${localCost.max}`}\u00a0${localCost.currency}`;
     if (!cost || localCost.currency === "AZN") return local;
     const manats =
       cost.min === cost.max ? tFare("price", { amount: cost.max }) : tCosts("range", { min: cost.min, max: cost.max });
@@ -67,7 +67,7 @@ async function PlaceCard({ place }: { place: Place }) {
       <h4 className={styles.subtitle}>{place.name}</h4>
       <p>{place.description}</p>
       <dl className={styles.rows}>
-        <Row label={t("cost")} note={place.status === "confirmed" ? null : tTrip(place.status)}>
+        <Row label={t("cost")} note={!place.localCost || place.status === "confirmed" ? null : tTrip(place.status)}>
           {price(place)}
         </Row>
       </dl>
