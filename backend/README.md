@@ -127,3 +127,23 @@ repository, because its licence is not clear.
 `POST /v1/budget-estimates` adds up the trip for one adult and compares it with the budget. If the
 budget is not clearly enough, it also looks for savings and other destinations. The budget is sent in
 the body and is never stored or logged. The limits are in `application.yml` under `amywhere.budget`.
+
+`POST /v1/surprise` finds cities for a budget, dates and a citizenship. `GET /v1/anywhere` returns every
+city for the same dates. Both ask the fare source for all cities at once, and each answer is reused for
+15 minutes.
+
+## Running it on a server
+
+The `Dockerfile` builds and starts the application. The server must be able to reach PostgreSQL 16,
+`api.travelpayouts.com` and `www.cbar.az`. Flyway creates the tables at the first start. The health
+check is `/actuator/health`. Set these variables, and the fare variables above:
+
+| Variable | Meaning |
+| --- | --- |
+| `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` | For example `jdbc:postgresql://host:5432/name`. The password is secret |
+| `PORT` | Port to listen on, 8080 by default. Most hosts set it themselves |
+| `WEB_ORIGINS` | Addresses of the web application, separated by commas. Without it browsers on other addresses are refused |
+| `CLIENT_IP_HEADER` | Header in which the host's proxy sends the client address, for example `X-Real-IP`. Without it all visitors behind the proxy share one request limit. Do not set it if clients can send the header themselves |
+
+One client may send 120 requests a minute (`amywhere.web.requests-per-minute`); then the answer is 429
+with `Retry-After`. The count is kept in memory, so every running copy counts for itself.

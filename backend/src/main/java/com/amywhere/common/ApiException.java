@@ -22,6 +22,11 @@ public class ApiException extends RuntimeException {
         return new ApiException(HttpStatus.NOT_FOUND, ApiError.of(code, message));
     }
 
+    static ApiException tooManyRequests() {
+        return new ApiException(
+                HttpStatus.TOO_MANY_REQUESTS, ApiError.of(ErrorCode.RATE_LIMITED, "Too many requests"));
+    }
+
     HttpStatus status() {
         return status;
     }

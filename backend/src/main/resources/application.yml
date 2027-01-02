@@ -17,6 +17,9 @@ spring:
     properties:
       hibernate.default_batch_fetch_size: 100   # avoids one query per place
 
+server:
+  port: ${PORT:8080}
+
 management:
   endpoints:
     web:
@@ -25,6 +28,10 @@ management:
 
 # Business thresholds. They are assumptions that may change, so they live only here.
 amywhere:
+  web:
+    allowed-origins: ${WEB_ORIGINS:}        # comma-separated, e.g. https://example.com
+    requests-per-minute: 120                # of one client
+    client-ip-header: ${CLIENT_IP_HEADER:}  # set it only behind a proxy that overwrites this header
   content-location: classpath:/content/
   max-trip-days: 30                 # departure and return days included
   max-months-ahead: 11   # ticket links carry no year, so a later date would be ambiguous
