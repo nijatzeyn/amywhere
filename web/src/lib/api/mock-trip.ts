@@ -1,6 +1,7 @@
 import { addDays, todayInBaku, tripDays } from "../dates";
 import { destinations } from "./mock";
 import type {
+  Anywhere,
   BudgetEstimate,
   BudgetRequest,
   Content,
@@ -14,6 +15,8 @@ import type {
   Place,
   Saving,
   Suggestion,
+  Surprise,
+  SurpriseRequest,
   Visa,
   WarningLevel,
 } from "./types";
@@ -122,7 +125,14 @@ export function visa(destinationId: string, departOn: string, citizenship: strin
   });
 }
 
-export function content(locale: Locale): Content {
+export function content(destinationId: string, departOn: string, locale: Locale): Content {
+  const source = {
+    sourceUrl: "https://example.com/content",
+    checkedAt: todayInBaku(),
+    status: "confirmed",
+    isStale: false,
+    contentLocale: locale,
+  } as const;
   const place = (id: string, kind: Place["kind"], rest: Partial<Place>): Place => ({
     id,
     kind,
@@ -141,7 +151,64 @@ export function content(locale: Locale): Content {
     contentLocale: locale,
     ...rest,
   });
+  const collected = destinationId === "venice";
   return {
+    events: collected
+      ? [
+          {
+            ...source,
+            id: "1",
+            name: "Nümunə festival",
+            description: "Nümunə təsvir.",
+            note: null,
+            startsOn: departOn,
+            endsOn: addDays(departOn, 9),
+            placement: "duringTrip",
+            shiftDays: 0,
+            dateConfirmed: true,
+          },
+          {
+            ...source,
+            id: "2",
+            name: "Nümunə konsert",
+            description: null,
+            note: null,
+            startsOn: addDays(departOn, -3),
+            endsOn: addDays(departOn, -3),
+            placement: "ifYouShift",
+            shiftDays: -3,
+            dateConfirmed: false,
+          },
+        ]
+      : null,
+    risks: collected
+      ? [
+          {
+            ...source,
+            id: "1",
+            kind: "flood",
+            startsOn: null,
+            endsOn: null,
+            impact: "Nümunə təsir.",
+            advice: "Nümunə məsləhət.",
+          },
+        ]
+      : null,
+    localFees: collected
+      ? [
+          {
+            ...source,
+            id: "1",
+            name: "Nümunə vergi",
+            reason: "Nümunə səbəb.",
+            appliesTo: null,
+            obligation: "mandatory",
+            amount: azn(40),
+            includedInTotal: true,
+            basis: { unit: "personNight", rate: 5, currency: "EUR", maxNights: 5, freeBelow: null },
+          },
+        ]
+      : null,
     places: [
       place("1", "famous", { cost: azn(40, 60), localCost: { min: 20, max: 30, currency: "EUR" } }),
       place("2", "famous", { localCost: { min: 0, max: 0, currency: "EUR" }, checkBeforeVisit: true }),
@@ -247,9 +314,60 @@ function suggestion({ departOn, returnOn, mode, destinationId }: BudgetRequest, 
     fare,
     total,
     visaCostIncluded: mode === "wholeTrip",
+    visaServiceFeeIncluded: false,
     insuranceCostIncluded: null,
     visa: { requirement: "none", warningLevel: "none" },
     verdict: amount >= total.max ? "enough" : "possible_with_savings",
     shortfall: amount >= total.max ? null : azn(0, total.max - amount),
+  };
+}
+
+/** Berlin answers late, to show what the page looks like while it waits. */
+export async function slowVisa(destinationId: string, departOn: string, citizenship: string | null) {
+  if (destinationId === "berlin") await new Promise((resolve) => setTimeout(resolve, 2000));
+  return visa(destinationId, departOn, citizenship);
+}
+
+/** Under 100 AZN some prices are missing, under 300 nothing fits. */
+export function surprise({ budget: { amount }, departOn, days, origin, citizenship }: SurpriseRequest): Surprise {
+  if (amount < 100) return { results: [], suggestionsType: null, pricesMissing: true };
+  const trip = { departOn, returnOn: addDays(departOn, days - 1), origin, citizenship, mode: "wholeTrip" as const };
+  const result = (destinationId: string, max: number) => ({
+    ...suggestion({ ...trip, destinationId: "x", budget: null }, amount),
+    destinationId,
+    total: azn(max - 200, max),
+    verdict: amount >= max ? ("enough" as const) : ("not_enough" as const),
+    shortfall: amount >= max ? null : azn(Math.max(max - 200 - amount, 0), max - amount),
+  });
+  return {
+    results: [
+      { ...result("istanbul", 500), reason: { kind: "event", text: "Nümunə festival" } },
+      { ...result("tbilisi", 550), reason: { kind: "price", text: null } },
+    ],
+    suggestionsType: amount >= 550 ? null : "cheapestOverBudget",
+    pricesMissing: false,
+  };
+}
+
+export function anywhere(params: Omit<TripInput, "destinationId"> & { origin: string }): Anywhere {
+  return {
+    items: destinations("az").map(({ id }) => {
+      const key = { ...params, destinationId: id };
+      const { fare } = flightPrice(key);
+      const estimate = budget({ ...key, budget: null, mode: "wholeTrip" });
+      const rule = visa(id, params.departOn, params.citizenship);
+      return {
+        destinationId: id,
+        fare,
+        directFare: fare.value && id !== "venice" ? { ...fare.value, outboundTransfers: 0, returnTransfers: 0 } : null,
+        total: fare.value ? estimate.total : { value: null, reason: "NO_FARE" },
+        visaCostIncluded: estimate.visaCostIncluded,
+        visaServiceFeeIncluded: estimate.visaServiceFeeIncluded,
+        insuranceCostIncluded: estimate.insuranceCostIncluded,
+        visa: rule,
+        isPopular: ["istanbul", "tbilisi"].includes(id),
+      };
+    }),
+    popularitySource: { name: "Nümunə mənbə", url: "https://example.com/popular", checkedAt: todayInBaku() },
   };
 }

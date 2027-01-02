@@ -16,14 +16,14 @@ export async function PlacesSection({ trip }: { trip: TripKey }) {
     console.error("Places failed to load", error);
     failed = true;
   }
-  const t = await getTranslations("places");
+  const [t, tTrip] = await Promise.all([getTranslations("places"), getTranslations("trip")]);
   return (
     <section className={styles.section} aria-labelledby="places-title">
       <h2 id="places-title" className={styles.title}>
         {t("title")}
       </h2>
       {failed && <SectionState failed />}
-      {!failed && !places.length && <p>{t("empty")}</p>}
+      {!failed && !places.length && <p>{tTrip("notCollected")}</p>}
       {(["famous", "hiddenGem"] as const).map((kind) => {
         const group = places.filter((place) => place.kind === kind);
         return (

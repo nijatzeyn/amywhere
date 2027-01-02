@@ -44,10 +44,11 @@ export default async function SearchPage({ searchParams }: PageProps<"/[locale]"
   await connection();
   if (isComingSoon()) return <ComingSoon />;
 
-  const [params, locale, t, cookieStore] = await Promise.all([
+  const [params, locale, t, tSurprise, cookieStore] = await Promise.all([
     searchParams,
     getLocale(),
     getTranslations("meta"),
+    getTranslations("surprise"),
     cookies(),
   ]);
   const trip = parseTripQuery(params);
@@ -59,11 +60,21 @@ export default async function SearchPage({ searchParams }: PageProps<"/[locale]"
       <Header trip={trip} overlay />
       <main>
         <div className={styles.hero}>
-          <h1 lang="en">{brand.slogan}</h1>
-          <p>{t("description")}</p>
+          {trip.mode === "surprise" ? (
+            <>
+              <h1>{tSurprise("heading")}</h1>
+              <p>{tSurprise("description")}</p>
+            </>
+          ) : (
+            <>
+              <h1 lang="en">{brand.slogan}</h1>
+              <p>{t("description")}</p>
+            </>
+          )}
         </div>
         <div className={styles.panel}>
           <SearchForm
+            key={trip.mode}
             trip={trip}
             origin={origin}
             destination={destinations.find((item) => item.id === trip.to) ?? null}

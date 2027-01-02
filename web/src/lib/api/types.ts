@@ -41,12 +41,7 @@ export type Fare = {
 };
 
 export type Missing =
-  | "NO_FARE"
-  | "NO_DATA"
-  | "NOT_VERIFIED"
-  | "CITIZENSHIP_REQUIRED"
-  | "CITIZENSHIP_UNSUPPORTED"
-  | "SOURCE_UNAVAILABLE";
+  "NO_FARE" | "NO_DATA" | "NOT_VERIFIED" | "CITIZENSHIP_REQUIRED" | "CITIZENSHIP_UNSUPPORTED" | "SOURCE_UNAVAILABLE";
 
 /** A value, or the reason why there is none. */
 export type Maybe<T> = { value: T; reason: null } | { value: null; reason: Missing };
@@ -103,6 +98,14 @@ export type Visa = {
   contentLocale: Locale;
 };
 
+export type SourceInfo = {
+  sourceUrl: string;
+  checkedAt: string;
+  status: SourceStatus;
+  isStale: boolean;
+  contentLocale: Locale;
+};
+
 export type Place = {
   id: string;
   kind: "famous" | "hiddenGem";
@@ -115,14 +118,56 @@ export type Place = {
   image: Image | null;
   note: string | null;
   checkBeforeVisit: boolean;
-  sourceUrl: string;
-  checkedAt: string;
-  status: SourceStatus;
-  isStale: boolean;
-  contentLocale: Locale;
-};
+} & SourceInfo;
 
-export type Content = { places: Place[] };
+export type TripEvent = {
+  id: string;
+  name: string;
+  description: string | null;
+  note: string | null;
+  startsOn: string;
+  endsOn: string;
+  placement: "duringTrip" | "ifYouShift";
+  /** Negative if the event is before the trip. */
+  shiftDays: number;
+  dateConfirmed: boolean;
+} & SourceInfo;
+
+export type Risk = {
+  id: string;
+  kind: "flood" | "heavyRain" | "crowds" | "closure" | "other";
+  startsOn: string | null;
+  endsOn: string | null;
+  impact: string;
+  advice: string;
+} & SourceInfo;
+
+/** `amount` is for the whole trip of one person; null for a share of the lodging price or an unknown rate. */
+export type LocalFee = {
+  id: string;
+  name: string;
+  reason: string | null;
+  appliesTo: string | null;
+  obligation: "mandatory" | "optional";
+  amount: MoneyRange | null;
+  includedInTotal: boolean;
+  /** `rate` is a percentage for `lodgingPercent`. */
+  basis: {
+    unit: "personNight" | "roomNight" | "lodgingPercent" | "oneOff";
+    rate: number | null;
+    currency: string | null;
+    maxNights: number | null;
+    freeBelow: number | null;
+  };
+} & SourceInfo;
+
+/** null: nobody has collected this for the city yet; an empty list: there is none. */
+export type Content = {
+  events: TripEvent[] | null;
+  risks: Risk[] | null;
+  places: Place[];
+  localFees: LocalFee[] | null;
+};
 
 export type BudgetMode = "wholeTrip" | "ticketOnly";
 
@@ -188,8 +233,48 @@ export type TripSummary = {
   total: MoneyRange;
   visaCostIncluded: boolean;
   /** null when insurance is not mandatory. */
+  visaServiceFeeIncluded: boolean | null;
   insuranceCostIncluded: boolean | null;
   visa: { requirement: VisaRequirement; warningLevel: "none" | "yellow" } | null;
 };
 
 export type TripIdeas = { originSupported: boolean; ideas: TripSummary[] };
+
+export type SurpriseRequest = {
+  origin: string;
+  budget: Money;
+  days: number;
+  departOn: string;
+  citizenship: string;
+  locale: Locale;
+};
+
+/** `text` is the name of the event. */
+export type SurpriseReason = { kind: "event"; text: string } | { kind: "price"; text: null };
+
+/** `suggestionsType` is null if the results fit the budget. */
+export type Surprise = {
+  results: (Suggestion & { reason: SurpriseReason })[];
+  suggestionsType: BudgetEstimate["suggestionsType"];
+  /** Some prices could not be loaded, so an empty list does not prove that nothing fits. */
+  pricesMissing: boolean;
+};
+
+export type AnywhereItem = {
+  destinationId: string;
+  fare: Maybe<Fare>;
+  /** null if there is no flight without transfers. */
+  directFare: Fare | null;
+  /** Uses `fare`. */
+  total: Maybe<MoneyRange>;
+  visaCostIncluded: boolean;
+  visaServiceFeeIncluded: boolean | null;
+  insuranceCostIncluded: boolean | null;
+  visa: Maybe<{ requirement: VisaRequirement; status: SourceStatus; warningLevel: WarningLevel }>;
+  isPopular: boolean | null;
+};
+
+export type Anywhere = {
+  items: AnywhereItem[];
+  popularitySource: { name: string; url: string; checkedAt: string } | null;
+};

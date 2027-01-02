@@ -3,6 +3,7 @@ import { cache } from "react";
 import * as mock from "./mock";
 import * as mockTrip from "./mock-trip";
 import type {
+  Anywhere,
   BudgetEstimate,
   BudgetRequest,
   Content,
@@ -11,6 +12,8 @@ import type {
   Locale,
   Maybe,
   Origin,
+  Surprise,
+  SurpriseRequest,
   TripIdeas,
   Visa,
 } from "./types";
@@ -34,14 +37,12 @@ async function request<T>(path: string, params: Record<string, string | null> = 
   return response.json() as Promise<T>;
 }
 
-export const getDestinations = cache(
-  async (locale: Locale): Promise<Destination[]> =>
-    isMock ? mock.destinations(locale) : request("/v1/destinations", { locale }),
+export const getDestinations = cache(async (locale: Locale): Promise<Destination[]> =>
+  isMock ? mock.destinations(locale) : request("/v1/destinations", { locale }),
 );
 
-export const searchOrigins = cache(
-  async (query: string, locale: Locale): Promise<Origin[]> =>
-    isMock ? mock.origins(query, locale) : request("/v1/origins", { query, locale }),
+export const searchOrigins = cache(async (query: string, locale: Locale): Promise<Origin[]> =>
+  isMock ? mock.origins(query, locale) : request("/v1/origins", { query, locale }),
 );
 
 /** Only a display name depends on this, so a failure must not take the page down. */
@@ -55,9 +56,7 @@ export async function getOrigin(iata: string, locale: Locale): Promise<Origin | 
 }
 
 export const getTripIdeas = (origin: string, citizenship: string | null): Promise<TripIdeas> =>
-  isMock
-    ? Promise.resolve(mock.tripIdeas(origin, citizenship))
-    : request("/v1/trip-ideas", { origin, citizenship });
+  isMock ? Promise.resolve(mock.tripIdeas(origin, citizenship)) : request("/v1/trip-ideas", { origin, citizenship });
 
 export type TripKey = {
   destinationId: string;
@@ -74,27 +73,26 @@ export const getFlightPrice = ({ destinationId, ...params }: TripKey): Promise<F
 
 /** Cached per request: the timing warning and the visa section both need it. */
 export const getVisa = cache(
-  async (
-    destinationId: string,
-    departOn: string,
-    citizenship: string | null,
-    locale: Locale,
-  ): Promise<Maybe<Visa>> =>
+  async (destinationId: string, departOn: string, citizenship: string | null, locale: Locale): Promise<Maybe<Visa>> =>
     isMock
-      ? mockTrip.visa(destinationId, departOn, citizenship)
+      ? mockTrip.slowVisa(destinationId, departOn, citizenship)
       : request(`/v1/destinations/${destinationId}/visa`, { departOn, citizenship, locale }),
 );
 
-export const getContent = (
-  destinationId: string,
-  departOn: string,
-  returnOn: string,
-  locale: Locale,
-): Promise<Content> =>
-  isMock
-    ? Promise.resolve(mockTrip.content(locale))
-    : request(`/v1/destinations/${destinationId}/content`, { departOn, returnOn, locale });
+/** Cached per request: several sections show parts of it. */
+export const getContent = cache(
+  async (destinationId: string, departOn: string, returnOn: string, locale: Locale): Promise<Content> =>
+    isMock
+      ? mockTrip.content(destinationId, departOn, locale)
+      : request(`/v1/destinations/${destinationId}/content`, { departOn, returnOn, locale }),
+);
 
 /** The budget travels in the body only, so it stays out of access logs. */
 export const estimateBudget = (input: BudgetRequest): Promise<BudgetEstimate> =>
   isMock ? Promise.resolve(mockTrip.budget(input)) : request("/v1/budget-estimates", {}, input);
+
+export const findSurprise = (input: SurpriseRequest): Promise<Surprise> =>
+  isMock ? Promise.resolve(mockTrip.surprise(input)) : request("/v1/surprise", {}, input);
+
+export const getAnywhere = (params: Omit<TripKey, "destinationId">): Promise<Anywhere> =>
+  isMock ? Promise.resolve(mockTrip.anywhere(params)) : request("/v1/anywhere", params);

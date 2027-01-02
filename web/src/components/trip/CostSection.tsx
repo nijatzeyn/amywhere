@@ -34,7 +34,12 @@ export async function CostSection({ trip }: { trip: TripKey }) {
   const label = (kind: CostComponent["kind"]) => t(kind, { nights: tripDays(trip.departOn, trip.returnOn) - 1 });
   const money = ({ min, max }: MoneyRange) => (min === max ? t("amount", { amount: max }) : t("range", { min, max }));
   const certainty = ({ sourcesDiffer, sources: own }: CostComponent) =>
-    sourcesDiffer ? tTrip("conflicting") : own.some((source) => source.status !== "confirmed") ? t("estimate") : null;
+    sourcesDiffer
+      ? tTrip("conflicting")
+      : own.some((source) => source.status === "conflicting")
+        ? tTrip("conflicting")
+        : null;
+  const isEstimate = estimate.components.some((item) => item.sources.some((source) => source.status !== "confirmed"));
 
   const visaRange = estimate.components.find((item) => item.kind === "visa")?.range.value;
   const visaFees =
@@ -80,6 +85,7 @@ export async function CostSection({ trip }: { trip: TripKey }) {
       <p className={ui.hint}>
         {[
           t("perPerson"),
+          isEstimate && t("estimates"),
           !total && t("noTotal"),
           total && !estimate.visaCostIncluded && t("visaExcluded"),
           total && estimate.visaServiceFeeIncluded === false && t("visaServiceFeeExcluded"),

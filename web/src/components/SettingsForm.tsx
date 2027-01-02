@@ -9,7 +9,13 @@ import { toQuery, type TripQuery } from "@/lib/search";
 import styles from "./SettingsForm.module.css";
 import ui from "./ui.module.css";
 
-export function SettingsForm({ trip, initialCitizenship }: { trip: TripQuery; initialCitizenship: CitizenshipCode | null }) {
+export function SettingsForm({
+  trip,
+  initialCitizenship,
+}: {
+  trip: TripQuery;
+  initialCitizenship: CitizenshipCode | null;
+}) {
   const t = useTranslations("settings");
   const tSearch = useTranslations("search");
   const tCitizenship = useTranslations("citizenship");

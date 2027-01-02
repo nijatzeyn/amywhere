@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { getTripIdeas, isMock } from "@/lib/api";
 import type { Destination, TripIdeas as Ideas } from "@/lib/api/types";
 import { formatRange } from "@/lib/date-format";
+import { landscapeStyle } from "@/lib/landscape";
 import styles from "./TripIdeas.module.css";
 import ui from "./ui.module.css";
 
@@ -36,28 +37,32 @@ export async function TripIdeas({ origin, originCity, citizenship, destinations 
         {isMock && <p className={ui.hint}>{t("sample")}</p>}
       </div>
       <ul className={styles.grid}>
-        {ideas.map(({ destination, departOn, returnOn, days, total, visa, visaCostIncluded, insuranceCostIncluded }) => (
-          <li key={destination.id}>
-            <Link
-              href={{ pathname: `/trip/${destination.id}`, query: { from: origin, depart: departOn, return: returnOn } }}
-              className={styles.card}
-            >
-              {/* Neutral block until licensed photos are available. */}
-              <span className={styles.image} />
-              <div className={styles.body}>
-                <h3>
-                  {destination.city}, {destination.country}
-                </h3>
-                <p className={ui.hint}>{t("dates", { range: formatRange(departOn, returnOn, locale), days })}</p>
-                <p className={styles.total}>{t("total", { min: total.min, max: total.max })}</p>
-                {visa && <p className={ui.hint}>{tVisa(visa.requirement)}</p>}
-                {!visaCostIncluded && <p className={ui.hint}>{t("visaNotIncluded")}</p>}
-                {insuranceCostIncluded === false && <p className={ui.hint}>{t("insuranceNotIncluded")}</p>}
-                {visa?.warningLevel === "yellow" && <p className={styles.warning}>{tVisa("tight")}</p>}
-              </div>
-            </Link>
-          </li>
-        ))}
+        {ideas.map(
+          ({ destination, departOn, returnOn, days, total, visa, visaCostIncluded, insuranceCostIncluded }) => (
+            <li key={destination.id}>
+              <Link
+                href={{
+                  pathname: `/trip/${destination.id}`,
+                  query: { from: origin, depart: departOn, return: returnOn },
+                }}
+                className={styles.card}
+              >
+                <span className={styles.image} style={landscapeStyle(destination.id)} />
+                <div className={styles.body}>
+                  <h3>
+                    {destination.city}, {destination.country}
+                  </h3>
+                  <p className={ui.hint}>{t("dates", { range: formatRange(departOn, returnOn, locale), days })}</p>
+                  <p className={styles.total}>{t("total", { min: total.min, max: total.max })}</p>
+                  {visa && <p className={ui.hint}>{tVisa(visa.requirement)}</p>}
+                  {!visaCostIncluded && <p className={ui.hint}>{t("visaNotIncluded")}</p>}
+                  {insuranceCostIncluded === false && <p className={ui.hint}>{t("insuranceNotIncluded")}</p>}
+                  {visa?.warningLevel === "yellow" && <p className={styles.warning}>{tVisa("tight")}</p>}
+                </div>
+              </Link>
+            </li>
+          ),
+        )}
       </ul>
     </section>
   );

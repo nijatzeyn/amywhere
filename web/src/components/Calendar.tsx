@@ -32,9 +32,7 @@ export function Calendar({ trip, today }: { trip: TripQuery; today: IsoDate }) {
   const lastDepart = lastDepartureDay(today);
   const initialDepart = trip.depart && trip.depart >= today && trip.depart <= lastDepart ? trip.depart : null;
   const [depart, setDepart] = useState(initialDepart);
-  const [back, setBack] = useState(
-    initialDepart && trip.return && trip.return >= initialDepart ? trip.return : null,
-  );
+  const [back, setBack] = useState(initialDepart && trip.return && trip.return >= initialDepart ? trip.return : null);
   const [month, setMonth] = useState(startOfMonth(initialDepart ?? today));
   const [error, setError] = useState<string | null>(null);
 
@@ -82,14 +80,22 @@ export function Calendar({ trip, today }: { trip: TripQuery; today: IsoDate }) {
       </div>
       <div className={styles.pair}>
         {month > startOfMonth(today) ? (
-          <button type="button" className={`${ui.button} ${ui.secondary}`} onClick={() => setMonth(addMonths(month, -1))}>
+          <button
+            type="button"
+            className={`${ui.button} ${ui.secondary}`}
+            onClick={() => setMonth(addMonths(month, -1))}
+          >
             {t("previousMonth")}
           </button>
         ) : (
           <span />
         )}
         {month < lastMonth && (
-          <button type="button" className={`${ui.button} ${ui.secondary}`} onClick={() => setMonth(addMonths(month, 1))}>
+          <button
+            type="button"
+            className={`${ui.button} ${ui.secondary}`}
+            onClick={() => setMonth(addMonths(month, 1))}
+          >
             {t("nextMonth")}
           </button>
         )}

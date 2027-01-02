@@ -18,6 +18,10 @@ test("leads from a short budget to a cheaper trip", async ({ page, context, base
   for (const name of ["Başqa tarix", "1 gecə az", "Ucuz gecələmə", "İstanbul, Türkiyə"]) {
     await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
   }
+  const istanbul = page.getByRole("listitem").filter({ hasText: "İstanbul, Türkiyə" });
+  await expect(istanbul.getByText(/Viza xidmət haqqı daxil deyil/)).toBeVisible();
+  const fewerNights = page.getByRole("listitem").filter({ hasText: "1 gecə az" });
+  await expect(fewerNights.getByText(/Şəhər vergisi daxil deyil/)).toBeVisible();
   for (const colorScheme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme });
     await expectAccessible(page);
