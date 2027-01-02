@@ -1,8 +1,8 @@
 fee_id,destination_id,obligation,unit,rate,currency,max_nights,free_below,valid_from,valid_to,source_url,checked_at,status
-par-tourist-tax,paris,mandatory,personNight,5.53,EUR,,,2027-01-01,2027-12-31,https://taxedesejour.paris.fr/,2027-01-01,unconfirmed
+par-tourist-tax,paris,mandatory,personNight,5.53,EUR,,,2027-01-01,2027-12-31,https://taxedesejour.paris.fr/includes/download/HCnDUN-Tarifs-2027-Paris.pdf,2027-01-02,confirmed
 ber-overnight-tax,berlin,mandatory,lodgingPercent,7.5,,,,2025-01-01,,https://www.berlin.de/sen/finanzen/steuern/informationen-fuer-steuerzahler-/faq-steuern/artikel.57911.php,2027-01-02,confirmed
 bts-accommodation-tax,bratislava,mandatory,personNight,3.5,EUR,60,,2023-07-01,,https://bratislava.sk/en/city-of-bratislava/taxes-and-levies/tourist-tax,2027-01-01,unconfirmed
-bru-tourist-tax,brussels,mandatory,roomNight,5,EUR,,,2026-01-01,,https://be.brussels/en/taxes-finances/tax-tourist-accommodation-establishments-higher-rates-1-january-2026,2027-01-01,unconfirmed
+bru-tourist-tax,brussels,mandatory,roomNight,5,EUR,,,2026-01-01,,https://be.brussels/en/taxes-finances/tax-tourist-accommodation-establishments-higher-rates-1-january-2026,2027-01-02,confirmed
 rom-stay-tax,rome,mandatory,personNight,6,EUR,10,,2023-10-01,,https://www.comune.roma.it/web-resources/cms/documents/Nuove_tariffe_contributo_di_soggiorno_dal_01.10.2023_logo.pdf,2027-01-01,unconfirmed
 vce-stay-tax,venice,mandatory,personNight,,EUR,5,,,2027-03-31,https://www.qualitytravel.it/venezia-raddoppia-limposta-di-soggiorno-dal-2027-ma-lascia-invariato-il-ticket-per-chi-arriva-in-giornata/195433,2027-01-01,unconfirmed
 vce-stay-tax,venice,mandatory,personNight,,EUR,5,,2027-04-01,,https://live.comune.venezia.it/it/2026/12/il-consiglio-comunale-approva-ladeguamento-delle-tariffe-i-pernottamenti,2027-01-01,unconfirmed
