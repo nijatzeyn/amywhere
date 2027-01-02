@@ -1,15 +1,10 @@
-import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { addDays, todayInBaku } from "../src/lib/dates";
+import { expectAccessible } from "./accessibility";
 
 const depart = addDays(todayInBaku(), 40);
 const back = addDays(depart, 4);
 const filled = `from=BAK&to=venice&depart=${depart}&return=${back}`;
-
-async function expectAccessible(page: Page) {
-  const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
-  expect(violations.map((item) => `${item.id}: ${item.nodes.map((node) => node.target).join(", ")}`)).toEqual([]);
-}
 
 test("finds a trip from an empty search, keeping the budget out of URLs", async ({ page }) => {
   const urls: string[] = [];
@@ -39,6 +34,8 @@ test("finds a trip from an empty search, keeping the budget out of URLs", async 
   await page.getByRole("button", { name: "Səfəri göstər" }).click();
 
   await expect(page.getByRole("heading", { name: "Venesiya, İtaliya" })).toBeVisible();
+  await expect(page.getByText("1234 AZN, bütün səfər üçün")).toBeVisible();
+  await expect(page.getByText("Qənaətlə mümkündür")).toBeVisible();
   expect(urls.filter((url) => url.includes("1234"))).toEqual([]);
 });
 
@@ -91,7 +88,7 @@ for (const colorScheme of ["light", "dark"] as const) {
     test.slow();
     await page.emulateMedia({ colorScheme });
     for (const locale of ["az", "ru", "en", "tr"]) {
-      for (const path of ["", "/from", "/to", "/dates", "/settings", "/trip/venice"]) {
+      for (const path of ["", "/from", "/to", "/dates", "/settings", "/trip/venice", "/trip/rome", "/trip/paris"]) {
         await page.goto(`/${locale}${path}?${filled}`);
         await expectAccessible(page);
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
