@@ -63,27 +63,44 @@ Visa rules come from two more files in the same directory. They are kept in memo
 - `open_fields`: fields less certain than the rule, e.g. `serviceFee:unconfirmed;processingDays:missing`.
 - The `az` text is required. Other languages fall back to it. Separate notes with `|`.
 
+Events, risks and local fees are kept in memory too. Each has a file with facts and a file with texts.
+
+| File | Columns |
+| --- | --- |
+| `events.csv` | `event_id, destination_id, starts_on, ends_on, source_url, checked_at, status` |
+| `event_translations.csv` | `event_id, locale, name, description, note` |
+| `risks.csv` | `risk_id, destination_id, kind, months, starts_on, ends_on, source_url, checked_at, status` |
+| `risk_translations.csv` | `risk_id, locale, impact, advice` |
+| `local_fees.csv` | `fee_id, destination_id, obligation, unit, rate, currency, max_nights, free_below, valid_from, valid_to, source_url, checked_at, status` |
+| `local_fee_translations.csv` | `fee_id, locale, name, reason, applies_to` |
+
+- Every id needs all four languages. `description` and `note` may be empty. Ids look like `vce-carnival-2027`.
+- Events: one row per year. Leave both dates empty until they are announced; such a row is not shown.
+  Only `confirmed` dates are shown as exact. Do not add cancelled events.
+- Risks: `kind` is `flood`, `heavyRain`, `crowds`, `closure` or `other`. Fill either `months` (`7;8`, every
+  year) or both dates (one exact period), not both.
+- Fees: `obligation` is `mandatory` or `optional`. Only mandatory fees are part of the trip total. `unit`:
+  `personNight`, `roomNight`, `lodgingPercent` or `oneOff` (once per person). A new rate is a new row with
+  the same `fee_id` and other dates. Leave `rate` empty if the fee exists but its amount is unknown. Write
+  `0` only if it is confirmed that there is no fee. Nights cheaper than `free_below` are free. Do not add
+  taxes that are part of the ticket.
+
 See `src/test/resources/content-fixture` for an example.
 
 Prices are converted to AZN with the official rates of the Central Bank (`CbarClient`), fetched at
 startup and every 6 hours. If the bank cannot be reached, the last rates are used for up to 7 days.
 The bank does not publish EGP, so paid places in Cairo show only the local price for now.
 
-Trip costs come from three more files, also kept in memory. A city without rows gets no total.
+Trip costs come from two more files, also kept in memory. A city without rows gets no total.
 
 | File | Columns |
 | --- | --- |
 | `daily_costs.csv` | `destination_id, kind, level, amount, currency, source_url, checked_at, status` |
 | `insurance_prices.csv` | `country_code, max_days, amount, currency, source_url, checked_at, status` |
-| `local_fees.csv` | `destination_id, name, unit, rate, currency, max_nights, free_below, valid_from, valid_to, source_url, checked_at, status` |
 
 - One row per source. `kind`: `lodging` (per night), `food` or `transport` (per day). `level`: `low` or `high`.
 - If a source gives a range, write its midpoint. The application averages the sources.
 - `max_days`: the longest trip the policy covers. Each seller is its own row.
-- `local_fees.csv` holds mandatory fees paid at the destination. `unit`: `personNight`, `roomNight` or
-  `lodgingPercent`. Use one row per period. Leave `rate` empty if the fee exists but its amount is
-  unknown. Write `0` only if it is confirmed that there is no fee. Nights cheaper than `free_below`
-  are free. Fees with an unknown or conflicting amount stay out of the total, and the answer says so.
 
 ## Fares
 
