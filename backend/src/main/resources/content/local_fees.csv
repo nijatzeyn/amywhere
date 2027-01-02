@@ -1,0 +1,14 @@
+destination_id,name,unit,rate,currency,max_nights,free_below,valid_from,valid_to,source_url,checked_at,status
+paris,Taxe de séjour,personNight,5.53,EUR,,,2027-01-01,2027-12-31,https://taxedesejour.paris.fr/,2027-01-01,confirmed
+berlin,Übernachtungsteuer,lodgingPercent,7.5,,,,2025-01-01,,https://www.berlin.de/sen/finanzen/steuern/informationen-fuer-steuerzahler-/faq-steuern/artikel.57911.php,2027-01-01,confirmed
+bratislava,Daň za ubytovanie,personNight,3.5,EUR,60,,2023-07-01,,https://bratislava.sk/en/city-of-bratislava/taxes-and-levies/tourist-tax,2027-01-01,confirmed
+brussels,Regional tourist tax,roomNight,5,EUR,,,2026-01-01,,https://be.brussels/en/taxes-finances/tax-tourist-accommodation-establishments-higher-rates-1-january-2026,2027-01-01,confirmed
+rome,Contributo di soggiorno,personNight,6,EUR,10,,2023-10-01,,https://www.comune.roma.it/web-resources/cms/documents/Nuove_tariffe_contributo_di_soggiorno_dal_01.10.2023_logo.pdf,2027-01-01,unconfirmed
+venice,Imposta di soggiorno,personNight,,EUR,5,,,2027-03-31,https://www.qualitytravel.it/venezia-raddoppia-limposta-di-soggiorno-dal-2027-ma-lascia-invariato-il-ticket-per-chi-arriva-in-giornata/195433,2027-01-01,unconfirmed
+venice,Imposta di soggiorno,personNight,,EUR,5,,2027-04-01,,https://live.comune.venezia.it/it/2026/12/il-consiglio-comunale-approva-ladeguamento-delle-tariffe-i-pernottamenti,2027-01-01,unconfirmed
+budapest,Idegenforgalmi adó,lodgingPercent,4,,,,,,https://wise.com/gb/hub/tourist-tax,2027-01-01,unconfirmed
+istanbul,Konaklama vergisi,lodgingPercent,1,,,,,2027-12-31,https://www.ekonomim.com/sektorler/turizm/resmi-gazetede-yayimlandi-konaklama-vergisinde-yuzde-1-donemi-uzatildi-haberi-933941,2027-01-01,unconfirmed
+dubai,Tourism Dirham,roomNight,10,AED,30,,,,https://lexaidxb.com/en/blog/tourism-dirham-fee-dubai,2027-01-01,conflicting
+tashkent,Tourist fee,personNight,66000,UZS,,,2026-09-01,,https://hurma.uz/en/articles/blog/tourist-fee-in-uzbekistan,2027-01-01,unconfirmed
+tokyo,Accommodation tax,personNight,,JPY,,,,2027-03-31,https://soranews24.com/2026/07/07/tokyo-revises-accommodation-tax-amidst-tourism-boom-airbnb-rentals-now-included/,2027-01-01,unconfirmed
+tokyo,Accommodation tax,lodgingPercent,3,JPY,,13000,2027-04-01,,https://en.hotelbank.jp/industry-trends/tokyo-lodging-tax-goes-3-flat-in-april-2027-%C2%A513000-exemption-line/,2027-01-01,unconfirmed
