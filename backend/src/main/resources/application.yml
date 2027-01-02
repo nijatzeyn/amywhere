@@ -29,6 +29,7 @@ amywhere:
   max-trip-days: 30                 # departure and return days included
   max-months-ahead: 11   # ticket links carry no year, so a later date would be ambiguous
   content-stale-after-days: 100
+  event-window-days: 30             # events this close to the trip are worth moving it
   visa-stale-after-days: 10
   supported-citizenships: [AZ]
   exchange-rate-max-age-days: 7

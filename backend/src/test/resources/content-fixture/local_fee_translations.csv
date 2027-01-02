@@ -1,0 +1,13 @@
+fee_id,locale,name,reason,applies_to
+bru-tax,az,Name az,Reason az,Everyone az
+bru-tax,ru,Name ru,Reason ru,Everyone ru
+bru-tax,en,Name en,Reason en,Everyone en
+bru-tax,tr,Name tr,Reason tr,Everyone tr
+vce-tax,az,Name az,Reason az,Everyone az
+vce-tax,ru,Name ru,Reason ru,Everyone ru
+vce-tax,en,Name en,Reason en,Everyone en
+vce-tax,tr,Name tr,Reason tr,Everyone tr
+vce-entry,az,Name az,Reason az,Everyone az
+vce-entry,ru,Name ru,Reason ru,Everyone ru
+vce-entry,en,Name en,Reason en,Everyone en
+vce-entry,tr,Name tr,Reason tr,Everyone tr

@@ -5,7 +5,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
-import { brand } from "@/lib/brand";
+import { brand, shareImage } from "@/lib/brand";
 import { siteUrl } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -14,6 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: siteUrl(),
     title: { default: brand.name, template: `%s | ${brand.name}` },
     description: t("description"),
+    openGraph: { siteName: brand.name, images: [shareImage] },
   };
 }
 

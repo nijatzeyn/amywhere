@@ -6,7 +6,8 @@ import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 import styles from "./Header.module.css";
 
-type Props = { trip: TripQuery; back?: boolean; overlay?: boolean; settings?: boolean };
+/** `back` is the path to return to; `true` means the search. */
+type Props = { trip: TripQuery; back?: boolean | string; overlay?: boolean; settings?: boolean };
 
 export function Header({ trip, back = false, overlay = false, settings = true }: Props) {
   const t = useTranslations("common");
@@ -15,7 +16,7 @@ export function Header({ trip, back = false, overlay = false, settings = true }:
   return (
     <header className={`${styles.header} ${overlay ? styles.overlay : ""}`}>
       {back ? (
-        <Link href={{ pathname: "/", query }} className={styles.chip}>
+        <Link href={{ pathname: typeof back === "string" ? back : "/", query }} className={styles.chip}>
           <Icon name="back" size={18} />
           {t("back")}
         </Link>

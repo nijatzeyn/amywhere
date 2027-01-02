@@ -123,6 +123,15 @@
   color: var(--risk-icon);
 }
 
+.alertSuccess {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.alertSuccess svg {
+  color: inherit;
+}
+
 .alertWarning {
   background: var(--warning-bg);
   color: var(--warning-text);

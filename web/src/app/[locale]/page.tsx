@@ -9,7 +9,7 @@ import { SearchForm } from "@/components/SearchForm";
 import { TripIdeas } from "@/components/TripIdeas";
 import { routing } from "@/i18n/routing";
 import { getDestinations, getOrigin } from "@/lib/api";
-import { brand } from "@/lib/brand";
+import { brand, shareImage } from "@/lib/brand";
 import { CITIZENSHIP_COOKIE, parseCitizenship } from "@/lib/citizenship";
 import { todayInBaku } from "@/lib/dates";
 import { parseTripQuery } from "@/lib/search";
@@ -28,7 +28,15 @@ export async function generateMetadata(): Promise<Metadata> {
       canonical: `/${locale}`,
       languages: Object.fromEntries(routing.locales.map((code) => [code, `/${code}`])),
     },
-    openGraph: { type: "website", siteName: brand.name, title, description, url: `/${locale}`, locale },
+    openGraph: {
+      type: "website",
+      siteName: brand.name,
+      title,
+      description,
+      url: `/${locale}`,
+      locale,
+      images: [shareImage],
+    },
   };
 }
 

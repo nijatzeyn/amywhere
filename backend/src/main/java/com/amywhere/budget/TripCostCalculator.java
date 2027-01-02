@@ -8,6 +8,7 @@ import com.amywhere.common.TripDates;
 import com.amywhere.destination.Destination;
 import com.amywhere.exchangerate.AznConverter;
 import com.amywhere.flight.Fare;
+import com.amywhere.localfee.LocalFeeService;
 import com.amywhere.visa.VisaService;
 import com.amywhere.visa.VisaSummary;
 import java.math.BigDecimal;
@@ -24,14 +25,14 @@ class TripCostCalculator {
 
     private final CostData data;
     private final VisaService visas;
-    private final LocalFeeCalculator localFeeCalculator;
+    private final LocalFeeService localFees;
     private final BudgetProperties properties;
 
     TripCostCalculator(
-            CostData data, VisaService visas, LocalFeeCalculator localFeeCalculator, BudgetProperties properties) {
+            CostData data, VisaService visas, LocalFeeService localFees, BudgetProperties properties) {
         this.data = data;
         this.visas = visas;
-        this.localFeeCalculator = localFeeCalculator;
+        this.localFees = localFees;
         this.properties = properties;
     }
 
@@ -122,7 +123,8 @@ class TripCostCalculator {
                     CostKind.LOCAL_FEES, lodging.isEmpty() ? Missing.NO_DATA : Missing.SOURCE_UNAVAILABLE);
         }
         var prices = new LocalFeeCalculator.NightPrices(averageTimes(low, 1), averageTimes(high, 1));
-        return localFeeCalculator.calculate(data.localFeesOf(destination.getId()), trip, prices, converter);
+        return LocalFeeCalculator.calculate(
+                localFees.mandatoryFeesOf(destination.getId()), trip, prices, converter);
     }
 
     private static List<BigDecimal> amounts(List<DailyCost> rows, Level level, AznConverter converter) {

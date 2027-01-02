@@ -11,6 +11,7 @@ public record AmywhereProperties(
         int maxTripDays,
         int maxMonthsAhead,
         int contentStaleAfterDays,
+        int eventWindowDays,
         int visaStaleAfterDays,
         List<String> supportedCitizenships,
         int exchangeRateMaxAgeDays) {
