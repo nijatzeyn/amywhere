@@ -3,9 +3,12 @@
   flex-direction: column;
   justify-content: flex-end;
   gap: 4px;
-  min-height: 220px;
+  min-height: 260px;
   padding: 80px 16px 20px;
-  background: linear-gradient(160deg, #0b1437 20%, #1b3a9c);
+  background:
+    linear-gradient(rgb(8 20 64 / 0) 38%, rgb(8 20 64 / 0.68) 68%, rgb(8 20 64 / 0.74)),
+    var(--landscape) 50% 100% / cover,
+    #0b1437;
   color: #fff;
 }
 
@@ -54,7 +57,7 @@
   }
 
   .hero {
-    min-height: 320px;
+    min-height: clamp(420px, 33vw, 560px);
     padding-bottom: 32px;
   }
 

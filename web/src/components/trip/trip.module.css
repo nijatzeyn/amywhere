@@ -175,3 +175,19 @@
     line-height: 34px;
   }
 }
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skeleton span {
+  height: 16px;
+  border-radius: 8px;
+  background: var(--divider);
+}
+
+.skeleton span:last-child {
+  width: 60%;
+}

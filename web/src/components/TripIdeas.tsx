@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { getTripIdeas, isMock } from "@/lib/api";
 import type { Destination, TripIdeas as Ideas } from "@/lib/api/types";
 import { formatRange } from "@/lib/date-format";
+import { landscapeStyle } from "@/lib/landscape";
 import styles from "./TripIdeas.module.css";
 import ui from "./ui.module.css";
 
@@ -42,8 +43,7 @@ export async function TripIdeas({ origin, originCity, citizenship, destinations 
               href={{ pathname: `/trip/${destination.id}`, query: { from: origin, depart: departOn, return: returnOn } }}
               className={styles.card}
             >
-              {/* Neutral block until licensed photos are available. */}
-              <span className={styles.image} />
+              <span className={styles.image} style={landscapeStyle(destination.id)} />
               <div className={styles.body}>
                 <h3>
                   {destination.city}, {destination.country}

@@ -33,8 +33,7 @@
   display: block;
   width: 100%;
   height: 150px;
-  background: var(--divider);
-  object-fit: cover;
+  background: var(--landscape) 50% 100% / cover;
 }
 
 .body {

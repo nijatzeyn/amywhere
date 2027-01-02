@@ -122,7 +122,14 @@ export function visa(destinationId: string, departOn: string, citizenship: strin
   });
 }
 
-export function content(locale: Locale): Content {
+export function content(destinationId: string, departOn: string, locale: Locale): Content {
+  const source = {
+    sourceUrl: "https://example.com/content",
+    checkedAt: todayInBaku(),
+    status: "confirmed",
+    isStale: false,
+    contentLocale: locale,
+  } as const;
   const place = (id: string, kind: Place["kind"], rest: Partial<Place>): Place => ({
     id,
     kind,
@@ -141,7 +148,67 @@ export function content(locale: Locale): Content {
     contentLocale: locale,
     ...rest,
   });
+  const collected = destinationId === "venice";
   return {
+    events: collected
+      ? [
+          {
+            ...source,
+            id: "1",
+            name: "Nümunə festival",
+            description: "Nümunə təsvir.",
+            note: null,
+            startsOn: departOn,
+            endsOn: addDays(departOn, 9),
+            placement: "duringTrip",
+            shiftDays: 0,
+            dateConfirmed: true,
+          },
+          {
+            ...source,
+            id: "2",
+            name: "Nümunə konsert",
+            description: null,
+            note: null,
+            startsOn: addDays(departOn, -3),
+            endsOn: addDays(departOn, -3),
+            placement: "ifYouShift",
+            shiftDays: -3,
+            dateConfirmed: false,
+          },
+        ]
+      : null,
+    risks: collected
+      ? [
+          {
+            ...source,
+            id: "1",
+            kind: "flood",
+            startsOn: null,
+            endsOn: null,
+            impact: "Nümunə təsir.",
+            advice: "Nümunə məsləhət.",
+          },
+        ]
+      : null,
+    localFees: collected
+      ? [
+          {
+            ...source,
+            id: "1",
+            name: "Nümunə vergi",
+            reason: "Nümunə səbəb.",
+            appliesTo: null,
+            obligation: "mandatory",
+            unit: "personNight",
+            percent: null,
+            localAmount: { amount: 5, currency: "EUR" },
+            amount: azn(10),
+            maxNights: 5,
+            includedInTotal: true,
+          },
+        ]
+      : null,
     places: [
       place("1", "famous", { cost: azn(40, 60), localCost: { min: 20, max: 30, currency: "EUR" } }),
       place("2", "famous", { localCost: { min: 0, max: 0, currency: "EUR" }, checkBeforeVisit: true }),
@@ -252,4 +319,10 @@ function suggestion({ departOn, returnOn, mode, destinationId }: BudgetRequest, 
     verdict: amount >= total.max ? "enough" : "possible_with_savings",
     shortfall: amount >= total.max ? null : azn(0, total.max - amount),
   };
+}
+
+/** Berlin answers late, to show what the page looks like while it waits. */
+export async function slowVisa(destinationId: string, departOn: string, citizenship: string | null) {
+  if (destinationId === "berlin") await new Promise((resolve) => setTimeout(resolve, 2000));
+  return visa(destinationId, departOn, citizenship);
 }

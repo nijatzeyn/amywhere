@@ -1,4 +1,6 @@
+import { useTranslations } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
+import { Suspense } from "react";
 import { Link } from "@/i18n/navigation";
 import { getFlightPrice, type TripKey } from "@/lib/api";
 import type { Fare, FlightPrice } from "@/lib/api/types";
@@ -7,6 +9,8 @@ import { tripDays } from "@/lib/dates";
 import { Alert } from "../Alert";
 import ui from "../ui.module.css";
 import { Row } from "./Row";
+import { RiskLine } from "./RisksSection";
+import { VisaWarning } from "./VisaSection";
 import styles from "./trip.module.css";
 
 export async function FareCard({ trip }: { trip: TripKey }) {
@@ -22,6 +26,7 @@ export async function FareCard({ trip }: { trip: TripKey }) {
     return (
       <div className={styles.card}>
         <FareDetails fare={result.fare.value} />
+        <BeforeTicket trip={trip} />
         <TicketLink href={result.deeplink} label={t("buy")} hint={t("external")} />
       </div>
     );
@@ -35,7 +40,23 @@ export async function FareCard({ trip }: { trip: TripKey }) {
       ) : (
         <Alert title={t(noFare ? "none" : "unavailable")}>{t(noFare ? "noneHint" : "unavailableHint")}</Alert>
       )}
+      <BeforeTicket trip={trip} />
       {result && <TicketLink href={result.deeplink} label={t("seeOnSite")} hint={t("external")} />}
+    </>
+  );
+}
+
+/** Warnings keep their place above the ticket button even while they load, so nobody buys without seeing them. */
+function BeforeTicket({ trip }: { trip: TripKey }) {
+  const t = useTranslations("visa");
+  return (
+    <>
+      <Suspense fallback={<p className={ui.hint}>{t("checking")}</p>}>
+        <VisaWarning trip={trip} />
+      </Suspense>
+      <Suspense>
+        <RiskLine trip={trip} />
+      </Suspense>
     </>
   );
 }
