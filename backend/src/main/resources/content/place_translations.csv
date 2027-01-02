@@ -403,3 +403,47 @@ bts-heydukova-synagogue,az,Heydukova sinaqoqu,"İçində yəhudi icması muzeyi 
 bts-heydukova-synagogue,ru,Синагога на улице Хейдукова,"Действующая синагога, в которой находится музей еврейской общины.","Музей сезонный, обычно открыт летом. Нужна скромная одежда."
 bts-heydukova-synagogue,en,Heydukova Synagogue,A working synagogue that houses a museum of the Jewish community.,"The museum is seasonal, usually open in summer. Modest dress is required."
 bts-heydukova-synagogue,tr,Heydukova Sinagogu,"İçinde Yahudi cemaati müzesi bulunan, ibadete açık sinagog.","Müze mevsimliktir, genellikle yazın açıktır. Sade giyim gerekir."
+dxb-dubai-canal-abra,az,Dubay kanalında abra gəzintisi,Dubay su kanalı boyunca ənənəvi qayıqla gəzinti.,"45 dəqiqəlik dövr 25 AED, bir saatlıq turlar təxminən 60 AED-dir."
+dxb-dubai-canal-abra,ru,Прогулка на абре по Дубайскому каналу,Прогулка на традиционной лодке по Дубайскому водному каналу.,"Круг на 45 минут стоит 25 AED, часовые туры — около 60 AED."
+dxb-dubai-canal-abra,en,Abra ride on the Dubai Canal,A ride along the Dubai Water Canal in a traditional boat.,The 45-minute loop costs 25 AED; one-hour tours cost about 60 AED.
+dxb-dubai-canal-abra,tr,Dubai Kanalı’nda abra turu,Dubai Su Kanalı boyunca geleneksel tekneyle gezinti.,"45 dakikalık tur 25 AED, bir saatlik turlar yaklaşık 60 AED."
+tas-japanese-garden,az,Yapon bağı,"Gölməçələri olan, şəhər içində sakit bağ.",3-12 yaşlı uşaqlar üçün 20000 UZS.
+tas-japanese-garden,ru,Японский сад,Тихий сад с прудами в черте города.,Для детей 3-12 лет — 20000 UZS.
+tas-japanese-garden,en,Japanese Garden,A quiet garden with ponds inside the city.,20000 UZS for children aged 3-12.
+tas-japanese-garden,tr,Japon Bahçesi,"Şehrin içinde, göletleri olan sakin bir bahçe.",3-12 yaş arası çocuklar için 20000 UZS.
+cai-grand-egyptian-museum,az,Böyük Misir Muzeyi,"Gizə ehramlarının yaxınlığında, qədim Misir əsərlərinə həsr olunmuş yeni böyük muzey.",Bilet onlayn alınır.
+cai-grand-egyptian-museum,ru,Большой Египетский музей,Новый большой музей древнеегипетских памятников рядом с пирамидами Гизы.,Билеты продаются онлайн.
+cai-grand-egyptian-museum,en,Grand Egyptian Museum,A large new museum of ancient Egyptian artefacts near the Giza pyramids.,Tickets are sold online.
+cai-grand-egyptian-museum,tr,Büyük Mısır Müzesi,"Gize piramitlerinin yakınında, eski Mısır eserlerine adanmış yeni ve büyük bir müze.",Biletler çevrimiçi satılıyor.
+cai-egyptian-museum-tahrir,az,Misir Muzeyi (Təhrir),Təhrir meydanında qədim Misir kolleksiyası olan tarixi muzey.,"Son giriş 16:00, Ramazanda 15:00."
+cai-egyptian-museum-tahrir,ru,Египетский музей (Тахрир),Исторический музей с древнеегипетской коллекцией на площади Тахрир.,"Последний вход в 16:00, в Рамадан — в 15:00."
+cai-egyptian-museum-tahrir,en,Egyptian Museum (Tahrir),A historic museum with an ancient Egyptian collection on Tahrir Square.,"Last entry 16:00, 15:00 during Ramadan."
+cai-egyptian-museum-tahrir,tr,Mısır Müzesi (Tahrir),"Tahrir Meydanı’nda, eski Mısır koleksiyonuna sahip tarihi müze.","Son giriş 16:00, Ramazan’da 15:00."
+cai-citadel-of-saladin,az,Səlahəddin qalası,Şəhərə yuxarıdan baxan orta əsr qalası; Məhəmməd Əli məscidi onun içindədir.,"Son giriş 16:00, Ramazanda 15:30."
+cai-citadel-of-saladin,ru,Цитадель Саладина,Средневековая крепость над городом; внутри находится мечеть Мухаммеда Али.,"Последний вход в 16:00, в Рамадан — в 15:30."
+cai-citadel-of-saladin,en,Citadel of Saladin,"A medieval fortress overlooking the city, with the Muhammad Ali Mosque inside.","Last entry 16:00, 15:30 during Ramadan."
+cai-citadel-of-saladin,tr,Selahaddin Kalesi,Şehre tepeden bakan Orta Çağ kalesi; Mehmet Ali Paşa Camii içindedir.,"Son giriş 16:00, Ramazan’da 15:30."
+cai-khan-el-khalili,az,Xan əl-Xəlili bazarı,"Dar küçələrində suvenir, mis lampa və ədviyyat satılan tarixi bazar.",Giriş pulsuzdur. Hər dükanın öz iş saatı var.
+cai-khan-el-khalili,ru,Базар Хан эль-Халили,"Исторический базар с узкими улочками, где продают сувениры, медные лампы и специи.",Вход бесплатный. У каждой лавки свои часы работы.
+cai-khan-el-khalili,en,Khan el-Khalili Bazaar,"A historic bazaar whose narrow lanes sell souvenirs, brass lamps and spices.",Entry is free. Each shop sets its own hours.
+cai-khan-el-khalili,tr,Han el-Halili Çarşısı,"Dar sokaklarında hediyelik eşya, pirinç lambalar ve baharat satılan tarihi çarşı.",Giriş ücretsiz. Her dükkânın çalışma saati farklıdır.
+cai-ibn-tulun-mosque,az,İbn Tulun məscidi,"Spiral pilləli minarəsi olan, Qahirənin ən qədim məscidlərindən biri.",Giriş haqqı barədə məlumatlar fərqlidir.
+cai-ibn-tulun-mosque,ru,Мечеть Ибн Тулуна,"Одна из старейших мечетей Каира, с минаретом со спиральной лестницей.",Данные о плате за вход расходятся.
+cai-ibn-tulun-mosque,en,Mosque of Ibn Tulun,"One of Cairo’s oldest mosques, with a minaret wrapped in a spiral staircase.",Sources disagree on the entry fee.
+cai-ibn-tulun-mosque,tr,İbn Tolun Camii,Sarmal merdivenli minaresiyle Kahire’nin en eski camilerinden biri.,Giriş ücretine ilişkin bilgiler farklıdır.
+cai-gayer-anderson-museum,az,Gayer-Anderson muzeyi,"İbn Tulun məscidinin yanında, bir-birinə bağlı iki köhnə evdə qurulmuş ev-muzey.","Son giriş 16:00, Ramazanda 14:00."
+cai-gayer-anderson-museum,ru,Музей Гайер-Андерсона,Дом-музей в двух соединённых старинных домах рядом с мечетью Ибн Тулуна.,"Последний вход в 16:00, в Рамадан — в 14:00."
+cai-gayer-anderson-museum,en,Gayer-Anderson Museum,A house museum in two connected old houses next to the Mosque of Ibn Tulun.,"Last entry 16:00, 14:00 during Ramadan."
+cai-gayer-anderson-museum,tr,Gayer-Anderson Müzesi,"İbn Tolun Camii’nin yanında, birbirine bağlı iki eski evde kurulmuş ev müzesi.","Son giriş 16:00, Ramazan’da 14:00."
+cai-cave-church-mokattam,az,Mokattam mağara kilsəsi,"Mokattam təpələrində, mağarada yerləşən kilsə və monastır.","Giriş pulsuzdur, ianə qəbul olunur. İbadət vaxtı ziyarət məhdud ola bilər."
+cai-cave-church-mokattam,ru,Пещерная церковь Мокаттам,Церковь и монастырь в пещере на холмах Мокаттам.,"Вход бесплатный, принимаются пожертвования. Во время службы посещение может быть ограничено."
+cai-cave-church-mokattam,en,Cave Church of Mokattam,A church and monastery set in a cave in the Mokattam Hills.,"Entry is free, donations are welcome. Visits may be limited during services."
+cai-cave-church-mokattam,tr,Mokattam Mağara Kilisesi,"Mokattam tepelerinde, mağara içinde yer alan kilise ve manastır.","Giriş ücretsiz, bağış kabul edilir. Ayin sırasında ziyaret kısıtlanabilir."
+rom-centrale-montemartini,az,Centrale Montemartini,Antik heykəllərin köhnə elektrik stansiyasının maşınları arasında göstərildiyi muzey.,"Sərgi olanda bilet 14,50 EUR, sərgisiz 11 EUR."
+rom-centrale-montemartini,ru,Централе Монтемартини,"Музей, где античные скульптуры стоят среди машин старой электростанции.","Билет 14,50 EUR, если идёт выставка, и 11 EUR без неё."
+rom-centrale-montemartini,en,Centrale Montemartini,A museum showing ancient sculptures among the machines of an old power station.,Tickets are 14.50 EUR when an exhibition is on and 11 EUR otherwise.
+rom-centrale-montemartini,tr,Centrale Montemartini,Antik heykellerin eski bir elektrik santralinin makineleri arasında sergilendiği müze.,"Sergi varken bilet 14,50 EUR, sergi yokken 11 EUR."
+bts-danubiana,az,Danubiana,"Dunayın sahilindəki yarımadada, heykəl parkı olan müasir sənət muzeyi.",Bazar ertəsi bağlıdır.
+bts-danubiana,ru,Данубиана,Музей современного искусства с парком скульптур на полуострове на Дунае.,Закрыт по понедельникам.
+bts-danubiana,en,Danubiana,A modern art museum with a sculpture park on a Danube peninsula.,Closed on Mondays.
+bts-danubiana,tr,Danubiana,"Tuna kıyısındaki bir yarımadada, heykel parkı olan modern sanat müzesi.",Pazartesi günleri kapalı.
