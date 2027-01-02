@@ -1,6 +1,10 @@
 spring:
   application:
     name: amywhere-api
+  task:
+    scheduling:
+      pool:
+        size: 3   # one per background job: loading fares takes minutes and must not delay the others
   datasource:
     # Defaults match compose.yml and are for local development only.
     url: ${DB_URL:jdbc:postgresql://localhost:5432/amywhere}
